@@ -15,7 +15,19 @@
   </script>
   <script>if (new URLSearchParams(location.search).get('studio') === '1') document.documentElement.classList.add('studio');</script>
   <style>
-    :root { --paper:#F5F3EE; --green:#00382B; --gold:#FDB813; --ink:#212529; --steel:#CBD5E1; --slate:#64748B; --grain:#E9E2CC; --stone:#334155; --rule:rgba(33,37,41,.19); --mono:'IBM Plex Mono',monospace; }
+    :root { --paper:#F5F3EE; --green:#00382B; --gold:#FDB813; --ink:#161A1D; --steel:#CBD5E1; --slate:#334155; --grain:#E9E2CC; --stone:#334155; --rule:rgba(22,26,29,.22); --pin-bg:rgba(245,243,238,.96); --pin-shadow:0 4px 14px rgba(0,0,0,.16); --mono:'IBM Plex Mono',monospace; }
+    html[data-poster-theme="dark"] { --paper:#0D1512; --green:#10B981; --gold:#FDB813; --ink:#F8FAFC; --steel:#334155; --slate:#CBD5E1; --rule:rgba(248,250,252,.18); --pin-bg:rgba(13,21,18,.95); --pin-shadow:0 6px 20px rgba(0,0,0,.55); color-scheme:dark; }
+    html[data-poster-theme="dark"] .episode { background:#00382B; color:#F8FAFC; border:1px solid rgba(16,185,129,.4); }
+    html[data-poster-theme="dark"] .control-button.primary { background:#00382B; border-color:#10B981; color:#F8FAFC; }
+    html[data-poster-theme="dark"] .control-button.primary:hover { background:#0A4D3C; }
+    html[data-poster-theme="dark"] .stage-button.active { background:#FDB813; color:#0D1512; }
+    html[data-poster-theme="dark"] .viewport { background-image:radial-gradient(rgba(248,250,252,.12) .6px,transparent .7px); }
+    html[data-poster-theme="dark"] .viewport:before, html[data-poster-theme="dark"] .viewport:after { border-color:rgba(248,250,252,.35); }
+    html[data-poster-theme="dark"] .flow-line { stroke:rgba(248,250,252,.3); }
+    html[data-poster-theme="dark"] .flow-node .node-ring { stroke:rgba(248,250,252,.45); }
+    html[data-poster-theme="dark"] .flow-node.active .node-index { fill:#0D1512; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--rule); border-radius:999px; background:var(--pin-bg); color:var(--ink); font:600 10px/1.4 var(--mono); letter-spacing:.04em; text-transform:uppercase; transition:border-color .18s,background .18s; }
+    .theme-toggle:hover { border-color:var(--gold); }
     * { box-sizing:border-box; }
     [hidden] { display:none!important; }
     html { background:var(--paper); color:var(--ink); scroll-behavior:smooth; }
@@ -77,20 +89,20 @@
     .loading-note button { margin-left:10px; text-decoration:underline; background:none; border:0; }
     .ready .loading-note { display:none; }
     .renderer-failed #webgl { visibility:hidden; }
-    .render-note { position:absolute; top:18px; left:19px; z-index:2; color:var(--slate); font:400 9px/1.8 var(--mono); letter-spacing:.05em; pointer-events:none; }
-    .render-note span { display:block; font-size:8px; color:rgba(100,116,139,.65); }
-    .section-marker { position:absolute; top:16px; right:17px; color:var(--slate); font:400 9px var(--mono); pointer-events:none; z-index:2; }
-    .section-marker b { color:var(--ink); font-weight:500; }
-    .scale-note { position:absolute; left:19px; bottom:17px; z-index:2; display:flex; gap:9px; align-items:center; color:var(--slate); font:400 8px/1.4 var(--mono); letter-spacing:.04em; pointer-events:none; }
+    .render-note { position:absolute; top:16px; left:17px; z-index:2; color:var(--ink); background:var(--pin-bg); padding:5px 9px; border-radius:4px; border:1px solid var(--rule); font:500 10px/1.6 var(--mono); letter-spacing:.04em; pointer-events:none; }
+    .render-note span { display:block; font-size:9px; color:var(--slate); }
+    .section-marker { position:absolute; top:16px; right:17px; color:var(--slate); background:var(--pin-bg); padding:4px 8px; border-radius:4px; border:1px solid var(--rule); font:500 10px var(--mono); pointer-events:none; z-index:2; }
+    .section-marker b { color:var(--ink); font-weight:600; }
+    .scale-note { position:absolute; left:17px; bottom:15px; z-index:2; display:flex; gap:9px; align-items:center; color:var(--ink); background:var(--pin-bg); padding:4px 8px; border-radius:4px; border:1px solid var(--rule); font:500 9px/1.4 var(--mono); letter-spacing:.04em; pointer-events:none; }
     .scale-line { width:33px; height:6px; border-left:1px solid var(--slate); border-right:1px solid var(--slate); border-bottom:1px solid var(--slate); transform:translateY(-2px); }
     .axis { position:absolute; right:19px; bottom:14px; width:54px; height:49px; z-index:2; pointer-events:none; }
     .pin { position:absolute; left:0; top:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .25s; width:0; height:0; }
     .ready .pin { opacity:1; }
-    .pin-anchor { position:absolute; width:11px; height:11px; border:2px solid var(--gold); background:var(--green); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 4px rgba(253,184,19,.14); }
-    .pin-leader { position:absolute; width:48px; height:1px; left:-34px; top:-34px; background:var(--slate); transform:rotate(45deg); transform-origin:left center; }
-    .pin-label { position:absolute; bottom:33px; right:34px; white-space:nowrap; padding:6px 0 5px; border-bottom:1px solid var(--slate); text-align:right; font:500 10px/1.5 var(--mono); letter-spacing:.02em; text-shadow:0 0 5px var(--paper),0 0 10px var(--paper); }
-    .pin-label small { display:block; color:var(--slate); font-size:9px; font-weight:400; margin-top:2px; }
-    .pin-label b { display:inline-grid; place-items:center; width:18px; height:18px; margin-right:6px; background:var(--gold); color:var(--green); font-size:10px; font-weight:500; text-shadow:none; }
+    .pin-anchor { position:absolute; width:12px; height:12px; border:2px solid var(--gold); background:#00382B; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 4px rgba(253,184,19,.24); }
+    .pin-leader { position:absolute; width:48px; height:1.5px; left:-34px; top:-34px; background:var(--gold); transform:rotate(45deg); transform-origin:left center; }
+    .pin-label { position:absolute; bottom:33px; right:34px; white-space:nowrap; padding:8px 12px; background:var(--pin-bg); border:1px solid var(--rule); border-left:3px solid var(--gold); border-radius:6px; box-shadow:var(--pin-shadow); color:var(--ink); text-align:left; font:600 11px/1.45 var(--mono); letter-spacing:.02em; backdrop-filter:blur(6px); }
+    .pin-label small { display:block; color:var(--slate); font-size:10.5px; font-weight:500; margin-top:3px; }
+    .pin-label b { display:inline-grid; place-items:center; width:20px; height:20px; margin-right:7px; border-radius:3px; background:var(--gold); color:#00382B; font-size:10.5px; font-weight:700; text-shadow:none; }
     .pin.right .pin-label { right:auto; left:34px; text-align:left; }
     .pin.right .pin-leader { left:0; top:0; transform:rotate(-45deg); transform-origin:left center; }
     .orbit-hint { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); white-space:nowrap; font:400 9px var(--mono); color:var(--slate); z-index:3; background:var(--paper); padding:8px 12px; opacity:0; transition:opacity .2s; pointer-events:none; }
@@ -293,8 +305,30 @@
   <main class="poster">
     <header class="topbar">
       <div class="topbar-left"><span class="episode">EP-01</span><span>SAGMA INSIDE THINGS &middot; HOW IT WORKS</span></div>
-      <div class="topbar-right"><i class="live-dot pulse" aria-hidden="true"></i><span>MTSD-120/120 &middot; LIVE 3D &middot; 28S LOOP</span></div>
+      <div class="topbar-right">
+        <i class="live-dot pulse" aria-hidden="true"></i>
+        <span>MTSD-120/120 &middot; LIVE 3D &middot; 28S LOOP</span>
+        <button type="button" id="poster-theme-toggle" class="theme-toggle" aria-label="Toggle dark and light mode">Dark mode</button>
+      </div>
     </header>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('poster-theme-toggle');
+        var saved = localStorage.getItem('sagma-poster-theme') || 'light';
+        function apply(mode) {
+          root.setAttribute('data-poster-theme', mode);
+          if (btn) btn.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
+          localStorage.setItem('sagma-poster-theme', mode);
+        }
+        apply(saved);
+        if (btn) {
+          btn.addEventListener('click', function () {
+            apply(root.getAttribute('data-poster-theme') === 'dark' ? 'light' : 'dark');
+          });
+        }
+      })();
+    </script>
 
     <section class="intro" aria-labelledby="machine-title">
       <div>

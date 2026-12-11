@@ -4,12 +4,7 @@ import { LogoMark } from "./Logo";
 const HERO_IMAGE_URL =
   "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Website_Hero_Image_wjdzmt";
 
-interface HeroProps {
-  theme: "dark" | "light";
-  onToggleTheme: () => void;
-}
-
-export default function Hero({ theme, onToggleTheme }: HeroProps) {
+export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -45,8 +40,6 @@ export default function Hero({ theme, onToggleTheme }: HeroProps) {
     };
   }, []);
 
-  const bottomFade = theme === "light" ? "rgba(245,243,238,0.96)" : "rgba(15,23,42,0.94)";
-
   return (
     <section className="relative flex min-h-[76dvh] w-full flex-col justify-between overflow-hidden bg-[#06241d] text-[#f8f9fa]">
       {/* Centred Cloudinary Hero with gentle Ken Burns drift and subtle 2.5D pointer parallax */}
@@ -65,7 +58,8 @@ export default function Hero({ theme, onToggleTheme }: HeroProps) {
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `linear-gradient(180deg, rgba(6,36,29,0.52) 0%, rgba(6,36,29,0.16) 44%, ${bottomFade} 100%), radial-gradient(ellipse at 18% 78%, rgba(0,36,27,0.82) 0%, rgba(0,36,27,0.34) 52%, transparent 78%)`,
+          background:
+            "linear-gradient(180deg, rgba(6,36,29,0.52) 0%, rgba(6,36,29,0.16) 44%, rgba(15,23,42,0.94) 100%), radial-gradient(ellipse at 18% 78%, rgba(0,36,27,0.82) 0%, rgba(0,36,27,0.34) 52%, transparent 78%)",
         }}
       />
 
@@ -77,30 +71,6 @@ export default function Hero({ theme, onToggleTheme }: HeroProps) {
           </span>
           <span className="text-lg font-extrabold tracking-tight text-[#f8f9fa]">SAGMA</span>
         </div>
-
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:border-accent hover:bg-black/50"
-        >
-          {theme === "dark" ? (
-            <>
-              <svg className="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-              </svg>
-              <span>Light mode</span>
-            </>
-          ) : (
-            <>
-              <svg className="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-              <span>Dark mode</span>
-            </>
-          )}
-        </button>
       </header>
 
       {/* Architectural display headline */}

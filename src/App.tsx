@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import Hero from "./components/Hero";
 import Library from "./components/Library";
 import VideoModal from "./components/VideoModal";
@@ -11,26 +11,13 @@ export default function App() {
   const offline = useOfflineVideos();
   const [active, setActive] = useState<Machine | null>(null);
   const [destonerTab, setDestonerTab] = useState<"poster" | "diagrams">("poster");
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "dark";
-    return localStorage.getItem("sagma-theme") === "light" ? "light" : "dark";
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("sagma-theme", theme);
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  }, []);
 
   const close = useCallback(() => setActive(null), []);
   const nadia = getAvatarForCategory("Cleaning");
 
   return (
     <div className="min-h-screen bg-surface">
-      <Hero theme={theme} onToggleTheme={toggleTheme} />
+      <Hero />
       <main>
         <Library isSaved={offline.isSaved} onOpen={setActive} />
       </main>
