@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { LogoMark } from "./Logo";
 
-const HERO_IMAGE_URL =
-  "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Website_Hero_Image_wjdzmt";
+const HERO_IMAGE_URL = "/assets/hero-wide.jpg";
 
 export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement | null>(null);
@@ -42,29 +41,15 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[76dvh] w-full flex-col justify-between overflow-hidden bg-[#06241d] text-[#f8f9fa]">
-      {/* Seamless full-bleed ambient backdrop (eliminates sidebars on ultrawide screens) */}
-      <img
-        src={HERO_IMAGE_URL}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-50 blur-2xl"
-      />
-
-      {/* Sharp centred Cloudinary Hero with feathered side edges so nothing is cropped or boxed */}
+      {/* Full-bleed widescreen Nano Banana Hero with subtle Ken Burns drift and 2.5D pointer parallax */}
       <div
         ref={parallaxRef}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
-          maskImage:
-            "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
-        }}
+        className="pointer-events-none absolute -inset-2 will-change-transform"
       >
         <img
           src={HERO_IMAGE_URL}
           alt="Southern African Grain Milling Academy Hero"
-          className="animate-hero-bg h-full w-full object-contain object-center will-change-transform"
+          className="animate-hero-bg h-full w-full object-cover object-center will-change-transform"
         />
       </div>
 
