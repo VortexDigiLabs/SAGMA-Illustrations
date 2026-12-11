@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!interactive-poster|posters|assets).*)", "destination": "/index.html" }
+  ]
+}

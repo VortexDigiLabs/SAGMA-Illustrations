@@ -1,0 +1,16 @@
+{
+  "name": "SAGMA Illustration Library",
+  "short_name": "SAGMA Library",
+  "description": "Tap any machine to see how it works in seconds. Southern African Grain Milling Academy.",
+  "lang": "en-ZA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F172A",
+  "theme_color": "#0B6B45",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
