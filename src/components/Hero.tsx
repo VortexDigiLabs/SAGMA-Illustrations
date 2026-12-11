@@ -19,7 +19,7 @@ export default function Hero() {
 
     const onMove = (e: PointerEvent) => {
       tx = (e.clientX / window.innerWidth - 0.5) * -8;
-      ty = (e.clientY / window.innerHeight - 0.5) * -5;
+      ty = (e.clientY / window.innerHeight - 0.5) * -6;
     };
 
     const tick = () => {
@@ -40,29 +40,32 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[76dvh] w-full flex-col justify-between overflow-hidden bg-[#06241d] text-[#f8f9fa]">
-      {/* Full-bleed widescreen Nano Banana Hero with subtle Ken Burns drift and 2.5D pointer parallax */}
+    <section
+      className="relative w-full overflow-hidden text-[#f8f9fa]"
+      style={{
+        background:
+          "radial-gradient(ellipse at 72% 42%, rgba(0, 82, 62, 0.55) 0%, rgba(0, 36, 27, 0.96) 58%, #0f172a 100%)",
+      }}
+    >
+      {/* Subtle architectural technical grid */}
       <div
-        ref={parallaxRef}
-        className="pointer-events-none absolute -inset-2 will-change-transform"
-      >
-        <img
-          src={HERO_IMAGE_URL}
-          alt="Southern African Grain Milling Academy Hero"
-          className="animate-hero-bg h-full w-full object-cover object-center will-change-transform"
-        />
-      </div>
-
-      {/* Editorial contrast veil */}
-      <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(6,36,29,0.52) 0%, rgba(6,36,29,0.16) 44%, rgba(15,23,42,0.94) 100%), radial-gradient(ellipse at 18% 78%, rgba(0,36,27,0.82) 0%, rgba(0,36,27,0.34) 52%, transparent 78%)",
+          backgroundImage:
+            "linear-gradient(to right, #f8f9fa 1px, transparent 1px), linear-gradient(to bottom, #f8f9fa 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
       />
 
-      {/* Single-line borderless top navigation */}
+      {/* Bottom fade into library surface */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+        style={{
+          background: "linear-gradient(180deg, transparent 0%, #0f172a 100%)",
+        }}
+      />
+
+      {/* Top navigation */}
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-1 shadow-sm">
@@ -72,26 +75,45 @@ export default function Hero() {
         </div>
       </header>
 
-      {/* Architectural display headline */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 sm:px-8 sm:pb-16">
-        <div className="max-w-3xl">
+      {/* Two-column architectural hero: typography left, full uncropped 16:9 visual right */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-5 pt-2 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-4 lg:pb-16">
+        <div className="lg:col-span-5">
           <h1
             className="animate-hero-rise font-black tracking-tight text-[#f8f9fa]"
             style={{
-              fontSize: "clamp(2.75rem, 6.2vw, 5.25rem)",
-              lineHeight: 0.96,
+              fontSize: "clamp(2.5rem, 4.6vw, 4.25rem)",
+              lineHeight: 0.98,
               letterSpacing: "-0.035em",
             }}
           >
             Inside grain milling machinery
           </h1>
           <p
-            className="animate-hero-rise mt-4 max-w-xl text-base leading-relaxed text-[#e2e8f0] sm:text-lg"
+            className="animate-hero-rise mt-5 max-w-md text-base leading-relaxed text-[#cbd5e1] sm:text-lg"
             style={{ animationDelay: "90ms" }}
           >
             Interactive 3D cutaways, technical posters, and offline training clips built for
             Southern African Grain Milling Academy students.
           </p>
+        </div>
+
+        <div className="lg:col-span-7">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#00241b] shadow-[0_24px_64px_rgba(0,0,0,0.5)]">
+            <div ref={parallaxRef} className="h-full w-full will-change-transform">
+              <img
+                src={HERO_IMAGE_URL}
+                alt="Southern African Grain Milling Academy instructors and milling machinery"
+                className="animate-hero-bg h-full w-full object-contain object-center will-change-transform"
+              />
+            </div>
+            {/* Soft inner vignette so frame blends cleanly */}
+            <div
+              className="pointer-events-none absolute inset-0 rounded-2xl"
+              style={{
+                boxShadow: "inset 0 0 36px rgba(0, 24, 18, 0.55)",
+              }}
+            />
+          </div>
         </div>
       </div>
     </section>
