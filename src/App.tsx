@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Hero from "./components/Hero";
 import Library from "./components/Library";
 import VideoModal from "./components/VideoModal";
@@ -11,6 +11,23 @@ export default function App() {
   const offline = useOfflineVideos();
   const [active, setActive] = useState<Machine | null>(null);
   const [destonerTab, setDestonerTab] = useState<"poster" | "diagrams">("poster");
+  const [posterTheme, setPosterTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    return localStorage.getItem("sagma-poster-theme") === "dark" ? "dark" : "light";
+  });
+  const posterIframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem("sagma-poster-theme", posterTheme);
+    posterIframeRef.current?.contentWindow?.postMessage(
+      { type: "sagma-poster-theme", theme: posterTheme },
+      "*"
+    );
+  }, [posterTheme]);
+
+  const togglePosterTheme = useCallback(() => {
+    setPosterTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }, []);
 
   const close = useCallback(() => setActive(null), []);
   const nadia = getAvatarForCategory("Cleaning");
@@ -87,6 +104,15 @@ export default function App() {
                 </div>
 
                 <button
+                  type="button"
+                  onClick={togglePosterTheme}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-accent hover:bg-white/20"
+                  aria-label={`Switch poster to ${posterTheme === "dark" ? "light" : "dark"} mode`}
+                >
+                  {posterTheme === "dark" ? "Light mode" : "Dark mode"}
+                </button>
+
+                <button
                   onClick={close}
                   className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20"
                 >
@@ -98,9 +124,16 @@ export default function App() {
             {/* Active Interactive Panel */}
             {destonerTab === "poster" ? (
               <iframe
-                src="/interactive-poster/index.html"
+                ref={posterIframeRef}
+                src={`/interactive-poster/index.html?theme=${posterTheme}`}
                 title="Interactive 3D Technical Poster - Buhler Dry Destoner"
-                className="h-[78vh] w-full border-0 bg-[#f5f3ee]"
+                onLoad={() => {
+                  posterIframeRef.current?.contentWindow?.postMessage(
+                    { type: "sagma-poster-theme", theme: posterTheme },
+                    "*"
+                  );
+                }}
+                className={`h-[78vh] w-full border-0 ${posterTheme === "dark" ? "bg-[#0d1512]" : "bg-[#f5f3ee]"}`}
               />
             ) : (
               <div className="grid gap-5 bg-surface p-5 sm:grid-cols-1 lg:grid-cols-3">
