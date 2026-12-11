@@ -42,10 +42,24 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[76dvh] w-full flex-col justify-between overflow-hidden bg-[#06241d] text-[#f8f9fa]">
-      {/* Centred Cloudinary Hero with gentle Ken Burns drift and subtle 2.5D pointer parallax */}
+      {/* Seamless full-bleed ambient backdrop (eliminates sidebars on ultrawide screens) */}
+      <img
+        src={HERO_IMAGE_URL}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-50 blur-2xl"
+      />
+
+      {/* Sharp centred Cloudinary Hero with feathered side edges so nothing is cropped or boxed */}
       <div
         ref={parallaxRef}
         className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
+          maskImage:
+            "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
+        }}
       >
         <img
           src={HERO_IMAGE_URL}
