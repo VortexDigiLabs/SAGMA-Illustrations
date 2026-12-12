@@ -185,15 +185,15 @@ export default function Portal() {
             >
               Explore the Units →
             </button>
-            <div className="mt-1 grid w-full max-w-3xl grid-cols-2 gap-y-2 sm:grid-cols-4 sm:divide-x sm:divide-white/20">
+            <div className="mt-1 grid w-full max-w-sm grid-cols-2 gap-x-5 gap-y-2.5 px-2 sm:max-w-3xl sm:grid-cols-4 sm:gap-x-0 sm:divide-x sm:divide-white/20 sm:px-0">
               {([
                 [I.cube, "Interactive", "3D Models", () => setDestoner("poster")],
                 [I.plan, "Unit", "Schematics", () => inspect(selected, "blueprint")],
                 [I.sift, "Sifting &", "Milling", () => { setInstructor(null); setStage("sifting"); scrollTo("directory"); }],
                 [I.book, "Learn &", "Explore", () => scrollTo("instructors")],
               ] as const).map(([icon, a, b, fn]) => (
-                <button key={a + b} onClick={fn} className="group flex items-center justify-center gap-2 px-2 text-left text-white/90 transition hover:text-[#FDB813]">
-                  <span className="text-white group-hover:text-[#FDB813]">{icon}</span>
+                <button key={a + b} onClick={fn} className="group flex items-center justify-start gap-2.5 px-2 py-0.5 text-left text-white/95 transition hover:text-[#FDB813] sm:justify-center">
+                  <span className="shrink-0 text-white group-hover:text-[#FDB813]">{icon}</span>
                   <span className="text-[12px] font-semibold leading-tight">{a}<br />{b}</span>
                 </button>
               ))}
