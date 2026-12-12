@@ -1,0 +1,199 @@
+// SAGMA Grain Milling Student Portal — 70-unit catalogue (mock data)
+// Distribution: Intake & Cleaning 14 · Conditioning 8 · Roller Milling 18 · Plansifting & Purifying 16 · QA & Packing 14
+
+export type StageId = "intake" | "conditioning" | "roller" | "sifting" | "qa";
+export type GrainType = "White Maize" | "Wheat" | "Both";
+export type ArtKind =
+  | "roller" | "sifter" | "cylinder" | "cyclone" | "hopper" | "hammer"
+  | "conveyor" | "scale" | "bagger" | "lab" | "box";
+
+export interface Hotspot { n: string; name: string; fn: string; x: number; y: number }
+export interface PortalMachine {
+  id: number;
+  code: string;
+  name: string;
+  stage: StageId;
+  instructor: string;
+  grainType: GrainType;
+  hasCutaway: boolean;
+  shortSpec: string;
+  description: string;
+  technicalSpecs: Record<string, string>;
+  hotspots: Hotspot[];
+  instructorTip: string;
+  art: ArtKind;
+  flagship?: boolean;
+  /** Real studio/Cloudinary image — the other 69 units get theirs later. */
+  image?: string;
+  /** Linked legacy interactive technical illustration. */
+  interactive?: "destoner";
+}
+
+export const STAGES: { id: StageId; label: string; short: string; instructor: string }[] = [
+  { id: "intake", label: "Intake & Cleaning", short: "Intake", instructor: "Thabo Maizewell" },
+  { id: "conditioning", label: "Conditioning", short: "Conditioning", instructor: "Thabo Maizewell" },
+  { id: "roller", label: "Roller Milling", short: "Roller", instructor: "Caleb Millstone" },
+  { id: "sifting", label: "Plansifting & Purifying", short: "Sifting", instructor: "Nadia Branwell" },
+  { id: "qa", label: "QA & Packing", short: "QA", instructor: "Aisha Wheatley" },
+];
+
+export const INSTRUCTORS = [
+  { name: "Thabo Maizewell", role: "Senior Milling Instructor", discipline: "Intake & Conditioning", stages: ["intake", "conditioning"] as StageId[], img: "/assets/avatars/thabo.png" },
+  { name: "Caleb Millstone", role: "Milling Engineer", discipline: "Roller Milling", stages: ["roller"] as StageId[], img: "/assets/avatars/caleb.png" },
+  { name: "Nadia Branwell", role: "Science Instructor", discipline: "Separation & Sifting", stages: ["sifting"] as StageId[], img: "/assets/avatars/nadia.png" },
+  { name: "Aisha Wheatley", role: "QA Specialist", discipline: "QA & Lab Testing", stages: ["qa"] as StageId[], img: "/assets/avatars/aisha.png" },
+];
+
+// [prefix, model, name, art, grain, cutaway, shortSpec, purpose, flagship?]
+type Row = [string, string, string, ArtKind, GrainType, boolean, string, string, boolean?];
+
+const ROWS: Record<StageId, Row[]> = {
+  intake: [
+    ["IP", "100", "Intake Pit Grid", "hopper", "Both", false, "60 t/h | Grated Receiving Pit", "receiving grain from road and rail tippers"],
+    ["BE", "150", "Bucket Elevator", "box", "Both", true, "80 t/h | 32 m Lift", "lifting grain vertically between floors"],
+    ["CC", "200", "Chain Conveyor", "conveyor", "Both", true, "100 t/h | Enclosed Trough", "horizontal transport of bulk grain"],
+    ["MS", "120", "Magnetic Separator", "cylinder", "Both", false, "Rare-earth Drum | 40 t/h", "removing tramp iron and ferrous metal"],
+    ["AS", "210", "Aspirator", "cyclone", "Both", true, "Light Impurity Extraction", "lifting dust, chaff and light impurities with air", true],
+    ["DS", "300", "Dry Destoner", "sifter", "Both", true, "Vibro Deck | 12 t/h", "separating stones from grain by density"],
+    ["SC", "160", "Drum Pre-cleaner", "cylinder", "White Maize", false, "Rotary Screen | 120 t/h", "scalping cobs, straw and large debris"],
+    ["SP", "400", "Combi Separator", "sifter", "Both", true, "Twin-deck Screen + Air", "sizing and removing coarse and fine impurities"],
+    ["IC", "250", "Indented Cylinder", "cylinder", "Wheat", true, "Ø600 mm | Seed Sorting", "separating round seeds and broken kernels by length"],
+    ["OS", "500", "Optical Sorter", "box", "Both", true, "RGB + NIR | 256 Channels", "ejecting discoloured and mycotoxin-suspect kernels"],
+    ["SR", "180", "Scourer", "cylinder", "Wheat", true, "Beater Rotor | 10 t/h", "scrubbing kernel surfaces of dirt and spores"],
+    ["DC", "320", "Dust Cyclone", "cyclone", "Both", false, "High-efficiency Cyclone", "collecting dust from aspiration lines"],
+    ["BF", "700", "Bag Filter", "box", "Both", false, "Pulse-jet | 99.9% Capture", "filtering dusty exhaust air"],
+    ["RS", "900", "Raw Grain Silo", "hopper", "Both", false, "2 500 t Steel Silo", "storing cleaned raw grain before conditioning"],
+  ],
+  conditioning: [
+    ["DG", "110", "Degerminator", "hammer", "White Maize", true, "Maize De-hulling & Germ Separation", "removing germ and hull from white maize", true],
+    ["DM", "140", "Intensive Dampener", "conveyor", "Both", true, "Paddle Mixer | ±0.2% H₂O", "adding precise water to grain"],
+    ["MC", "220", "Moisture Controller", "box", "Both", false, "Microwave Sensor | Inline", "measuring and dosing moisture automatically"],
+    ["TB", "600", "Tempering Bin", "hopper", "Both", false, "24 h Rest | 400 t", "letting water soak evenly into kernels"],
+    ["WS", "130", "Water Flow Meter", "box", "Both", false, "Electromagnetic | 0–800 l/h", "metering conditioning water"],
+    ["SM", "330", "Steam Conditioner", "cylinder", "White Maize", true, "Low-pressure Steam | 8 t/h", "softening maize bran with gentle steam"],
+    ["FS", "240", "Flow Balancer", "scale", "Both", false, "Gravimetric | ±0.25%", "keeping grain flow constant into the mill"],
+    ["TS", "260", "Tempered Grain Scale", "scale", "Both", false, "Batch Weigher | 500 kg", "recording grain weight into first break"],
+  ],
+  roller: [
+    ["RM", "400", "Roller Mill", "roller", "Both", true, "180 kW | Four-Roll System", "grinding grain between fluted and smooth rolls", true],
+    ["HM", "500", "Hammer Mill", "hammer", "White Maize", true, "Coarse Reduction & Sizing", "impact grinding for coarse maize products", true],
+    ["RM", "410", "Roller Mill 1st Break", "roller", "Wheat", true, "1 000 × 250 mm | Fluted", "opening the wheat kernel on first break"],
+    ["RM", "420", "Roller Mill 2nd Break", "roller", "Wheat", true, "Fluted 10/cm | 2.5:1 Diff.", "releasing more endosperm from bran"],
+    ["RM", "430", "Roller Mill 3rd Break", "roller", "Both", true, "Fine Flutes | 2.5:1", "scraping remaining endosperm from bran"],
+    ["RM", "440", "Roller Mill 4th Break", "roller", "Wheat", false, "Very Fine Flutes", "final cleaning of bran flakes"],
+    ["RM", "450", "Reduction Mill C1", "roller", "Both", true, "Smooth Rolls | 1.25:1", "reducing semolina to flour"],
+    ["RM", "460", "Reduction Mill C2", "roller", "Both", false, "Smooth Rolls | Matte", "further reduction of middlings"],
+    ["RM", "470", "Reduction Mill C3", "roller", "Both", false, "Smooth Rolls | Matte", "tail-end reduction"],
+    ["RM", "480", "Sizing Roll", "roller", "Wheat", false, "Fine Flutes | Coarse Semolina", "sizing large semolina particles"],
+    ["MD", "200", "Maize Break Mill", "roller", "White Maize", true, "Coarse Flutes | Samp & Grits", "breaking degermed white maize into grits"],
+    ["MD", "220", "Maize Reduction Mill", "roller", "White Maize", false, "Medium Flutes | Super Maize Meal", "reducing grits to super maize meal"],
+    ["DT", "100", "Impact Detacher", "cylinder", "Both", false, "Pin Rotor | 3 000 rpm", "breaking flakes formed on smooth rolls"],
+    ["ET", "120", "Entoleter", "cylinder", "Wheat", true, "Impact Disc | Infestation Kill", "destroying insect eggs in flour"],
+    ["BB", "150", "Bran Finisher", "cylinder", "Wheat", true, "Rotor + Screen", "removing last endosperm from bran"],
+    ["PN", "300", "Pneumatic Fan", "cyclone", "Both", false, "75 kW | Mill Lift", "conveying stock by air between floors"],
+    ["AL", "310", "Airlock Valve", "box", "Both", false, "Rotary Valve | 8 Pocket", "discharging stock from cyclones"],
+    ["RG", "100", "Roll Gap Controller", "box", "Both", false, "Servo Nip Adjust | 0.01 mm", "setting roll gap precisely"],
+  ],
+  sifting: [
+    ["PS", "820", "Plansifter", "sifter", "Both", true, "8-Section | Multi-Sieve", "sieving ground stock into size fractions", true],
+    ["PF", "305", "Purifier", "sifter", "Both", true, "Bran & Endosperm Separation", "cleaning semolina with air and sieves", true],
+    ["PS", "620", "Plansifter 6-Section", "sifter", "Wheat", true, "6-Section | 28 Frames", "sieving break and reduction stock"],
+    ["PS", "420", "Plansifter 4-Section", "sifter", "White Maize", false, "4-Section | Maize Line", "grading white maize meal"],
+    ["PF", "205", "Purifier Twin Deck", "sifter", "Wheat", true, "Twin Deck | 3 Sieves", "grading semolina by purity"],
+    ["CS", "110", "Check Sifter", "sifter", "Both", false, "Safety Screen | 700 µm", "final security sieving of flour"],
+    ["CS", "210", "Centrifugal Sifter", "cylinder", "Both", true, "Rotary Paddle | 6 t/h", "rebolting fine stock"],
+    ["BD", "130", "Bran Duster", "cylinder", "Wheat", false, "Beater + Screen", "recovering flour from bran"],
+    ["VS", "240", "Vibro Separator", "sifter", "White Maize", false, "Circular | 2 Decks", "grading maize grits"],
+    ["AS", "260", "Air Classifier", "cyclone", "Wheat", true, "Protein Shift | 20 µm", "splitting flour by particle size and protein"],
+    ["SG", "180", "Semolina Grader", "sifter", "Wheat", false, "3 Decks | Fine Grading", "grading semolina for pasta"],
+    ["SV", "300", "Sieve Cleaner Set", "box", "Both", false, "Cotton Pads & Brushes", "keeping sieves open"],
+    ["GR", "140", "Grits Aspirator", "cyclone", "White Maize", false, "Air Channel", "removing bran specks from maize grits"],
+    ["FC", "200", "Flour Collector", "cyclone", "Both", false, "Flour Cyclone", "collecting flour from pneumatics"],
+    ["BS", "500", "Blending Bin", "hopper", "Both", false, "6 × 80 t Bins", "holding fractions for blending"],
+    ["MX", "250", "Batch Blender", "conveyor", "Both", true, "Ribbon | 2 t Batch", "blending flour streams into grades"],
+  ],
+  qa: [
+    ["FD", "100", "Micro-ingredient Feeder", "box", "Both", false, "Loss-in-weight | Fortification", "dosing vitamins and minerals"],
+    ["FW", "200", "Flow Scale", "scale", "Both", false, "Legal-for-trade | ±0.1%", "recording finished product output"],
+    ["MD", "300", "Metal Detector", "box", "Both", true, "Aperture Coil | 1.5 mm Fe", "rejecting metal-contaminated product"],
+    ["BG", "400", "Open-mouth Bagger", "bagger", "Both", true, "12.5–50 kg | 8 bags/min", "filling and weighing bags"],
+    ["BG", "250", "Valve Bagger", "bagger", "White Maize", false, "Impeller | 25 kg", "filling valve bags with maize meal"],
+    ["PK", "100", "Retail Packer", "bagger", "Both", true, "1–5 kg Pillow Pack", "packing retail flour and meal"],
+    ["CW", "150", "Check-weigher", "scale", "Both", false, "Dynamic | 60 packs/min", "rejecting under-weight packs"],
+    ["SW", "220", "Bag Sewing Unit", "box", "Both", false, "Crepe Tape Seal", "closing filled bags"],
+    ["PL", "500", "Robotic Palletiser", "box", "Both", true, "4-Axis | 600 bags/h", "stacking bags on pallets"],
+    ["NI", "100", "NIR Analyser", "lab", "Both", false, "Protein · Moisture · Ash", "rapid composition testing"],
+    ["FN", "110", "Falling Number Tester", "lab", "Wheat", false, "ICC 107 | Hagberg", "measuring sprout damage in wheat"],
+    ["GL", "120", "Gluten Washer", "lab", "Wheat", false, "Glutomatic | Wet Gluten", "testing gluten quality"],
+    ["MY", "130", "Mycotoxin Reader", "lab", "White Maize", false, "Lateral Flow | ppb", "screening white maize for aflatoxin"],
+    ["FS", "140", "Farinograph", "lab", "Wheat", true, "Dough Rheology", "measuring water absorption and dough stability"],
+  ],
+};
+
+const COMPONENTS: Record<ArtKind, [string, string][]> = {
+  roller: [["Feed Rolls", "Feed-roll system of accurate stock distribution"], ["Grinding Flutes", "7–10 flutes/cm shearing endosperm from bran"], ["Nip Adjustment", "Servo handwheel sets precise roll gap"], ["Roll Scraper", "Keeps smooth rolls clean of flaked stock"], ["Discharge Hopper", "Routes ground stock to pneumatic lift"]],
+  sifter: [["Inlet Sleeve", "Flexible sock feeds stock without dust"], ["Sieve Stack", "Stacked frames split particles by size"], ["Sieve Cleaners", "Pads bounce to keep mesh open"], ["Drive Unit", "Eccentric weight creates gyratory motion"], ["Outlet Spouts", "Each fraction exits to its own stream"]],
+  cylinder: [["Inlet", "Even feed across rotor width"], ["Rotor", "High-speed rotor impacts or tumbles stock"], ["Screen Jacket", "Perforated shell separates fines"], ["Drive Motor", "Belt drive with tension guard"], ["Outlet", "Clean stock discharges by gravity"]],
+  cyclone: [["Air Inlet", "Tangential entry creates vortex"], ["Cyclone Body", "Centrifugal force drops heavy particles"], ["Vortex Finder", "Clean air exits through the top"], ["Fan", "Generates negative pressure"], ["Airlock", "Rotary valve discharges collected material"]],
+  hopper: [["Grid / Roof", "Protects inlet from foreign objects"], ["Bin Wall", "Corrugated steel or concrete storage"], ["Level Sensor", "Radar probe reports fill level"], ["Discharge Cone", "60° cone ensures mass flow"], ["Slide Gate", "Controls outflow to conveyor"]],
+  hammer: [["Feed Hopper", "Regulated feed via magnet plate"], ["Hammer Rotor", "Swinging hammers impact grain"], ["Screen", "Perforations set final particle size"], ["Main Motor", "Direct-coupled high-speed drive"], ["Discharge", "Ground product falls to conveyor"]],
+  conveyor: [["Inlet Spout", "Accepts stock from above"], ["Trough", "Enclosed dust-tight housing"], ["Chain / Paddle", "Moves stock along the trough"], ["Drive End", "Gear motor with shear pin"], ["Outlet Gate", "Pneumatic gates divert flow"]],
+  scale: [["Inlet Hopper", "Buffers incoming flow"], ["Weigh Hopper", "Mounted on precision load cells"], ["Load Cells", "Strain gauges measure mass"], ["Controller", "PLC records and totalises weight"], ["Discharge Flap", "Releases each weighed batch"]],
+  bagger: [["Product Hopper", "Holds finished product"], ["Feed Auger", "Doses product at controlled rate"], ["Bag Clamp", "Pneumatic jaws hold the bag"], ["Weigh Frame", "Gross weighing on load cells"], ["Bag Conveyor", "Takes filled bags to closing"]],
+  lab: [["Sample Port", "Representative sample loaded here"], ["Analysis Chamber", "Measurement under controlled conditions"], ["Sensor Head", "Optical or mechanical sensing"], ["Display", "Results shown to the technician"], ["Data Link", "Results logged to the LIMS"]],
+  box: [["Inlet", "Product or air entry point"], ["Main Housing", "Sealed steel housing"], ["Core Module", "Primary working element"], ["Control Panel", "HMI and interlocks"], ["Outlet", "Treated stream leaves the unit"]],
+};
+
+const PIN_POS = [[18, 28], [44, 16], [80, 30], [70, 72], [28, 78]];
+
+const TIPS: Record<StageId, string> = {
+  intake: "Clean grain is safe grain — check the aspirator air velocity every shift so you lift chaff, not kernels.",
+  conditioning: "Measure moisture before AND after dampening; for white maize keep tempering short to protect the germ split.",
+  roller: "Ensure roll differential ratio matches white maize flute specifications for optimal starch release.",
+  sifting: "Listen to your plansifter — a change in rhythm usually means a blinded sieve or a broken cleaner.",
+  qa: "Never skip the retained sample: label it with lot, time and bin so every bag is fully traceable.",
+};
+
+let id = 0;
+export const MACHINES: PortalMachine[] = (Object.keys(ROWS) as StageId[]).flatMap((stage) =>
+  ROWS[stage].map(([prefix, model, base, art, grainType, hasCutaway, shortSpec, purpose, flagship]) => {
+    id += 1;
+    const name = `${base} ${prefix}-${model}`;
+    const st = STAGES.find((s) => s.id === stage)!;
+    return {
+      id,
+      code: `SAGMA-${prefix}-${model}`,
+      name,
+      stage,
+      instructor: st.instructor,
+      grainType,
+      hasCutaway,
+      shortSpec,
+      description: `The ${base} is used in the ${st.label} stage for ${purpose}. Students study its flow path, safety interlocks and daily maintenance routine on the SAGMA training line.`,
+      technicalSpecs: {
+        "Capacity": shortSpec.match(/\d[\d ]*\s?(t\/h|t|kg)/)?.[0] ?? `${(4 + (id % 9) * 2)} t/h`,
+        "Installed Power": `${(3 + (id * 7) % 70)} kW`,
+        "Grain Type": grainType,
+        "Construction": id % 3 ? "Mild steel, epoxy coated" : "Food-grade stainless 304",
+        "Footprint": `${(1 + (id % 4) * 0.6).toFixed(1)} × ${(1 + (id % 3) * 0.5).toFixed(1)} m`,
+      },
+      hotspots: COMPONENTS[art].map(([cname, fn], i) => ({ n: `0${i + 1}`, name: cname, fn, x: PIN_POS[i][0], y: PIN_POS[i][1] })),
+      instructorTip: TIPS[stage],
+      art,
+      flagship: !!flagship,
+    };
+  })
+);
+
+// Dry Destoner keeps its full interactive technical illustration + Cloudinary diagrams
+const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
+ds.name = "Buhler Dry Destoner DS-300";
+ds.image = "/assets/destoner-mill-hero.jpg";
+ds.interactive = "destoner";
+
+// Flagships first within the catalogue order shown on the portal
+const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];
+const rank = (m: PortalMachine) => { const i = FLAG_ORDER.findIndex((c) => m.code.endsWith(c)); return i < 0 ? 99 : i; };
+/** Milling-line order (stage sequence) used for Previous / Next navigation. */
+export const LINE_ORDER = [...MACHINES];
+MACHINES.sort((a, b) => rank(a) - rank(b) || a.id - b.id);

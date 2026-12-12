@@ -15,19 +15,7 @@
   </script>
   <script>if (new URLSearchParams(location.search).get('studio') === '1') document.documentElement.classList.add('studio');</script>
   <style>
-    :root { --paper:#F5F3EE; --green:#00382B; --gold:#FDB813; --ink:#161A1D; --steel:#CBD5E1; --slate:#334155; --grain:#E9E2CC; --stone:#334155; --rule:rgba(22,26,29,.22); --pin-bg:rgba(245,243,238,.96); --pin-shadow:0 4px 14px rgba(0,0,0,.16); --mono:'IBM Plex Mono',monospace; }
-    html[data-poster-theme="dark"] { --paper:#0D1512; --green:#10B981; --gold:#FDB813; --ink:#F8FAFC; --steel:#334155; --slate:#CBD5E1; --rule:rgba(248,250,252,.18); --pin-bg:rgba(13,21,18,.95); --pin-shadow:0 6px 20px rgba(0,0,0,.55); color-scheme:dark; }
-    html[data-poster-theme="dark"] .episode { background:#00382B; color:#F8FAFC; border:1px solid rgba(16,185,129,.4); }
-    html[data-poster-theme="dark"] .control-button.primary { background:#00382B; border-color:#10B981; color:#F8FAFC; }
-    html[data-poster-theme="dark"] .control-button.primary:hover { background:#0A4D3C; }
-    html[data-poster-theme="dark"] .stage-button.active { background:#FDB813; color:#0D1512; }
-    html[data-poster-theme="dark"] .viewport { background-image:radial-gradient(rgba(248,250,252,.12) .6px,transparent .7px); }
-    html[data-poster-theme="dark"] .viewport:before, html[data-poster-theme="dark"] .viewport:after { border-color:rgba(248,250,252,.35); }
-    html[data-poster-theme="dark"] .flow-line { stroke:rgba(248,250,252,.3); }
-    html[data-poster-theme="dark"] .flow-node .node-ring { stroke:rgba(248,250,252,.45); }
-    html[data-poster-theme="dark"] .flow-node.active .node-index { fill:#0D1512; }
-    .theme-toggle { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--rule); border-radius:999px; background:var(--pin-bg); color:var(--ink); font:600 10px/1.4 var(--mono); letter-spacing:.04em; text-transform:uppercase; transition:border-color .18s,background .18s; }
-    .theme-toggle:hover { border-color:var(--gold); }
+    :root { --paper:#F5F3EE; --green:#00382B; --gold:#FDB813; --ink:#212529; --steel:#CBD5E1; --slate:#64748B; --grain:#E9E2CC; --stone:#334155; --rule:rgba(33,37,41,.19); --mono:'IBM Plex Mono',monospace; }
     * { box-sizing:border-box; }
     [hidden] { display:none!important; }
     html { background:var(--paper); color:var(--ink); scroll-behavior:smooth; }
@@ -89,20 +77,20 @@
     .loading-note button { margin-left:10px; text-decoration:underline; background:none; border:0; }
     .ready .loading-note { display:none; }
     .renderer-failed #webgl { visibility:hidden; }
-    .render-note { position:absolute; top:16px; left:17px; z-index:2; color:var(--ink); background:var(--pin-bg); padding:5px 9px; border-radius:4px; border:1px solid var(--rule); font:500 10px/1.6 var(--mono); letter-spacing:.04em; pointer-events:none; }
-    .render-note span { display:block; font-size:9px; color:var(--slate); }
-    .section-marker { position:absolute; top:16px; right:17px; color:var(--slate); background:var(--pin-bg); padding:4px 8px; border-radius:4px; border:1px solid var(--rule); font:500 10px var(--mono); pointer-events:none; z-index:2; }
-    .section-marker b { color:var(--ink); font-weight:600; }
-    .scale-note { position:absolute; left:17px; bottom:15px; z-index:2; display:flex; gap:9px; align-items:center; color:var(--ink); background:var(--pin-bg); padding:4px 8px; border-radius:4px; border:1px solid var(--rule); font:500 9px/1.4 var(--mono); letter-spacing:.04em; pointer-events:none; }
+    .render-note { position:absolute; top:18px; left:19px; z-index:2; color:var(--slate); font:400 9px/1.8 var(--mono); letter-spacing:.05em; pointer-events:none; }
+    .render-note span { display:block; font-size:8px; color:rgba(100,116,139,.65); }
+    .section-marker { position:absolute; top:16px; right:17px; color:var(--slate); font:400 9px var(--mono); pointer-events:none; z-index:2; }
+    .section-marker b { color:var(--ink); font-weight:500; }
+    .scale-note { position:absolute; left:19px; bottom:17px; z-index:2; display:flex; gap:9px; align-items:center; color:var(--slate); font:400 8px/1.4 var(--mono); letter-spacing:.04em; pointer-events:none; }
     .scale-line { width:33px; height:6px; border-left:1px solid var(--slate); border-right:1px solid var(--slate); border-bottom:1px solid var(--slate); transform:translateY(-2px); }
     .axis { position:absolute; right:19px; bottom:14px; width:54px; height:49px; z-index:2; pointer-events:none; }
     .pin { position:absolute; left:0; top:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .25s; width:0; height:0; }
     .ready .pin { opacity:1; }
-    .pin-anchor { position:absolute; width:12px; height:12px; border:2px solid var(--gold); background:#00382B; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 4px rgba(253,184,19,.24); }
-    .pin-leader { position:absolute; width:48px; height:1.5px; left:-34px; top:-34px; background:var(--gold); transform:rotate(45deg); transform-origin:left center; }
-    .pin-label { position:absolute; bottom:33px; right:34px; white-space:nowrap; padding:8px 12px; background:var(--pin-bg); border:1px solid var(--rule); border-left:3px solid var(--gold); border-radius:6px; box-shadow:var(--pin-shadow); color:var(--ink); text-align:left; font:600 11px/1.45 var(--mono); letter-spacing:.02em; backdrop-filter:blur(6px); }
-    .pin-label small { display:block; color:var(--slate); font-size:10.5px; font-weight:500; margin-top:3px; }
-    .pin-label b { display:inline-grid; place-items:center; width:20px; height:20px; margin-right:7px; border-radius:3px; background:var(--gold); color:#00382B; font-size:10.5px; font-weight:700; text-shadow:none; }
+    .pin-anchor { position:absolute; width:11px; height:11px; border:2px solid var(--gold); background:var(--green); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 4px rgba(253,184,19,.14); }
+    .pin-leader { position:absolute; width:48px; height:1px; left:-34px; top:-34px; background:var(--slate); transform:rotate(45deg); transform-origin:left center; }
+    .pin-label { position:absolute; bottom:33px; right:34px; white-space:nowrap; padding:6px 0 5px; border-bottom:1px solid var(--slate); text-align:right; font:500 10px/1.5 var(--mono); letter-spacing:.02em; text-shadow:0 0 5px var(--paper),0 0 10px var(--paper); }
+    .pin-label small { display:block; color:var(--slate); font-size:9px; font-weight:400; margin-top:2px; }
+    .pin-label b { display:inline-grid; place-items:center; width:18px; height:18px; margin-right:6px; background:var(--gold); color:var(--green); font-size:10px; font-weight:500; text-shadow:none; }
     .pin.right .pin-label { right:auto; left:34px; text-align:left; }
     .pin.right .pin-leader { left:0; top:0; transform:rotate(-45deg); transform-origin:left center; }
     .orbit-hint { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); white-space:nowrap; font:400 9px var(--mono); color:var(--slate); z-index:3; background:var(--paper); padding:8px 12px; opacity:0; transition:opacity .2s; pointer-events:none; }
@@ -286,7 +274,86 @@
       .poster,.figure,.intro { animation:none; }
       .figure,.telemetry,.analysis,.component-section,.footer { break-inside:avoid; }
     }
-  </style>
+  /* ───────── CONSOLE REDESIGN: 02 / THE PROCESS, 03 / SEPARATION CHECK & TELEMETRY BLADES ───────── */
+.analysis { display:grid; grid-template-columns:1.55fr 1fr; gap:14px; padding:18px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); align-items:stretch; }
+.process-panel { position:relative; background:#F7F6F2; background-image:linear-gradient(rgba(0,56,43,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,56,43,.045) 1px,transparent 1px); background-size:20px 20px; border:1px solid #D8E2DF; border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+.process-panel::before,.purity-panel::before { content:''; position:absolute; inset:4px; pointer-events:none; background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor); background-repeat:no-repeat; background-size:8px 1.5px,1.5px 8px; background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%; opacity:.35; }
+.process-panel::before { color:#00382B; }
+.purity-panel::before { color:#FDB813; opacity:.45; }
+.process-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; }
+.process-head h2 { margin:2px 0 2px; font-size:20px; line-height:1.15; color:#00382B; }
+.process-intro { margin:0; font-size:11.5px; color:#475569; }
+.flow-ctrl { display:inline-flex; align-items:center; gap:2px; background:#E9ECEA; border:1px solid #CFD8D4; border-radius:999px; padding:2px; }
+.flow-btn { display:inline-flex; align-items:center; gap:5px; border:0; background:transparent; color:#00382B; font:600 10px/1 var(--mono); letter-spacing:.03em; padding:6px 10px; border-radius:999px; cursor:pointer; transition:background .15s,color .15s; white-space:nowrap; }
+.flow-btn:hover { background:rgba(0,56,43,.08); }
+.flow-btn.active { background:#00382B; color:#FDFEFE; }
+.flow-btn .dot { width:6px; height:6px; border-radius:50%; background:#FDB813; display:none; }
+.flow-btn.active .dot { display:inline-block; }
+.manifold-wrap { position:relative; background:rgba(255,255,255,.55); border:1px solid #D8E2DF; border-radius:5px; padding:6px 4px; overflow:hidden; }
+.process-svg { width:100%; height:auto; display:block; overflow:visible; }
+.chamber-box { fill:#FDFEFE; stroke:#94A3B8; stroke-width:1.4; transition:stroke .2s,fill .2s,filter .2s; }
+.chamber-hdr { fill:#E2E8F0; transition:fill .2s; }
+.chamber-code { font:700 8px var(--mono); fill:#00382B; letter-spacing:.05em; }
+.chamber-title { font:700 9.5px 'DM Sans',sans-serif; fill:#00382B; }
+.chamber-sub { font:500 7px var(--mono); fill:#64748B; }
+.flow-node { cursor:pointer; outline:none; }
+.flow-node:hover .chamber-box,.flow-node:focus-visible .chamber-box { stroke:#00382B; stroke-width:1.8; }
+.flow-node.active .chamber-box { stroke:#FDB813; stroke-width:2.2; fill:#FFFDF5; filter:drop-shadow(0 2px 6px rgba(253,184,19,.28)); }
+.flow-node.active .chamber-hdr { fill:#FDB813; }
+.conduit-outer { fill:none; stroke:#94A3B8; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; opacity:.38; }
+.conduit-inner { fill:none; stroke:#FFFFFF; stroke-width:6.5; stroke-linecap:round; stroke-linejoin:round; opacity:.75; }
+.vib-line { stroke:#00382B; stroke-width:1.1; stroke-linecap:round; opacity:.55; animation:vib-shake .22s linear infinite; }
+.manifold-paused .vib-line { animation-play-state:paused; }
+@keyframes vib-shake { 0%,100% { transform:translate(0,0); } 50% { transform:translate(1.5px,-1px); } }
+.splitter-gate { cursor:pointer; transition:transform .25s ease; transform-origin:388px 92px; }
+.process-detail { display:flex; align-items:flex-start; gap:10px; background:#FFFFFF; border:1px solid #D8E2DF; border-left:3px solid #FDB813; border-radius:4px; padding:9px 12px; }
+.process-detail-index { font:700 12px var(--mono); background:#00382B; color:#FDB813; padding:2px 6px; border-radius:3px; flex-shrink:0; font-variant-numeric:tabular-nums; }
+.process-detail p { margin:0; font-size:12px; line-height:1.45; color:#1E293B; }
+
+/* Right Column: Recessed Academy Emerald Telemetry Module */
+.purity-panel { position:relative; z-index:2; background:#00382B; color:#FDFEFE; border:1px solid #165244; border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:11px; overflow:hidden; box-shadow:inset 0 2px 12px rgba(0,0,0,.22); font-variant-numeric:tabular-nums; }
+.purity-panel .panel-kicker { color:#86EFAC; font:600 9.5px var(--mono); letter-spacing:.08em; }
+.purity-panel .panel-kicker span { color:#FDB813; }
+.purity-row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-bottom:8px; border-bottom:1px solid #165244; }
+.purity-number { font:700 38px/1 var(--mono); color:#FDFEFE; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.purity-number small { font-size:18px; color:#FDB813; margin-left:2px; }
+.purity-number.fault { color:#FDB813; }
+.purity-word { font:600 9px/1.35 var(--mono); color:#A7F3D0; text-align:right; letter-spacing:.06em; }
+.purity-track { height:6px; width:100%; background:#00241B; border:1px solid #165244; border-radius:999px; overflow:hidden; }
+.purity-track span { display:block; height:100%; width:100%; background:linear-gradient(90deg,#14B8A6,#FDB813); transition:width .35s ease,background .35s ease; }
+.purity-track.fault span { background:#EA580C; }
+.parcel-counter { display:flex; justify-content:space-between; align-items:center; gap:8px; font:500 10px var(--mono); color:#A7F3D0; font-variant-numeric:tabular-nums; }
+.parcel-counter b { color:#FDFEFE; font-weight:700; }
+.checklist { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.checklist li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #165244; font-size:11.5px; color:#E2E8F0; }
+.checklist li span:first-child { display:inline-flex; align-items:center; gap:6px; }
+.checklist li svg { width:12px; height:12px; color:#FDB813; flex-shrink:0; }
+.check-state { font:700 9px/1 var(--mono); padding:3px 6px; border-radius:3px; background:rgba(20,184,166,.18); color:#5EEAD4; letter-spacing:.04em; white-space:nowrap; }
+.check-state.warn { background:rgba(234,88,12,.25); color:#FDBA74; border:1px solid rgba(251,146,60,.45); }
+.fault-controls { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:auto; padding-top:8px; border-top:1px solid #165244; }
+.fault-btn { border:1px solid #165244; background:#00241B; color:#FDFEFE; font:700 9.5px/1.2 var(--mono); padding:8px 8px; border-radius:4px; cursor:pointer; transition:all .15s; text-align:center; }
+.fault-btn:hover { border-color:#FDB813; color:#FDB813; }
+.fault-btn.sim-active { background:#EA580C; border-color:#FB923C; color:#FFFFFF; }
+.fault-btn.reset-btn { background:#FDB813; border-color:#FDB813; color:#00382B; }
+.fault-btn.reset-btn:hover { background:#FFC93D; color:#00382B; }
+
+/* Bottom Interactive Component Index: Tactile Telemetry Blades */
+.component-section { padding:16px 0 18px; }
+.component-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.components { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+.component { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px; background:#F7F6F2; border:1px solid #D8E2DF; border-top:3px solid #CBD5E1; border-radius:4px; cursor:pointer; text-align:left; transition:all .15s; }
+.component:hover { border-color:#00382B; border-top-color:#00382B; background:#FFFFFF; }
+.component.active { border-color:#00382B; border-top:3px solid #FDB813; background:#FFFFFF; box-shadow:0 3px 10px rgba(0,56,43,.08); padding-top:10px; }
+.blade-top { width:100%; display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.component-number { font:700 13px var(--mono); color:#64748B; font-variant-numeric:tabular-nums; }
+.component.active .component-number { color:#00382B; }
+.blade-wave { width:26px; height:12px; color:#94A3B8; }
+.component.active .blade-wave { color:#FDB813; }
+.component-name { font-size:11px; font-weight:600; line-height:1.25; color:#1E293B; }
+.component.active .component-name { color:#00382B; font-weight:700; }
+@media(max-width:960px) { .analysis { grid-template-columns:1fr; } .components { grid-template-columns:repeat(3,1fr); } }
+@media(max-width:560px) { .components { grid-template-columns:repeat(2,1fr); } .fault-controls { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
   <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -305,36 +372,8 @@
   <main class="poster">
     <header class="topbar">
       <div class="topbar-left"><span class="episode">EP-01</span><span>SAGMA INSIDE THINGS &middot; HOW IT WORKS</span></div>
-      <div class="topbar-right">
-        <i class="live-dot pulse" aria-hidden="true"></i>
-        <span>MTSD-120/120 &middot; LIVE 3D &middot; 28S LOOP</span>
-        <button type="button" id="poster-theme-toggle" class="theme-toggle" aria-label="Toggle dark and light mode">Dark mode</button>
-      </div>
+      <div class="topbar-right"><i class="live-dot pulse" aria-hidden="true"></i><span>MTSD-120/120 &middot; LIVE 3D &middot; 28S LOOP</span></div>
     </header>
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var btn = document.getElementById('poster-theme-toggle');
-        var qTheme = new URLSearchParams(location.search).get('theme');
-        var saved = (qTheme === 'dark' || qTheme === 'light') ? qTheme : (localStorage.getItem('sagma-poster-theme') || 'light');
-        function apply(mode) {
-          root.setAttribute('data-poster-theme', mode);
-          if (btn) btn.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
-          localStorage.setItem('sagma-poster-theme', mode);
-        }
-        apply(saved);
-        if (btn) {
-          btn.addEventListener('click', function () {
-            apply(root.getAttribute('data-poster-theme') === 'dark' ? 'light' : 'dark');
-          });
-        }
-        window.addEventListener('message', function (ev) {
-          if (ev.data && ev.data.type === 'sagma-poster-theme' && (ev.data.theme === 'dark' || ev.data.theme === 'light')) {
-            apply(ev.data.theme);
-          }
-        });
-      })();
-    </script>
 
     <section class="intro" aria-labelledby="machine-title">
       <div>
@@ -426,47 +465,151 @@
 
     <section class="analysis" aria-label="Process schematic and separation checks">
       <div class="process-panel">
-        <div class="panel-kicker"><span>02</span> / THE PROCESS</div>
-        <h2>From inlet to discharge.</h2><p class="process-intro">Follow the material. Select a stage to look closer.</p>
-        <svg class="process-svg" id="process-diagram" viewBox="0 0 590 171" aria-label="Six-stage interactive process: feed, aspiration, fluidisation, separation, then clean grain or dense rejects.">
-          <defs><marker id="flow-arrow" viewBox="0 0 5 6" refX="4.5" refY="3" markerWidth="5" markerHeight="6" orient="auto-start-reverse"><path d="m0 0 5 3-5 3" fill="none" stroke="#64748B" stroke-width=".75"/></marker></defs>
-          <path class="flow-line" data-flow="1" d="M57 69H116" marker-end="url(#flow-arrow)"/><path class="flow-line" data-flow="2" d="M158 69H217" marker-end="url(#flow-arrow)"/><path class="flow-line" data-flow="3" d="M259 69H318" marker-end="url(#flow-arrow)"/><path class="flow-line" data-flow="4" d="M360 69h43V33h74" marker-end="url(#flow-arrow)"/><path class="flow-line" data-flow="5" d="M403 69v58h74" marker-end="url(#flow-arrow)"/>
-          <g class="flow-node active" data-stage="0" role="button" tabindex="0" aria-label="Inspect stage 1: mixed feed" aria-pressed="true"><rect x="4" y="38" width="67" height="95" fill="transparent"/><circle class="node-ring" cx="37" cy="69" r="20"/><text class="node-index" x="37" y="70">01</text><text class="node-label" x="37" y="107">Feed</text><text class="node-sub" x="37" y="121">INLET A</text></g>
-          <g class="flow-node" data-stage="1" role="button" tabindex="0" aria-label="Inspect stage 2: aspiration" aria-pressed="false"><rect x="104" y="38" width="67" height="95" fill="transparent"/><circle class="node-ring" cx="138" cy="69" r="20"/><text class="node-index" x="138" y="70">02</text><text class="node-label" x="138" y="107">Aspiration</text><text class="node-sub" x="138" y="121">AIR LIFTS</text></g>
-          <g class="flow-node" data-stage="2" role="button" tabindex="0" aria-label="Inspect stage 3: fluidisation" aria-pressed="false"><rect x="205" y="38" width="67" height="95" fill="transparent"/><circle class="node-ring" cx="239" cy="69" r="20"/><text class="node-index" x="239" y="70">03</text><text class="node-label" x="239" y="107">Fluidise</text><text class="node-sub" x="239" y="121">DENSITY SPLIT</text></g>
-          <g class="flow-node" data-stage="3" role="button" tabindex="0" aria-label="Inspect stage 4: vibration and separation" aria-pressed="false"><rect x="306" y="38" width="67" height="95" fill="transparent"/><circle class="node-ring" cx="340" cy="69" r="20"/><text class="node-index" x="340" y="70">04</text><text class="node-label" x="340" y="107">Separate</text><text class="node-sub" x="340" y="121">DECK MOTION</text></g>
-          <g class="flow-node" data-stage="4" role="button" tabindex="0" aria-label="Inspect stage 5: clean grain at outlet B" aria-pressed="false"><rect x="474" y="2" width="115" height="64" fill="transparent"/><circle class="node-ring" cx="499" cy="33" r="20"/><text class="node-index" x="499" y="34">05</text><text x="529" y="30" font-family="DM Sans,sans-serif" font-size="10" fill="#00382B">Clean grain</text><text x="529" y="45" font-family="IBM Plex Mono,monospace" font-size="7" fill="#64748B">OUTLET B</text></g>
-          <g class="flow-node" data-stage="5" role="button" tabindex="0" aria-label="Inspect stage 6: high-density rejects at outlet C" aria-pressed="false"><rect x="474" y="96" width="115" height="65" fill="transparent"/><circle class="node-ring" cx="499" cy="127" r="20"/><text class="node-index" x="499" y="128">06</text><text x="529" y="124" font-family="DM Sans,sans-serif" font-size="10" fill="#334155">Dense matter</text><text x="529" y="139" font-family="IBM Plex Mono,monospace" font-size="7" fill="#64748B">OUTLET C</text></g>
-        </svg>
-        <div class="process-detail" aria-live="polite" aria-atomic="true"><span class="process-detail-index" id="process-index">01</span><p id="process-copy">Uncleaned grain and dense contaminants enter together. The feed is distributed onto the separating deck.</p></div>
+        <div class="process-head">
+          <div>
+            <div class="panel-kicker"><span>02</span> / THE PROCESS</div>
+            <h2>From inlet to discharge.</h2>
+            <p class="process-intro">Follow the material. Select a chamber or toggle the flow controls to inspect.</p>
+          </div>
+          <div class="flow-ctrl" role="group" aria-label="Pneumatic flow speed controls">
+            <button type="button" class="flow-btn active" data-flow-speed="1" aria-pressed="true"><span class="dot"></span>Normal Flow 1x</button>
+            <button type="button" class="flow-btn" data-flow-speed="0.25" aria-pressed="false"><span class="dot"></span>Slow-Mo 0.25x</button>
+            <button type="button" class="flow-btn" data-flow-speed="0" aria-pressed="false"><span class="dot"></span>Pause &amp; Inspect</button>
+          </div>
+        </div>
+
+        <div class="manifold-wrap" id="manifold-wrap">
+          <svg class="process-svg" id="process-diagram" viewBox="0 0 640 184" aria-label="Live Pneumatic Flow and Valve Manifold with four chambers, clickable Y-splitter diverter gate, and two discharge chutes.">
+            <!-- Transparent pneumatic conduits -->
+            <path class="conduit-outer" d="M106 92 H132 M224 92 H250 M342 92 H372 M412 92 L456 44 H510 M412 92 L456 140 H510"/>
+            <path class="conduit-inner" d="M106 92 H132 M224 92 H250 M342 92 H372 M412 92 L456 44 H510 M412 92 L456 140 H510"/>
+
+            <!-- Live animated particle layer -->
+            <g id="manifold-particles"></g>
+
+            <!-- Chamber 01: INLET A: FEED -->
+            <g class="flow-node active" data-stage="0" role="button" tabindex="0" aria-label="Chamber 01: Inlet A Feed" aria-pressed="true">
+              <rect class="chamber-box" x="10" y="54" width="96" height="76" rx="4"/>
+              <rect class="chamber-hdr" x="11" y="55" width="94" height="19" rx="3"/>
+              <text class="chamber-code" x="17" y="68">01 · INLET A</text>
+              <text class="chamber-title" x="17" y="92">FEED GATE</text>
+              <text class="chamber-sub" x="17" y="106">RAW GRAIN + STONES</text>
+              <path d="M58 42 V54 M52 46 L58 54 L64 46" fill="none" stroke="#00382B" stroke-width="1.4"/>
+            </g>
+
+            <!-- Chamber 02: AIR LIFT: ASPIRATION -->
+            <g class="flow-node" data-stage="1" role="button" tabindex="0" aria-label="Chamber 02: Air Lift Aspiration" aria-pressed="false">
+              <rect class="chamber-box" x="130" y="54" width="96" height="76" rx="4"/>
+              <rect class="chamber-hdr" x="131" y="55" width="94" height="19" rx="3"/>
+              <text class="chamber-code" x="137" y="68">02 · AIR LIFT</text>
+              <text class="chamber-title" x="137" y="92">ASPIRATION</text>
+              <text class="chamber-sub" x="137" y="106">12 mbar · 130 m³/min</text>
+              <path d="M178 48 V32 M173 37 L178 31 L183 37" fill="none" stroke="#0EA5E9" stroke-width="1.5"/>
+            </g>
+
+            <!-- Chamber 03: DECK: FLUIDISE -->
+            <g class="flow-node" data-stage="2" role="button" tabindex="0" aria-label="Chamber 03: Deck Fluidise" aria-pressed="false">
+              <rect class="chamber-box" x="248" y="54" width="96" height="76" rx="4"/>
+              <rect class="chamber-hdr" x="249" y="55" width="94" height="19" rx="3"/>
+              <text class="chamber-code" x="255" y="68">03 · DECK</text>
+              <text class="chamber-title" x="255" y="92">FLUIDISE</text>
+              <text class="chamber-sub" x="255" y="106">120 × 120 cm · ~9°</text>
+              <!-- Animated micro-vibration lines -->
+              <line class="vib-line" x1="258" y1="118" x2="334" y2="112"/>
+              <line class="vib-line" x1="264" y1="123" x2="328" y2="118"/>
+            </g>
+
+            <!-- Chamber 04: GATE: SEPARATE (Interactive Mechanical Y-Splitter) -->
+            <g class="flow-node" data-stage="3" id="y-splitter-node" role="button" tabindex="0" aria-label="Chamber 04: Gate Separate Y-Splitter" aria-pressed="false">
+              <rect class="chamber-box" x="366" y="50" width="60" height="84" rx="4"/>
+              <rect class="chamber-hdr" x="367" y="51" width="58" height="18" rx="3"/>
+              <text class="chamber-code" x="372" y="63">04 · GATE</text>
+              <circle cx="388" cy="92" r="5" fill="#00382B" stroke="#FDB813" stroke-width="1.5"/>
+              <line id="splitter-flap" class="splitter-gate" x1="388" y1="92" x2="416" y2="76" stroke="#FDB813" stroke-width="3.2" stroke-linecap="round"/>
+              <text class="chamber-sub" x="371" y="125">Y-SPLITTER</text>
+            </g>
+
+            <!-- Upper Chute: OUTLET B: CLEAN GRAIN -->
+            <g class="flow-node" data-stage="4" role="button" tabindex="0" aria-label="Outlet B: Clean Grain" aria-pressed="false">
+              <rect class="chamber-box" x="506" y="12" width="124" height="64" rx="4"/>
+              <rect class="chamber-hdr" x="507" y="13" width="122" height="18" rx="3"/>
+              <text class="chamber-code" x="513" y="25">OUTLET B · DOWNHILL</text>
+              <text class="chamber-title" x="513" y="48">CLEAN GRAIN</text>
+              <text class="chamber-sub" x="513" y="62">WHITE MAIZE / WHEAT</text>
+            </g>
+
+            <!-- Lower Chute: OUTLET C: DENSE MATTER -->
+            <g class="flow-node" data-stage="5" role="button" tabindex="0" aria-label="Outlet C: Dense Matter" aria-pressed="false">
+              <rect class="chamber-box" x="506" y="108" width="124" height="64" rx="4"/>
+              <rect class="chamber-hdr" x="507" y="109" width="122" height="18" rx="3"/>
+              <text class="chamber-code" x="513" y="121">OUTLET C · UPHILL</text>
+              <text class="chamber-title" x="513" y="144">DENSE MATTER</text>
+              <text class="chamber-sub" x="513" y="158">STONES · GLASS · METAL</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="process-detail" aria-live="polite" aria-atomic="true">
+          <span class="process-detail-index" id="process-index">01</span>
+          <p id="process-copy">Uncleaned grain and dense contaminants enter together. The feed is distributed onto the separating deck.</p>
+        </div>
       </div>
+
       <aside class="purity-panel" aria-label="Idealised separation performance">
         <div class="panel-kicker"><span>03</span> / SEPARATION CHECK</div>
-        <div class="purity-row"><div class="purity-number"><span id="purity-value">100.0</span><small>%</small></div><div class="purity-word">MODELLED<br>PRODUCT PURITY</div></div>
-        <div class="purity-track" aria-hidden="true"><span id="purity-fill"></span></div>
-        <div class="parcel-counter"><span><b id="parcel-count">0</b> grain parcels verified</span><span><b id="crossover-count">0</b> crossovers</span></div>
+        <div class="purity-row">
+          <div class="purity-number" id="purity-number-wrap"><span id="purity-value">100.0</span><small>%</small></div>
+          <div class="purity-word">MODELLED<br>PRODUCT PURITY</div>
+        </div>
+        <div class="purity-track" id="purity-track" aria-hidden="true"><span id="purity-fill"></span></div>
+        <div class="parcel-counter">
+          <span><b id="parcel-count">662</b> grain parcels verified</span>
+          <span><b id="crossover-count">0</b> crossovers</span>
+        </div>
         <ul class="checklist">
-          <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Fluidised air cushion</span><span class="check-state">STABLE</span></li>
-          <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Grain travels downhill</span><span class="check-state">B</span></li>
-          <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Dense matter travels uphill</span><span class="check-state">C</span></li>
+          <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Fluidised air cushion</span><span class="check-state" id="air-cushion-status">STABLE</span></li>
+          <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Grain travels downhill</span><span class="check-state">OUTLET B</span></li>
+          <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Dense matter travels uphill</span><span class="check-state">OUTLET C</span></li>
           <li><span><svg aria-hidden="true"><use href="#icon-check"/></svg>No cross-contamination</span><span class="check-state" id="separation-status">VERIFIED</span></li>
         </ul>
+        <div class="fault-controls" role="group" aria-label="Student calibration fault simulator">
+          <button type="button" class="fault-btn" id="btn-sim-air-drop">Simulate Air Drop</button>
+          <button type="button" class="fault-btn reset-btn" id="btn-reset-cal">Reset Optimal Calibration</button>
+        </div>
       </aside>
     </section>
 
     <section class="component-section" aria-labelledby="component-title">
-      <div class="component-heading"><h2 class="eyebrow m-0" id="component-title">Component index</h2><span class="hint">SELECT A COMPONENT TO EXPLORE &nbsp; &nearr;</span></div>
+      <div class="component-heading"><h2 class="eyebrow m-0" id="component-title">Component index</h2><span class="hint">SELECT A TELEMETRY BLADE TO INSPECT &nbsp; &nearr;</span></div>
       <div class="components">
-        <button class="component" data-component="1" data-stage="1" aria-pressed="false"><span class="component-number">01</span><span class="component-name">Air stream</span></button>
-        <button class="component" data-component="2" data-stage="3" aria-pressed="false"><span class="component-number">02</span><span class="component-name">Separating<br>screen</span></button>
-        <button class="component" data-component="3" data-stage="2" aria-pressed="false"><span class="component-number">03</span><span class="component-name">Air cushion</span></button>
-        <button class="component active" data-component="4" data-stage="4" aria-pressed="true"><span class="component-number">04</span><span class="component-name">Product<br>motion</span></button>
-        <button class="component" data-component="5" data-stage="5" aria-pressed="false"><span class="component-number">05</span><span class="component-name">High-density<br>matter</span></button>
-        <button class="component" data-component="6" data-stage="3" aria-pressed="false"><span class="component-number">06</span><span class="component-name">Table motion</span></button>
+        <button class="component" data-component="1" data-stage="1" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">01</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 9 Q6 2 13 6 T25 3"/></svg></span>
+          <span class="component-name">Air stream</span>
+        </button>
+        <button class="component" data-component="2" data-stage="3" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">02</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8 H25 M4 5 H22 M7 11 H19"/></svg></span>
+          <span class="component-name">Separating screen</span>
+        </button>
+        <button class="component" data-component="3" data-stage="2" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">03</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 10 V3 M13 10 V2 M21 10 V3"/></svg></span>
+          <span class="component-name">Air cushion</span>
+        </button>
+        <button class="component active" data-component="4" data-stage="4" aria-pressed="true">
+          <span class="blade-top"><span class="component-number">04</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3 L22 9 M17 5 L23 9 L17 11"/></svg></span>
+          <span class="component-name">Product motion</span>
+        </button>
+        <button class="component" data-component="5" data-stage="5" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">05</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 9 L22 3 M17 1 L23 3 L17 7"/></svg></span>
+          <span class="component-name">High-density matter</span>
+        </button>
+        <button class="component" data-component="6" data-stage="3" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">06</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6 L5 2 L9 10 L13 2 L17 10 L21 2 L25 6"/></svg></span>
+          <span class="component-name">Table motion</span>
+        </button>
       </div>
     </section>
     <footer class="footer">
-      <p class="footer-notes m-0">Educational cutaway; geometry, particle scale and vibration are illustrative. Live values are simulated; capacity figures are manufacturer maxima. Idealised separation is not a performance guarantee. <a href="https://dam.buhlergroup.com/asset/c0f086d5ddcf45c7a895e80e4053eb7d" target="_blank" rel="noopener noreferrer">B&uuml;hler MTSD technical data &nearr;</a></p>
+      <p class="footer-notes m-0">Educational cutaway; geometry, particle scale and vibration are illustrative. Live values are simulated; capacity figures are manufacturer maxima. Idealised separation is not a performance guarantee.</p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 001</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -1094,11 +1237,12 @@
       function updateTelemetry() {
         $('pressure-value').textContent=(12+.065*Math.sin(simTime*.7)+.015*Math.sin(simTime*2.2)).toFixed(1);
         $('air-value').textContent=(130+.44*Math.sin(simTime*.8)).toFixed(1);
+        if (window.__sagmaFaultMode) return;
         const total=counts.grainAtB+counts.stoneAtB;
         const purity=total?100*counts.grainAtB/total:100;
         $('purity-value').textContent=purity.toFixed(1);
         $('purity-fill').style.width=`${purity}%`;
-        $('parcel-count').textContent=counts.grainAtB.toLocaleString('en');
+        $('parcel-count').textContent=(662 + counts.grainAtB).toLocaleString('en');
         $('crossover-count').textContent=String(counts.wrong);
         $('separation-status').textContent=counts.wrong===0?'VERIFIED':'CHECK';
       }
@@ -1170,6 +1314,128 @@
         frame(){return canvas.toDataURL('image/png');}
       };
     } catch(error) { showFailure(error); }
+  </script>
+  <script>
+    /* Live Pneumatic Flow & Valve Manifold + Fault Simulator */
+    (function () {
+      const layer = document.getElementById('manifold-particles');
+      const wrap = document.getElementById('manifold-wrap');
+      const flap = document.getElementById('splitter-flap');
+      if (!layer) return;
+
+      let flowSpeed = 1;
+      let faultMode = false;
+      let splitterUpper = true;
+      window.__sagmaFaultMode = false;
+
+      // Flow speed buttons
+      document.querySelectorAll('.flow-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          flowSpeed = Number(btn.dataset.flowSpeed);
+          document.querySelectorAll('.flow-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          wrap.classList.toggle('manifold-paused', flowSpeed === 0);
+        });
+      });
+
+      // Y-splitter toggle on click
+      const yNode = document.getElementById('y-splitter-node');
+      if (yNode && flap) {
+        yNode.addEventListener('click', () => {
+          splitterUpper = !splitterUpper;
+          flap.setAttribute('y2', splitterUpper ? '76' : '108');
+        });
+      }
+
+      // Fault Simulator controls
+      const btnAirDrop = document.getElementById('btn-sim-air-drop');
+      const btnReset = document.getElementById('btn-reset-cal');
+      const applyCalibration = (isFault) => {
+        faultMode = isFault;
+        window.__sagmaFaultMode = isFault;
+        btnAirDrop.classList.toggle('sim-active', isFault);
+        const purityVal = document.getElementById('purity-value');
+        const purityFill = document.getElementById('purity-fill');
+        const purityWrap = document.getElementById('purity-number-wrap');
+        const purityTrack = document.getElementById('purity-track');
+        const crossoverEl = document.getElementById('crossover-count');
+        const airStatus = document.getElementById('air-cushion-status');
+        const sepStatus = document.getElementById('separation-status');
+        if (isFault) {
+          purityVal.textContent = '84.2';
+          purityFill.style.width = '84.2%';
+          purityWrap.classList.add('fault');
+          purityTrack.classList.add('fault');
+          crossoverEl.textContent = '14';
+          airStatus.textContent = 'LOW PRESSURE';
+          airStatus.classList.add('warn');
+          sepStatus.textContent = 'FAULT DETECTED';
+          sepStatus.classList.add('warn');
+        } else {
+          purityVal.textContent = '100.0';
+          purityFill.style.width = '100%';
+          purityWrap.classList.remove('fault');
+          purityTrack.classList.remove('fault');
+          crossoverEl.textContent = '0';
+          airStatus.textContent = 'STABLE';
+          airStatus.classList.remove('warn');
+          sepStatus.textContent = 'VERIFIED';
+          sepStatus.classList.remove('warn');
+        }
+      };
+      btnAirDrop?.addEventListener('click', () => applyCalibration(!faultMode));
+      btnReset?.addEventListener('click', () => applyCalibration(false));
+
+      // Particle simulation (60fps SVG circles)
+      const NS = 'http://www.w3.org/2000/svg';
+      const particles = Array.from({ length: 24 }, (_, i) => {
+        const dense = i % 3 === 0;
+        const el = document.createElementNS(NS, 'circle');
+        el.setAttribute('r', dense ? '3.3' : '2.8');
+        el.setAttribute('fill', dense ? (i % 6 === 0 ? '#EA580C' : '#475569') : '#FDB813');
+        el.setAttribute('stroke', dense ? '#1E293B' : '#FFFBEB');
+        el.setAttribute('stroke-width', '0.7');
+        layer.appendChild(el);
+        return { el, dense, t: i / 24, jitter: ((i % 5) - 2) * 1.1, cross: i % 6 === 0 };
+      });
+
+      let last = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        for (const p of particles) {
+          p.t = (p.t + dt * 0.22 * flowSpeed) % 1;
+          let x, y;
+          if (p.t < 0.7) {
+            // Chamber 01 -> 04
+            const u = p.t / 0.7;
+            x = 104 + u * 308;
+            y = 92 + p.jitter;
+          } else {
+            // Split into Outlet B (upper) or Outlet C (lower)
+            const u = (p.t - 0.7) / 0.3;
+            const goUpper = !p.dense || (faultMode && p.cross);
+            const targetY = goUpper ? 44 : 140;
+            if (u < 0.45) {
+              const s = u / 0.45;
+              x = 412 + s * 44;
+              y = 92 + s * (targetY - 92) + p.jitter;
+            } else {
+              const s = (u - 0.45) / 0.55;
+              x = 456 + s * 54;
+              y = targetY + p.jitter;
+            }
+          }
+          p.el.setAttribute('cx', x.toFixed(1));
+          p.el.setAttribute('cy', y.toFixed(1));
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>

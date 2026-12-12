@@ -84,3 +84,33 @@ body {
 .animate-pop-in { animation: pop-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-hero-bg { animation: hero-ken-burns 20s ease-in-out infinite alternate; }
 .animate-hero-rise { animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ───────── SAGMA Student Portal design system ───────── */
+.portal { --emerald:#00382B; --white:#FDFEFE; --slate:#F4F7F6; --line:#D8E2DF; --gold:#FDB813; --cyan:#0EA5E9; --teal:#14B8A6;
+  background: var(--white); color: var(--emerald); font-family: "Manrope", var(--font-sans); }
+.font-display { font-family: "Cinzel", "Times New Roman", serif; }
+/* architectural corner ticks */
+.ticks { --tc: #00382B; --tl: 9px; position: relative;
+  background-image:
+    linear-gradient(var(--tc),var(--tc)), linear-gradient(var(--tc),var(--tc)),
+    linear-gradient(var(--tc),var(--tc)), linear-gradient(var(--tc),var(--tc)),
+    linear-gradient(var(--tc),var(--tc)), linear-gradient(var(--tc),var(--tc)),
+    linear-gradient(var(--tc),var(--tc)), linear-gradient(var(--tc),var(--tc));
+  background-repeat: no-repeat;
+  background-size: var(--tl) 1.5px, 1.5px var(--tl), var(--tl) 1.5px, 1.5px var(--tl), var(--tl) 1.5px, 1.5px var(--tl), var(--tl) 1.5px, 1.5px var(--tl);
+  background-position: 3px 3px, 3px 3px, calc(100% - 3px) 3px, calc(100% - 3px) 3px, 3px calc(100% - 3px), 3px calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) calc(100% - 3px);
+}
+.ticks-gold { --tc: #FDB813; }
+.ticks-cyan { --tc: #0EA5E9; }
+.bp-grid { background-color:#00382B; background-image: linear-gradient(rgba(14,165,233,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(14,165,233,.12) 1px, transparent 1px); background-size: 22px 22px; }
+
+/* hero ambient motion (zero-cost, code-driven) */
+@keyframes grain-drift { 0% { transform: translate3d(0,0,0) rotate(0); opacity:0 } 10% { opacity:.9 } 90% { opacity:.8 } 100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(260deg); opacity:0 } }
+@keyframes rays { 0%,100% { opacity:.35; transform: translateX(-2%) skewX(-6deg) } 50% { opacity:.6; transform: translateX(2%) skewX(-3deg) } }
+@keyframes sway { 0%,100% { transform: rotate(-1.4deg) } 50% { transform: rotate(1.4deg) } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(253,184,19,.6) } 100% { box-shadow: 0 0 0 10px rgba(253,184,19,0) } }
+.grain { position:absolute; width:5px; height:3px; border-radius:50%; background: radial-gradient(#ffe7a3,#c98d0c); animation: grain-drift linear infinite; }
+.rays { background: conic-gradient(from 180deg at 50% -10%, transparent 40%, rgba(255,240,190,.18) 46%, transparent 50%, rgba(255,240,190,.14) 54%, transparent 60%); animation: rays 15s ease-in-out infinite; }
+.sway { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
+.pin-pulse { animation: pulse-ring 1.6s ease-out infinite; }
+@keyframes spin3d { from { transform: rotateX(-14deg) rotateY(0) } to { transform: rotateX(-14deg) rotateY(360deg) } }
