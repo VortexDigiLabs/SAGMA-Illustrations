@@ -353,6 +353,30 @@
 .component.active .component-name { color:#00382B; font-weight:700; }
 @media(max-width:960px) { .analysis { grid-template-columns:1fr; } .components { grid-template-columns:repeat(3,1fr); } }
 @media(max-width:560px) { .components { grid-template-columns:repeat(2,1fr); } .fault-controls { grid-template-columns:1fr; } }
+/* Dark mode theme support (toggled from portal header via ?theme=dark or postMessage) */
+html.poster-dark, html.poster-dark body { background:#0d1512 !important; color:#E2E8F0 !important; }
+html.poster-dark .poster { background:#0d1512 !important; color:#E2E8F0 !important; }
+html.poster-dark .topbar, html.poster-dark .intro, html.poster-dark .figure, html.poster-dark .telemetry, html.poster-dark .analysis, html.poster-dark .footer { border-color:rgba(255,255,255,.12) !important; }
+html.poster-dark h1, html.poster-dark h2, html.poster-dark .metric-value, html.poster-dark .process-head h2, html.poster-dark .component.active .component-number, html.poster-dark .component.active .component-name { color:#FDFEFE !important; }
+html.poster-dark .lead, html.poster-dark .metric-label, html.poster-dark .metric-note, html.poster-dark .process-intro, html.poster-dark .footer-notes, html.poster-dark .eyebrow { color:#94A3B8 !important; }
+html.poster-dark .metric, html.poster-dark .controls, html.poster-dark .scene-caption, html.poster-dark .process-panel, html.poster-dark .process-detail, html.poster-dark .component { background:#13201c !important; border-color:#1f3830 !important; color:#E2E8F0 !important; }
+html.poster-dark .process-detail p, html.poster-dark .component-name { color:#CBD5E1 !important; }
+html.poster-dark .manifold-wrap { background:#0b1411 !important; border-color:#1f3830 !important; }
+html.poster-dark .chamber-box { fill:#13201c !important; stroke:#335c4e !important; }
+html.poster-dark .chamber-hdr { fill:#1b332b !important; }
+html.poster-dark .flow-node.active .chamber-box { fill:#192e27 !important; stroke:#FDB813 !important; }
+html.poster-dark .flow-node.active .chamber-hdr { fill:#FDB813 !important; }
+html.poster-dark .chamber-code, html.poster-dark .chamber-title { fill:#FDFEFE !important; }
+html.poster-dark .flow-node.active .chamber-code { fill:#00382B !important; }
+html.poster-dark .chamber-sub { fill:#94A3B8 !important; }
+html.poster-dark .conduit-inner { stroke:#1e3830 !important; }
+html.poster-dark .flow-ctrl { background:#0b1411 !important; border-color:#1f3830 !important; }
+html.poster-dark .flow-btn { color:#CBD5E1 !important; }
+html.poster-dark .flow-btn.active { background:#FDB813 !important; color:#00382B !important; }
+html.poster-dark .flow-btn.active .dot { background:#00382B !important; }
+html.poster-dark .component:hover, html.poster-dark .component.active { background:#182b25 !important; border-color:#FDB813 !important; }
+html.poster-dark .control-button, html.poster-dark .stage-button, html.poster-dark .feed-select { background:#13201c !important; color:#FDFEFE !important; border-color:#26453b !important; }
+html.poster-dark .control-button.primary, html.poster-dark .stage-button.active { background:#FDB813 !important; color:#00382B !important; border-color:#FDB813 !important; }
 </style>
 </head>
 <body>
@@ -1316,6 +1340,15 @@
     } catch(error) { showFailure(error); }
   </script>
   <script>
+    /* Theme sync from parent portal (?theme=dark or postMessage) */
+    (function () {
+      const applyTheme = (t) => document.documentElement.classList.toggle('poster-dark', t === 'dark');
+      applyTheme(new URLSearchParams(location.search).get('theme'));
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'sagma-poster-theme') applyTheme(e.data.theme);
+      });
+    })();
+
     /* Live Pneumatic Flow & Valve Manifold + Fault Simulator */
     (function () {
       const layer = document.getElementById('manifold-particles');
