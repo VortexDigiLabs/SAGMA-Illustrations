@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "./Logo";
 import MachineArt from "./MachineArt";
 import DestonerModal from "./DestonerModal";
+import GrainFlowWorkbench, { type GrainFocus } from "./GrainFlowWorkbench";
 import { DESTONER_CLOUDINARY_DIAGRAMS } from "../data/avatars";
 import { INSTRUCTORS, LINE_ORDER, MACHINES, STAGES, type PortalMachine, type StageId } from "../data/portalMachines";
 
@@ -102,12 +103,6 @@ export default function Portal() {
   const pillCls = (on: boolean) =>
     `rounded-full px-3 py-1 text-[13px] font-semibold transition ${on ? "bg-[#FDFEFE] text-[#00382B]" : "text-white/85 hover:text-white"}`;
 
-  const activeLabel = stage
-    ? `${stageLabel(stage)} (${count(stage)} units active)`
-    : instructor
-      ? `${INSTRUCTORS.find((i) => i.name === instructor)!.discipline} · ${instructor}`
-      : `All stages (${TOTAL} units active)`;
-
   return (
     <div className="portal min-h-screen">
       {/* ═════════ NAV (overlaid) ═════════ */}
@@ -207,57 +202,17 @@ export default function Portal() {
         </div>
       </section>
 
-      {/* ═════════ STAGE NAVIGATOR ═════════ */}
-      <section id="stages" className="border-b border-[#D8E2DF] bg-[#FDFEFE] py-8">
-        <div className="mx-auto max-w-7xl px-3 sm:px-5">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="text-base font-extrabold uppercase tracking-wide sm:text-lg">Milling Process Stage Navigator</h2>
-            <button onClick={resetAll} className="rounded-full border border-[#D8E2DF] px-3 py-1 text-xs font-bold hover:border-[#00382B]" data-testid="reset-stages">Show all {TOTAL}</button>
-          </div>
-          <div className="relative">
-            <div className="absolute left-4 right-4 top-[22px] hidden h-0.5 bg-[#D8E2DF] md:block" />
-            <ol className="relative grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-              {STAGES.map((s, i) => {
-                const on = stage === s.id;
-                return (
-                  <li key={s.id}>
-                    <button onClick={() => pickStage(s.id)} aria-pressed={on} data-testid={`stage-${s.id}`}
-                      className={`ticks flex h-12 w-full items-center gap-2 rounded-md border px-2.5 text-left text-[13px] font-bold transition ${on ? "ticks-gold border-[#FDB813] bg-[#FDB813] text-[#00382B] shadow-md" : "border-[#D8E2DF] bg-[#F4F7F6] hover:border-[#00382B]"}`}>
-                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${on ? "bg-[#00382B] text-[#FDB813]" : "bg-[#00382B] text-white"}`}>{count(s.id)}</span>
-                      <span className="leading-tight">{i + 1}. {s.label}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-          <p className="mt-3 text-center text-xs font-bold uppercase tracking-wider" data-testid="stage-status">Process Stage: {activeLabel}</p>
-        </div>
-      </section>
-
-      {/* ═════════ INSTRUCTORS ═════════ */}
-      <section id="instructors" className="bg-[#FDFEFE] pt-8">
-        <div className="mx-auto max-w-7xl px-3 sm:px-5">
-          <h2 className="mb-3 text-base font-extrabold uppercase tracking-wide sm:text-lg">Instructor Lab Guides</h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {INSTRUCTORS.map((p) => {
-              const on = instructor === p.name;
-              return (
-                <button key={p.name} data-testid={`instructor-${p.name.split(" ")[0].toLowerCase()}`} aria-pressed={on}
-                  onClick={() => { setStage(null); setInstructor(on ? null : p.name); }}
-                  className={`ticks flex items-center gap-3 rounded-md border-2 p-3 text-left transition ${on ? "ticks-gold border-[#FDB813] bg-[#FFF8E1]" : "border-[#D8E2DF] bg-[#F4F7F6] hover:border-[#00382B]/40"}`}>
-                  <img src={p.img} alt={p.name} className="h-12 w-12 shrink-0 rounded-full border border-[#D8E2DF] bg-white object-cover object-top" />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-extrabold">{p.name}</span>
-                    <span className="block text-[12px] text-[#00382B]/75">{p.role}</span>
-                    <span className="block text-[12px] font-semibold text-[#0b7a63]">{p.discipline}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* ═════════ GRAIN-FLOW WORKBENCH (Stages + Official SAGMA Avatars) ═════════ */}
+      <GrainFlowWorkbench
+        stage={stage}
+        instructor={instructor}
+        grainFocus={pill === "maize" || pill === "wheat" ? pill : "all"}
+        onSelectStage={(s) => pickStage(s)}
+        onSelectInstructor={(name) => { setStage(null); setInstructor(name); }}
+        onChangeGrainFocus={(g: GrainFocus) => setPill(g)}
+        onResetAll={resetAll}
+        onViewRelatedUnits={(name) => { setStage(null); setInstructor(name); scrollTo("directory"); }}
+      />
 
       {/* ═════════ DIRECTORY (All unit info & Interactive Viewer live inside each unit card/modal) ═════════ */}
       <section id="directory" className="scroll-mt-0 bg-[#FDFEFE] py-8">

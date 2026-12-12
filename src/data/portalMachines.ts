@@ -38,10 +38,10 @@ export const STAGES: { id: StageId; label: string; short: string; instructor: st
 ];
 
 export const INSTRUCTORS = [
-  { name: "Thabo Maizewell", role: "Senior Milling Instructor", discipline: "Intake & Conditioning", stages: ["intake", "conditioning"] as StageId[], img: "/assets/avatars/thabo.png" },
-  { name: "Caleb Millstone", role: "Milling Engineer", discipline: "Roller Milling", stages: ["roller"] as StageId[], img: "/assets/avatars/caleb.png" },
-  { name: "Nadia Branwell", role: "Science Instructor", discipline: "Separation & Sifting", stages: ["sifting"] as StageId[], img: "/assets/avatars/nadia.png" },
-  { name: "Aisha Wheatley", role: "QA Specialist", discipline: "QA & Lab Testing", stages: ["qa"] as StageId[], img: "/assets/avatars/aisha.png" },
+  { name: "Thabo Maizewell", role: "Senior Milling Instructor", discipline: "Intake, Cleaning & Conditioning", stages: ["intake", "conditioning"] as StageId[], img: "/assets/avatars/thabo-official.jpg" },
+  { name: "Caleb Millstone", role: "Milling Engineer", discipline: "Roller Milling & Mechanical Action", stages: ["roller"] as StageId[], img: "/assets/avatars/caleb-official.jpg" },
+  { name: "Nadia Branwell", role: "Science Instructor", discipline: "Separation, Sifting & Purifying", stages: ["sifting"] as StageId[], img: "/assets/avatars/nadia-official.jpg" },
+  { name: "Aisha Wheatley", role: "QA Specialist", discipline: "Quality Assurance, Moisture & Lab Testing", stages: ["qa"] as StageId[], img: "/assets/avatars/aisha-official.jpg" },
 ];
 
 // [prefix, model, name, art, grain, cutaway, shortSpec, purpose, flagship?]
