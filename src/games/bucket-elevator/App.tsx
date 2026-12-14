@@ -969,22 +969,49 @@ export default function App() {
           </div>
         </div>
 
-        {/* TOP-RIGHT RESERVED EXCLUSIVELY FOR GAME MENU BUTTON */}
-        <button
-          type="button"
-          onClick={() => {
-            gameAudio.playCrispClick();
-            if (gameState.status === 'PLAYING' && !activeDiagnostic) {
-              setIsGameMenuOpen((open) => !open);
-            } else if (gameState.status === 'START') {
-              setIsHowToPlayOpen(true);
-            }
-          }}
-          aria-label="Open Game Menu"
-          className="shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg bg-[#222831] hover:bg-[#2d3642] border border-[#FDB813]/80 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
-          <Menu size={14} className="text-[#FDB813]" />
-          <span>Menu</span>
-        </button>
+        {/* TOP-RIGHT: QUICK AUDIO TOGGLE & GAME MENU BUTTON */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              const nextMuted = !(isMusicMuted && isSfxMuted);
+              setIsMusicMuted(nextMuted);
+              if (nextMuted !== isSfxMuted) {
+                const nowMuted = gameAudio.toggleMute();
+                setIsSfxMuted(nowMuted);
+              }
+              if (!nextMuted) {
+                gameAudio.playCrispClick();
+              }
+            }}
+            aria-label={isMusicMuted && isSfxMuted ? 'Unmute game audio' : 'Mute game audio'}
+            className="shrink-0 min-h-[34px] px-2 py-1 rounded-lg bg-[#222831] hover:bg-[#2d3642] border border-emerald-500/60 text-white text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+            {isMusicMuted && isSfxMuted ? (
+              <VolumeX size={14} className="text-red-400" />
+            ) : (
+              <Volume2 size={14} className="text-emerald-400" />
+            )}
+            <span className="max-[440px]:hidden">
+              {isMusicMuted && isSfxMuted ? 'Muted' : 'Sound'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              gameAudio.playCrispClick();
+              if (gameState.status === 'PLAYING' && !activeDiagnostic) {
+                setIsGameMenuOpen((open) => !open);
+              } else if (gameState.status === 'START') {
+                setIsHowToPlayOpen(true);
+              }
+            }}
+            aria-label="Open Game Menu"
+            className="shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg bg-[#222831] hover:bg-[#2d3642] border border-[#FDB813]/80 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+            <Menu size={14} className="text-[#FDB813]" />
+            <span>Menu</span>
+          </button>
+        </div>
       </header>
 
       {/* MAIN RESPONSIVE CANVAS PLAYFIELD */}

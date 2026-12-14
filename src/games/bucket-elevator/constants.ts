@@ -217,13 +217,13 @@ export const CONFIG = {
 
   // --- Audio ---
   defaultMusicVolume: {
-    value: 0.18,
+    value: 0.45,
     type: 'number',
     label: 'Default Music Volume',
     group: 'AUDIO',
   },
   defaultSfxVolume: {
-    value: 0.65,
+    value: 0.8,
     type: 'number',
     label: 'Default SFX Volume',
     group: 'AUDIO',

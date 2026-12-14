@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { LogoMark } from "./Logo";
 
 const INTRO_VIDEO_URL =
-  "https://res.cloudinary.com/ddfuc0ktg/video/upload/f_auto,q_auto/sagma-intro-30s_ejqiia.mp4";
+  "https://res.cloudinary.com/ddfuc0ktg/video/upload/sagma-intro-30s_ejqiia.mp4";
 const INTRO_POSTER_URL = "/assets/hero-wide.jpg";
 
 export default function IntroVideo() {
@@ -13,6 +13,8 @@ export default function IntroVideo() {
     setStarted(true);
     const v = videoRef.current;
     if (v) {
+      v.muted = false;
+      v.volume = 1;
       v.play().catch(() => {});
     }
   };
