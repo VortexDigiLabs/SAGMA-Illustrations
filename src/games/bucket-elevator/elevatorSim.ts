@@ -1354,9 +1354,9 @@ function drawFloorAndOperator(
     const text = sim.operatorCallout;
     ctx.font = `700 12px ${THEME.fontDisplay}`;
     const textW = ctx.measureText(text).width;
-    const boxW = Math.min(266, textW + 24);
-    const boxX = clamp(446 - boxW / 2, 358, 590 - boxW);
-    const boxY = opY - 38;
+    const boxW = Math.min(256, textW + 24);
+    const boxX = clamp(436 - boxW / 2, 344, 544 - boxW);
+    const boxY = opY - 44;
 
     drawRoundedRect(ctx, boxX, boxY, boxW, 30, 8);
     ctx.fillStyle = isDanger
@@ -1529,7 +1529,7 @@ function drawBucketElevatorCutaway(
     const isActive = sim.surgeActiveTimer > 0;
     const alertColor = isActive ? THEME.criticalRed : THEME.alertAmber;
     ctx.globalAlpha = 0.55 + 0.45 * pulse;
-    drawRoundedRect(ctx, 554, 374, 118, 34, 7);
+    drawRoundedRect(ctx, 554, 360, 118, 34, 7);
     ctx.fillStyle = isActive
       ? 'rgba(185, 28, 28, 0.95)'
       : 'rgba(180, 83, 9, 0.95)';
@@ -1544,7 +1544,7 @@ function drawBucketElevatorCutaway(
         ? 'SURGE FLOW!'
         : `SURGE IN ${sim.surgeTelegraphTimer.toFixed(1)}s`,
       613,
-      395,
+      381,
     );
     // Flashing downward arrows into hopper
     ctx.strokeStyle = alertColor;
