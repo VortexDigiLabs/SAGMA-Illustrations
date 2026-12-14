@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "./Logo";
 import IntroVideo from "./IntroVideo";
+import BucketElevatorSection from "./BucketElevatorSection";
 import MachineArt from "./MachineArt";
 import DestonerModal from "./DestonerModal";
 import GrainFlowWorkbench, { type GrainFocus } from "./GrainFlowWorkbench";
@@ -205,6 +206,9 @@ export default function Portal() {
 
       {/* ═════════ 30S INTRO VIDEO ═════════ */}
       <IntroVideo />
+
+      {/* ═════════ BUCKET ELEVATOR SHIFT CHALLENGE ═════════ */}
+      <BucketElevatorSection />
 
       {/* ═════════ GRAIN-FLOW WORKBENCH (Stages + Official SAGMA Avatars) ═════════ */}
       <GrainFlowWorkbench

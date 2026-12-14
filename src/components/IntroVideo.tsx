@@ -7,30 +7,32 @@ export default function IntroVideo() {
   return (
     <section
       aria-label="SAGMA Introduction Video"
-      className="mx-auto w-full max-w-7xl px-5 pt-2 pb-10 sm:px-8"
+      className="w-full bg-[#00241b] pt-8 pb-6 text-white"
     >
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-surface-2 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-brand-dark/80 px-5 py-3">
-          <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            <h2 className="text-sm font-bold tracking-wide text-white sm:text-base">
-              Welcome to the SAGMA Illustration Library
-            </h2>
+      <div className="mx-auto w-full max-w-7xl px-3 sm:px-5">
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0f172a] shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FDB813]/40 bg-[#00382B] px-4 py-3 sm:px-5">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FDB813]" aria-hidden="true" />
+              <h2 className="text-sm font-extrabold tracking-wide text-white sm:text-base">
+                Welcome to the SAGMA Illustration Library
+              </h2>
+            </div>
+            <span className="text-xs font-semibold text-emerald-100/80">30s Overview</span>
           </div>
-          <span className="text-xs font-medium text-slate-300">30s Overview</span>
-        </div>
 
-        <div className="relative aspect-video w-full bg-black">
-          <video
-            src={INTRO_VIDEO_URL}
-            poster={INTRO_POSTER_URL}
-            controls
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-contain"
-          >
-            Your browser does not support HTML5 video playback.
-          </video>
+          <div className="relative aspect-video w-full bg-black">
+            <video
+              src={INTRO_VIDEO_URL}
+              poster={INTRO_POSTER_URL}
+              controls
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-contain"
+            >
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
         </div>
       </div>
     </section>
