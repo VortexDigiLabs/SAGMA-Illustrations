@@ -88,9 +88,16 @@
     .ready .pin { opacity:1; }
     .pin-anchor { position:absolute; width:11px; height:11px; border:2px solid var(--gold); background:var(--green); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 4px rgba(253,184,19,.14); }
     .pin-leader { position:absolute; width:48px; height:1px; left:-34px; top:-34px; background:var(--slate); transform:rotate(45deg); transform-origin:left center; }
-    .pin-label { position:absolute; bottom:33px; right:34px; white-space:nowrap; padding:6px 0 5px; border-bottom:1px solid var(--slate); text-align:right; font:500 10px/1.5 var(--mono); letter-spacing:.02em; text-shadow:0 0 5px var(--paper),0 0 10px var(--paper); }
-    .pin-label small { display:block; color:var(--slate); font-size:9px; font-weight:400; margin-top:2px; }
+    .pin-label { position:absolute; bottom:33px; right:34px; white-space:nowrap; padding:6px 10px 6px; border:1px solid rgba(33,37,41,.18); border-bottom:2px solid var(--green); background:rgba(245,243,238,.96); color:var(--ink); box-shadow:0 4px 14px rgba(33,37,41,.14); text-align:right; font:600 10px/1.5 var(--mono); letter-spacing:.02em; }
+    .pin-label small { display:block; color:#334155; font-size:9px; font-weight:500; margin-top:2px; }
     .pin-label b { display:inline-grid; place-items:center; width:18px; height:18px; margin-right:6px; background:var(--gold); color:var(--green); font-size:10px; font-weight:500; text-shadow:none; }
+    .photoreal-layer { position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; transition:opacity .45s ease; background:var(--paper); }
+    .photoreal-layer img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .45s ease; }
+    .photoreal-layer img.exploded-plate { opacity:0; }
+    .photoreal-mode .photoreal-layer { opacity:1; }
+    .photoreal-mode.exploded .photoreal-layer img.assembled-plate { opacity:0; }
+    .photoreal-mode.exploded .photoreal-layer img.exploded-plate { opacity:1; }
+    .photoreal-mode #callout-pin { opacity:0; }
     .pin.right .pin-label { right:auto; left:34px; text-align:left; }
     .pin.right .pin-leader { left:0; top:0; transform:rotate(-45deg); transform-origin:left center; }
     .orbit-hint { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); white-space:nowrap; font:400 9px var(--mono); color:var(--slate); z-index:3; background:var(--paper); padding:8px 12px; opacity:0; transition:opacity .2s; pointer-events:none; }
@@ -102,7 +109,7 @@
     .stage-caption p { display:inline; font-size:12px; line-height:1.5; color:var(--slate); margin:0 0 0 12px; }
     .section-tag { font:400 9px var(--mono); letter-spacing:.04em; color:var(--slate); white-space:nowrap; }
     .controls { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:12px 0; display:flex; align-items:center; justify-content:space-between; gap:15px; }
-    .control-actions { display:flex; align-items:center; gap:9px; }
+    .control-actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
     .control-button { display:flex; align-items:center; justify-content:center; gap:8px; height:36px; padding:0 14px; background:transparent; border:1px solid var(--rule); font-size:11px; font-weight:550; transition:background .2s,color .2s,border-color .2s; }
     .control-button:hover { border-color:var(--green); background:rgba(0,56,43,.04); }
     .control-button.primary { background:var(--green); border-color:var(--green); color:var(--paper); min-width:92px; }
@@ -274,126 +281,120 @@
       .poster,.figure,.intro { animation:none; }
       .figure,.telemetry,.analysis,.component-section,.footer { break-inside:avoid; }
     }
-  /* ───────── CONSOLE REDESIGN: 02 / THE PROCESS, 03 / SEPARATION CHECK & TELEMETRY BLADES ───────── */
-.analysis { display:grid; grid-template-columns:1.55fr 1fr; gap:14px; padding:18px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); align-items:stretch; }
-.process-panel { position:relative; background:#F7F6F2; background-image:linear-gradient(rgba(0,56,43,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,56,43,.045) 1px,transparent 1px); background-size:20px 20px; border:1px solid #D8E2DF; border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
-.process-panel::before,.purity-panel::before { content:''; position:absolute; inset:4px; pointer-events:none; background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor); background-repeat:no-repeat; background-size:8px 1.5px,1.5px 8px; background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%; opacity:.35; }
-.process-panel::before { color:#00382B; }
-.purity-panel::before { color:#FDB813; opacity:.45; }
-.process-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; }
-.process-head h2 { margin:2px 0 2px; font-size:20px; line-height:1.15; color:#00382B; }
-.process-intro { margin:0; font-size:11.5px; color:#475569; }
-.flow-ctrl { display:inline-flex; align-items:center; gap:2px; background:#E9ECEA; border:1px solid #CFD8D4; border-radius:999px; padding:2px; }
-.flow-btn { display:inline-flex; align-items:center; gap:5px; border:0; background:transparent; color:#00382B; font:600 10px/1 var(--mono); letter-spacing:.03em; padding:6px 10px; border-radius:999px; cursor:pointer; transition:background .15s,color .15s; white-space:nowrap; }
-.flow-btn:hover { background:rgba(0,56,43,.08); }
-.flow-btn.active { background:#00382B; color:#FDFEFE; }
-.flow-btn .dot { width:6px; height:6px; border-radius:50%; background:#FDB813; display:none; }
-.flow-btn.active .dot { display:inline-block; }
-.manifold-wrap { position:relative; background:rgba(255,255,255,.55); border:1px solid #D8E2DF; border-radius:5px; padding:6px 4px; overflow:hidden; }
-.process-svg { width:100%; height:auto; display:block; overflow:visible; }
-.chamber-box { fill:#FDFEFE; stroke:#94A3B8; stroke-width:1.4; transition:stroke .2s,fill .2s,filter .2s; }
-.chamber-hdr { fill:#E2E8F0; transition:fill .2s; }
-.chamber-code { font:700 8px var(--mono); fill:#00382B; letter-spacing:.05em; }
-.chamber-title { font:700 9.5px 'DM Sans',sans-serif; fill:#00382B; }
-.chamber-sub { font:500 7px var(--mono); fill:#64748B; }
-.flow-node { cursor:pointer; outline:none; }
-.flow-node:hover .chamber-box,.flow-node:focus-visible .chamber-box { stroke:#00382B; stroke-width:1.8; }
-.flow-node.active .chamber-box { stroke:#FDB813; stroke-width:2.2; fill:#FFFDF5; filter:drop-shadow(0 2px 6px rgba(253,184,19,.28)); }
-.flow-node.active .chamber-hdr { fill:#FDB813; }
-.conduit-outer { fill:none; stroke:#94A3B8; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; opacity:.38; }
-.conduit-inner { fill:none; stroke:#FFFFFF; stroke-width:6.5; stroke-linecap:round; stroke-linejoin:round; opacity:.75; }
-.vib-line { stroke:#00382B; stroke-width:1.1; stroke-linecap:round; opacity:.55; animation:vib-shake .22s linear infinite; }
-.manifold-paused .vib-line { animation-play-state:paused; }
-@keyframes vib-shake { 0%,100% { transform:translate(0,0); } 50% { transform:translate(1.5px,-1px); } }
-.splitter-gate { cursor:pointer; transition:transform .25s ease; transform-origin:388px 92px; }
-.process-detail { display:flex; align-items:flex-start; gap:10px; background:#FFFFFF; border:1px solid #D8E2DF; border-left:3px solid #FDB813; border-radius:4px; padding:9px 12px; }
-.process-detail-index { font:700 12px var(--mono); background:#00382B; color:#FDB813; padding:2px 6px; border-radius:3px; flex-shrink:0; font-variant-numeric:tabular-nums; }
-.process-detail p { margin:0; font-size:12px; line-height:1.45; color:#1E293B; }
-
-/* Right Column: Recessed Academy Emerald Telemetry Module */
-.purity-panel { position:relative; z-index:2; background:#00382B; color:#FDFEFE; border:1px solid #165244; border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:11px; overflow:hidden; box-shadow:inset 0 2px 12px rgba(0,0,0,.22); font-variant-numeric:tabular-nums; }
-.purity-panel .panel-kicker { color:#86EFAC; font:600 9.5px var(--mono); letter-spacing:.08em; }
-.purity-panel .panel-kicker span { color:#FDB813; }
-.purity-row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-bottom:8px; border-bottom:1px solid #165244; }
-.purity-number { font:700 38px/1 var(--mono); color:#FDFEFE; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-.purity-number small { font-size:18px; color:#FDB813; margin-left:2px; }
-.purity-number.fault { color:#FDB813; }
-.purity-word { font:600 9px/1.35 var(--mono); color:#A7F3D0; text-align:right; letter-spacing:.06em; }
-.purity-track { height:6px; width:100%; background:#00241B; border:1px solid #165244; border-radius:999px; overflow:hidden; }
-.purity-track span { display:block; height:100%; width:100%; background:linear-gradient(90deg,#14B8A6,#FDB813); transition:width .35s ease,background .35s ease; }
-.purity-track.fault span { background:#EA580C; }
-.parcel-counter { display:flex; justify-content:space-between; align-items:center; gap:8px; font:500 10px var(--mono); color:#A7F3D0; font-variant-numeric:tabular-nums; }
-.parcel-counter b { color:#FDFEFE; font-weight:700; }
-.checklist { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
-.checklist li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #165244; font-size:11.5px; color:#E2E8F0; }
-.checklist li span:first-child { display:inline-flex; align-items:center; gap:6px; }
-.checklist li svg { width:12px; height:12px; color:#FDB813; flex-shrink:0; }
-.check-state { font:700 9px/1 var(--mono); padding:3px 6px; border-radius:3px; background:rgba(20,184,166,.18); color:#5EEAD4; letter-spacing:.04em; white-space:nowrap; }
-.check-state.warn { background:rgba(234,88,12,.25); color:#FDBA74; border:1px solid rgba(251,146,60,.45); }
-.fault-controls { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:auto; padding-top:8px; border-top:1px solid #165244; }
-.fault-btn { border:1px solid #165244; background:#00241B; color:#FDFEFE; font:700 9.5px/1.2 var(--mono); padding:8px 8px; border-radius:4px; cursor:pointer; transition:all .15s; text-align:center; }
-.fault-btn:hover { border-color:#FDB813; color:#FDB813; }
-.fault-btn.sim-active { background:#EA580C; border-color:#FB923C; color:#FFFFFF; }
-.fault-btn.reset-btn { background:#FDB813; border-color:#FDB813; color:#00382B; }
-.fault-btn.reset-btn:hover { background:#FFC93D; color:#00382B; }
-
-/* Bottom Interactive Component Index: Tactile Telemetry Blades */
-.component-section { padding:16px 0 18px; }
-.component-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.components { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
-.component { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px; background:#F7F6F2; border:1px solid #D8E2DF; border-top:3px solid #CBD5E1; border-radius:4px; cursor:pointer; text-align:left; transition:all .15s; }
-.component:hover { border-color:#00382B; border-top-color:#00382B; background:#FFFFFF; }
-.component.active { border-color:#00382B; border-top:3px solid #FDB813; background:#FFFFFF; box-shadow:0 3px 10px rgba(0,56,43,.08); padding-top:10px; }
-.blade-top { width:100%; display:flex; align-items:center; justify-content:space-between; gap:4px; }
-.component-number { font:700 13px var(--mono); color:#64748B; font-variant-numeric:tabular-nums; }
-.component.active .component-number { color:#00382B; }
-.blade-wave { width:26px; height:12px; color:#94A3B8; }
-.component.active .blade-wave { color:#FDB813; }
-.component-name { font-size:11px; font-weight:600; line-height:1.25; color:#1E293B; }
-.component.active .component-name { color:#00382B; font-weight:700; }
-@media(max-width:960px) { .analysis { grid-template-columns:1fr; } .components { grid-template-columns:repeat(3,1fr); } }
-@media(max-width:560px) { .components { grid-template-columns:repeat(2,1fr); } .fault-controls { grid-template-columns:1fr; } }
-/* Dark mode theme support (toggled from portal header via ?theme=dark or postMessage) */
-html.poster-dark, html.poster-dark body { background:#0d1512 !important; color:#E2E8F0 !important; }
-html.poster-dark .poster { background:#0d1512 !important; color:#E2E8F0 !important; }
-html.poster-dark .topbar, html.poster-dark .intro, html.poster-dark .figure, html.poster-dark .telemetry, html.poster-dark .analysis, html.poster-dark .footer { border-color:rgba(255,255,255,.12) !important; }
-html.poster-dark h1, html.poster-dark h2, html.poster-dark .metric-value, html.poster-dark .process-head h2, html.poster-dark .component.active .component-number, html.poster-dark .component.active .component-name { color:#FDFEFE !important; }
-html.poster-dark h1 span, html.poster-dark .accent { color:#FDB813 !important; }
-html.poster-dark .intro p, html.poster-dark .intro-copy, html.poster-dark .summary, html.poster-dark .stage-caption p, html.poster-dark .legend, html.poster-dark .legend span { color:#E2E8F0 !important; }
-html.poster-dark .intro strong, html.poster-dark .intro b, html.poster-dark .stage-caption h2, html.poster-dark .section-marker, html.poster-dark .section-marker b, html.poster-dark .render-note, html.poster-dark .render-note span { color:#FDFEFE !important; }
-html.poster-dark .brand, html.poster-dark .brand *, html.poster-dark .footer-signature, html.poster-dark .footer-signature span { color:#E2E8F0 !important; }
-html.poster-dark .brand svg text { fill:#E2E8F0 !important; }
-html.poster-dark .lead, html.poster-dark .metric-label, html.poster-dark .metric-note, html.poster-dark .process-intro, html.poster-dark .footer-notes, html.poster-dark .eyebrow { color:#CBD5E1 !important; }
-html.poster-dark .metric, html.poster-dark .controls, html.poster-dark .scene-caption, html.poster-dark .process-panel, html.poster-dark .process-detail, html.poster-dark .component { background:#13201c !important; border-color:#1f3830 !important; color:#E2E8F0 !important; }
-html.poster-dark .process-detail p, html.poster-dark .component-name { color:#CBD5E1 !important; }
-html.poster-dark .manifold-wrap { background:#0b1411 !important; border-color:#1f3830 !important; }
-html.poster-dark .chamber-box { fill:#13201c !important; stroke:#335c4e !important; }
-html.poster-dark .chamber-hdr { fill:#1b332b !important; }
-html.poster-dark .flow-node.active .chamber-box { fill:#192e27 !important; stroke:#FDB813 !important; }
-html.poster-dark .flow-node.active .chamber-hdr { fill:#FDB813 !important; }
-html.poster-dark .chamber-code, html.poster-dark .chamber-title { fill:#FDFEFE !important; }
-html.poster-dark .flow-node.active .chamber-code { fill:#00382B !important; }
-html.poster-dark .chamber-sub { fill:#94A3B8 !important; }
-html.poster-dark .conduit-inner { stroke:#1e3830 !important; }
-html.poster-dark .flow-ctrl { background:#0b1411 !important; border-color:#1f3830 !important; }
-html.poster-dark .flow-btn { color:#CBD5E1 !important; }
-html.poster-dark .flow-btn.active { background:#FDB813 !important; color:#00382B !important; }
-html.poster-dark .flow-btn.active .dot { background:#00382B !important; }
-html.poster-dark .component:hover, html.poster-dark .component.active { background:#182b25 !important; border-color:#FDB813 !important; }
-html.poster-dark .control-button, html.poster-dark .stage-button, html.poster-dark .feed-select { background:#13201c !important; color:#FDFEFE !important; border-color:#26453b !important; }
-html.poster-dark .control-button.primary, html.poster-dark .stage-button.active { background:#FDB813 !important; color:#00382B !important; border-color:#FDB813 !important; }
-/* Crisp, high-contrast 3D callout pin card (both Light & Dark mode) */
-.pin-label { background:#FDFEFE !important; border:1.5px solid #00382B !important; border-radius:6px !important; padding:6px 10px !important; box-shadow:0 4px 14px rgba(0,0,0,.22) !important; text-shadow:none !important; backdrop-filter:none !important; }
-.pin-label b { background:#FDB813 !important; color:#00382B !important; border-radius:3px !important; padding:1px 5px !important; font-weight:800 !important; text-shadow:none !important; }
-.pin-label span { color:#00382B !important; font-weight:700 !important; text-shadow:none !important; }
-.pin-label small { color:#334155 !important; font-weight:500 !important; text-shadow:none !important; opacity:1 !important; }
-.pin-leader { background:#00382B !important; }
-html.poster-dark .pin-label { background:#002B21 !important; border:1.5px solid #FDB813 !important; box-shadow:0 6px 18px rgba(0,0,0,.55) !important; }
-html.poster-dark .pin-label b { background:#FDB813 !important; color:#00382B !important; }
-html.poster-dark .pin-label span { color:#FFFFFF !important; }
-html.poster-dark .pin-label small { color:#E2E8F0 !important; }
-html.poster-dark .pin-leader { background:#FDB813 !important; }
-</style>
+    /* Console redesign: 02 / The Process, 03 / Separation Check and Telemetry Blades */
+    .analysis { display:grid; grid-template-columns:1.55fr 1fr; gap:14px; padding:18px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); align-items:stretch; }
+    .process-panel { position:relative; background:#F7F6F2; background-image:linear-gradient(rgba(0,56,43,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,56,43,.045) 1px,transparent 1px); background-size:20px 20px; border:1px solid #D8E2DF; border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+    .process-panel::before,.purity-panel::before { content:''; position:absolute; inset:4px; pointer-events:none; background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor); background-repeat:no-repeat; background-size:8px 1.5px,1.5px 8px; background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%; opacity:.35; }
+    .process-panel::before { color:#00382B; }
+    .purity-panel::before { color:#FDB813; opacity:.45; }
+    .process-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .process-head h2 { margin:2px 0 2px; font-size:20px; line-height:1.15; color:#00382B; }
+    .process-intro { margin:0; font-size:11.5px; color:#475569; }
+    .flow-ctrl { display:inline-flex; align-items:center; gap:2px; background:#E9ECEA; border:1px solid #CFD8D4; border-radius:999px; padding:2px; }
+    .flow-btn { display:inline-flex; align-items:center; gap:5px; border:0; background:transparent; color:#00382B; font:600 10px/1 var(--mono); letter-spacing:.03em; padding:6px 10px; border-radius:999px; cursor:pointer; transition:background .15s,color .15s; white-space:nowrap; }
+    .flow-btn:hover { background:rgba(0,56,43,.08); }
+    .flow-btn.active { background:#00382B; color:#FDFEFE; }
+    .flow-btn .dot { width:6px; height:6px; border-radius:50%; background:#FDB813; display:none; }
+    .flow-btn.active .dot { display:inline-block; }
+    .manifold-wrap { position:relative; background:rgba(255,255,255,.55); border:1px solid #D8E2DF; border-radius:5px; padding:6px 4px; overflow:hidden; }
+    .process-svg { width:100%; height:auto; display:block; overflow:visible; }
+    .chamber-box { fill:#FDFEFE; stroke:#94A3B8; stroke-width:1.4; transition:stroke .2s,fill .2s,filter .2s; }
+    .chamber-hdr { fill:#E2E8F0; transition:fill .2s; }
+    .chamber-code { font:700 8px var(--mono); fill:#00382B; letter-spacing:.05em; }
+    .chamber-title { font:700 9.5px 'DM Sans',sans-serif; fill:#00382B; }
+    .chamber-sub { font:500 7px var(--mono); fill:#64748B; }
+    .flow-node { cursor:pointer; outline:none; }
+    .flow-node:hover .chamber-box,.flow-node:focus-visible .chamber-box { stroke:#00382B; stroke-width:1.8; }
+    .flow-node.active .chamber-box { stroke:#FDB813; stroke-width:2.2; fill:#FFFDF5; filter:drop-shadow(0 2px 6px rgba(253,184,19,.28)); }
+    .flow-node.active .chamber-hdr { fill:#FDB813; }
+    .conduit-outer { fill:none; stroke:#94A3B8; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; opacity:.38; }
+    .conduit-inner { fill:none; stroke:#FFFFFF; stroke-width:6.5; stroke-linecap:round; stroke-linejoin:round; opacity:.75; }
+    .vib-line { stroke:#00382B; stroke-width:1.1; stroke-linecap:round; opacity:.55; animation:vib-shake .22s linear infinite; }
+    .manifold-paused .vib-line { animation-play-state:paused; }
+    @keyframes vib-shake { 0%,100% { transform:translate(0,0); } 50% { transform:translate(1.5px,-1px); } }
+    .splitter-gate { cursor:pointer; transition:transform .25s ease; transform-origin:388px 92px; }
+    .process-detail { display:flex; align-items:flex-start; gap:10px; background:#FFFFFF; border:1px solid #D8E2DF; border-left:3px solid #FDB813; border-radius:4px; padding:9px 12px; }
+    .process-detail-index { font:700 12px var(--mono); background:#00382B; color:#FDB813; padding:2px 6px; border-radius:3px; flex-shrink:0; font-variant-numeric:tabular-nums; }
+    .process-detail p { margin:0; font-size:12px; line-height:1.45; color:#1E293B; }
+    .purity-panel { position:relative; z-index:2; background:#00382B; color:#FDFEFE; border:1px solid #165244; border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:11px; overflow:hidden; box-shadow:inset 0 2px 12px rgba(0,0,0,.22); font-variant-numeric:tabular-nums; }
+    .purity-panel .panel-kicker { color:#86EFAC; font:600 9.5px var(--mono); letter-spacing:.08em; }
+    .purity-panel .panel-kicker span { color:#FDB813; }
+    .purity-row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-bottom:8px; border-bottom:1px solid #165244; }
+    .purity-number { font:700 38px/1 var(--mono); color:#FDFEFE; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+    .purity-number small { font-size:18px; color:#FDB813; margin-left:2px; }
+    .purity-number.fault { color:#FDB813; }
+    .purity-word { font:600 9px/1.35 var(--mono); color:#A7F3D0; text-align:right; letter-spacing:.06em; }
+    .purity-track { height:6px; width:100%; background:#00241B; border:1px solid #165244; border-radius:999px; overflow:hidden; }
+    .purity-track span { display:block; height:100%; width:100%; background:linear-gradient(90deg,#14B8A6,#FDB813); transition:width .35s ease,background .35s ease; }
+    .purity-track.fault span { background:#EA580C; }
+    .parcel-counter { display:flex; justify-content:space-between; align-items:center; gap:8px; font:500 10px var(--mono); color:#A7F3D0; font-variant-numeric:tabular-nums; }
+    .parcel-counter b { color:#FDFEFE; font-weight:700; }
+    .checklist { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+    .checklist li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #165244; font-size:11.5px; color:#E2E8F0; }
+    .checklist li span:first-child { display:inline-flex; align-items:center; gap:6px; }
+    .checklist li svg { width:12px; height:12px; color:#FDB813; flex-shrink:0; }
+    .check-state { font:700 9px/1 var(--mono); padding:3px 6px; border-radius:3px; background:rgba(20,184,166,.18); color:#5EEAD4; letter-spacing:.04em; white-space:nowrap; }
+    .check-state.warn { background:rgba(234,88,12,.25); color:#FDBA74; border:1px solid rgba(251,146,60,.45); }
+    .fault-controls { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:auto; padding-top:8px; border-top:1px solid #165244; }
+    .fault-btn { border:1px solid #165244; background:#00241B; color:#FDFEFE; font:700 9.5px/1.2 var(--mono); padding:8px 8px; border-radius:4px; cursor:pointer; transition:all .15s; text-align:center; }
+    .fault-btn:hover { border-color:#FDB813; color:#FDB813; }
+    .fault-btn.sim-active { background:#EA580C; border-color:#FB923C; color:#FFFFFF; }
+    .fault-btn.reset-btn { background:#FDB813; border-color:#FDB813; color:#00382B; }
+    .fault-btn.reset-btn:hover { background:#FFC93D; color:#00382B; }
+    .component-section { padding:16px 0 18px; }
+    .component-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .components { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+    .component { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px; background:#F7F6F2; border:1px solid #D8E2DF; border-top:3px solid #CBD5E1; border-radius:4px; cursor:pointer; text-align:left; transition:all .15s; }
+    .component:hover { border-color:#00382B; border-top-color:#00382B; background:#FFFFFF; }
+    .component.active { border-color:#00382B; border-top:3px solid #FDB813; background:#FFFFFF; box-shadow:0 3px 10px rgba(0,56,43,.08); padding-top:10px; }
+    .blade-top { width:100%; display:flex; align-items:center; justify-content:space-between; gap:4px; }
+    .component-number { font:700 13px var(--mono); color:#64748B; font-variant-numeric:tabular-nums; }
+    .component.active .component-number { color:#00382B; }
+    .blade-wave { width:26px; height:12px; color:#94A3B8; }
+    .component.active .blade-wave { color:#FDB813; }
+    .component-name { font-size:11px; font-weight:600; line-height:1.25; color:#1E293B; }
+    .component.active .component-name { color:#00382B; font-weight:700; }
+    @media(max-width:960px) { .analysis { grid-template-columns:1fr; } .components { grid-template-columns:repeat(3,1fr); } }
+    @media(max-width:560px) { .components { grid-template-columns:repeat(2,1fr); } .fault-controls { grid-template-columns:1fr; } }
+    /* Dark mode theme support (toggled from portal header via ?theme=dark or postMessage) */
+    html.poster-dark, html.poster-dark body { background:#0d1512 !important; color:#E2E8F0 !important; }
+    html.poster-dark .poster { background:#0d1512 !important; color:#E2E8F0 !important; }
+    html.poster-dark .topbar, html.poster-dark .intro, html.poster-dark .figure, html.poster-dark .telemetry, html.poster-dark .analysis, html.poster-dark .footer { border-color:rgba(255,255,255,.12) !important; }
+    html.poster-dark h1, html.poster-dark h2, html.poster-dark .metric-value, html.poster-dark .process-head h2, html.poster-dark .component.active .component-number, html.poster-dark .component.active .component-name { color:#FDFEFE !important; }
+    html.poster-dark h1 span, html.poster-dark .accent { color:#FDB813 !important; }
+    html.poster-dark .intro p, html.poster-dark .intro-copy, html.poster-dark .summary, html.poster-dark .stage-caption p, html.poster-dark .legend, html.poster-dark .legend span { color:#E2E8F0 !important; }
+    html.poster-dark .intro strong, html.poster-dark .intro b, html.poster-dark .stage-caption h2, html.poster-dark .section-marker, html.poster-dark .section-marker b, html.poster-dark .render-note, html.poster-dark .render-note span { color:#FDFEFE !important; }
+    html.poster-dark .brand, html.poster-dark .brand *, html.poster-dark .footer-signature, html.poster-dark .footer-signature span { color:#E2E8F0 !important; }
+    html.poster-dark .brand svg text { fill:#E2E8F0 !important; }
+    html.poster-dark .lead, html.poster-dark .metric-label, html.poster-dark .metric-note, html.poster-dark .process-intro, html.poster-dark .footer-notes, html.poster-dark .eyebrow { color:#CBD5E1 !important; }
+    html.poster-dark .metric, html.poster-dark .controls, html.poster-dark .scene-caption, html.poster-dark .process-panel, html.poster-dark .process-detail, html.poster-dark .component { background:#13201c !important; border-color:#1f3830 !important; color:#E2E8F0 !important; }
+    html.poster-dark .process-detail p, html.poster-dark .component-name { color:#CBD5E1 !important; }
+    html.poster-dark .manifold-wrap { background:#0b1411 !important; border-color:#1f3830 !important; }
+    html.poster-dark .chamber-box { fill:#13201c !important; stroke:#335c4e !important; }
+    html.poster-dark .chamber-hdr { fill:#1b332b !important; }
+    html.poster-dark .flow-node.active .chamber-box { fill:#192e27 !important; stroke:#FDB813 !important; }
+    html.poster-dark .flow-node.active .chamber-hdr { fill:#FDB813 !important; }
+    html.poster-dark .chamber-code, html.poster-dark .chamber-title { fill:#FDFEFE !important; }
+    html.poster-dark .flow-node.active .chamber-code { fill:#00382B !important; }
+    html.poster-dark .chamber-sub { fill:#94A3B8 !important; }
+    html.poster-dark .conduit-inner { stroke:#1e3830 !important; }
+    html.poster-dark .flow-ctrl { background:#0b1411 !important; border-color:#1f3830 !important; }
+    html.poster-dark .flow-btn { color:#CBD5E1 !important; }
+    html.poster-dark .flow-btn.active { background:#FDB813 !important; color:#00382B !important; }
+    html.poster-dark .flow-btn.active .dot { background:#00382B !important; }
+    html.poster-dark .component:hover, html.poster-dark .component.active { background:#182b25 !important; border-color:#FDB813 !important; }
+    html.poster-dark .control-button, html.poster-dark .stage-button, html.poster-dark .feed-select { background:#13201c !important; color:#FDFEFE !important; border-color:#26453b !important; }
+    html.poster-dark .control-button[aria-pressed="true"]:not(.primary) { border-color:#FDB813 !important; color:#FDB813 !important; background:rgba(253,184,19,.12) !important; }
+    html.poster-dark .control-button.primary, html.poster-dark .stage-button.active { background:#FDB813 !important; color:#00382B !important; border-color:#FDB813 !important; }
+    html.poster-dark .icon-button { color:#CBD5E1 !important; }
+    html.poster-dark .timecode span:first-child { color:#FDFEFE !important; }
+    html.poster-dark .photoreal-layer { background:#0d1512 !important; }
+    html.poster-dark .pin-label { background:#002B21 !important; border:1.5px solid #FDB813 !important; color:#FFFFFF !important; box-shadow:0 6px 18px rgba(0,0,0,.55) !important; }
+    html.poster-dark .pin-label b { background:#FDB813 !important; color:#00382B !important; }
+    html.poster-dark .pin-label span { color:#FFFFFF !important; }
+    html.poster-dark .pin-label small { color:#E2E8F0 !important; }
+    html.poster-dark .pin-leader { background:#FDB813 !important; }
+  </style>
 </head>
 <body>
   <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -401,6 +402,8 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       <symbol id="icon-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="m4.8 8 2.1 2.1 4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
       <symbol id="icon-orbit" viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8.2" ry="3.6" transform="rotate(-35 10 10)" fill="none" stroke="currentColor" stroke-width="1.1"/><ellipse cx="10" cy="10" rx="8.2" ry="3.6" transform="rotate(55 10 10)" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/></symbol>
       <symbol id="icon-expand" viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol id="icon-explode" viewBox="0 0 20 20"><path d="M10 2.5 17 6l-7 3.5L3 6l7-3.5Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 10.2 10 13.7l7-3.5M3 14.2 10 17.7l7-3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-snapshot" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="2.7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 4.5 7.8 2.8h4.4l1.3 1.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
       <symbol id="sagma-mark" viewBox="0 0 72 72">
         <g fill="currentColor"><circle cx="36" cy="36" r="28"/><path d="M31 1h10l2 15H29z"/><path d="M31 1h10l2 15H29z" transform="rotate(45 36 36)"/><path d="M31 1h10l2 15H29z" transform="rotate(90 36 36)"/><path d="M31 1h10l2 15H29z" transform="rotate(135 36 36)"/><path d="M31 1h10l2 15H29z" transform="rotate(180 36 36)"/><path d="M31 1h10l2 15H29z" transform="rotate(225 36 36)"/><path d="M31 1h10l2 15H29z" transform="rotate(270 36 36)"/><path d="M31 1h10l2 15H29z" transform="rotate(315 36 36)"/></g>
         <circle cx="36" cy="36" r="21" fill="#F5F3EE"/>
@@ -467,9 +470,13 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
           <g fill="#334155"><path d="m447 238 4-4 5 3-2 5zM480 249l4-5 5 3-1 5zM522 258l5-4 4 4-3 4zM574 253l5-5 4 3-1 5zM631 245l4-4 6 4-3 4zM676 233l3-4 5 2-1 5z"/></g>
           <g stroke="#64748B" fill="none" stroke-width="1.5" opacity=".65"><path d="m395 339 6-32-5 5m5-5 3 6m48 37 6-32-5 5m5-5 3 6m48 37 6-32-5 5m5-5 3 6m48 0 6-32-5 5m5-5 3 6"/></g>
         </svg>
-        <canvas id="webgl" tabindex="0" aria-label="Live 3D model. Enable Free 3D Orbit to rotate and zoom. Keyboard: Space to pause, 1 to 6 for stages, O for orbit."></canvas>
+        <canvas id="webgl" tabindex="0" aria-label="Live 3D model. Enable Free 3D Orbit to rotate and zoom. Keyboard: Space to pause, 1 to 6 for stages, O for orbit, E for exploded view, K for 4K mode, P for photoreal studio overlay."></canvas>
+        <div class="photoreal-layer" id="photoreal-layer" aria-hidden="true">
+          <img class="assembled-plate" src="outputs/photoreal/buhler_mtsd_120_120_assembled_photoreal.jpg" alt="Photorealistic studio cutaway of the Buhler MTSD-120/120 dry destoner">
+          <img class="exploded-plate" src="outputs/photoreal/buhler_mtsd_120_120_exploded_photoreal.jpg" alt="Photorealistic exploded studio view of the Buhler MTSD-120/120 dry destoner with white maize">
+        </div>
         <div class="render-note">FIG. 01 &nbsp; / &nbsp; MTSD-120/120<span>DENSITY SEPARATION STUDY</span></div>
-        <div class="section-marker">SECTION <b>A&ndash;A</b></div>
+        <div class="section-marker">SECTION <b>A-A</b></div>
         <div class="pin" id="callout-pin" aria-hidden="true"><span class="pin-anchor"></span><span class="pin-leader"></span><div class="pin-label"><b id="pin-code">A</b><span id="pin-title">PRODUCT INLET</span><small id="pin-detail">Grain + high-density matter</small></div></div>
         <div class="scale-note"><span class="scale-line"></span>SCHEMATIC / NOT TO SCALE</div>
         <svg class="axis" viewBox="0 0 60 55" aria-hidden="true"><g fill="none" stroke="#64748B" stroke-width=".8"><path d="M29 34V8m0 26 21 10M29 34 8 45"/><path d="m26 11 3-3 3 3m15 29 3 4-5 1M12 41l-4 4 5 1"/></g><g fill="#64748B" font-family="monospace" font-size="7"><text x="27" y="6">Y</text><text x="52" y="49">X</text><text x="2" y="51">Z</text></g><circle cx="29" cy="34" r="2" fill="#00382B"/></svg>
@@ -484,22 +491,25 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         <div class="control-actions">
           <button class="control-button primary" id="play-button" aria-label="Pause animation" aria-pressed="false" disabled><svg id="play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg><span id="play-label">Pause</span></button>
           <button class="control-button" id="orbit-button" aria-pressed="false" title="Toggle free orbit (O)" disabled><svg aria-hidden="true"><use href="#icon-orbit"/></svg><span id="orbit-label">Free 3D orbit</span></button>
+          <button class="control-button" id="explode-button" aria-pressed="false" title="Toggle exploded view (E)" disabled><svg aria-hidden="true"><use href="#icon-explode"/></svg><span id="explode-label">Exploded view</span></button>
+          <button class="control-button" id="photoreal-button" aria-pressed="false" title="Toggle photorealistic studio render overlay (P)" disabled><span id="photoreal-label">Photoreal</span></button>
+          <button class="control-button" id="k4-button" aria-pressed="false" title="Toggle 4K UHD render mode (K)" disabled><span id="k4-label">4K</span></button>
         </div>
         <div class="stage-controls" aria-label="Jump to a camera stage"><span class="stage-controls-label">EXPLORE</span><button class="stage-button active" data-stage="0" aria-label="Stage 1: feed and distribution" aria-pressed="true">1</button><button class="stage-button" data-stage="1" aria-label="Stage 2: upward air stream" aria-pressed="false">2</button><button class="stage-button" data-stage="2" aria-label="Stage 3: fluidised air cushion" aria-pressed="false">3</button><button class="stage-button" data-stage="3" aria-label="Stage 4: vibrating separating screen" aria-pressed="false">4</button><button class="stage-button" data-stage="4" aria-label="Stage 5: cleaned grain discharge" aria-pressed="false">5</button><button class="stage-button" data-stage="5" aria-label="Stage 6: high-density rejection" aria-pressed="false">6</button></div>
-        <div class="playback-end"><div class="timecode"><span id="timecode">00:00</span> <span>/ 00:28</span></div><button class="icon-button" id="fullscreen-button" aria-label="Enter full screen" title="Full screen"><svg aria-hidden="true"><use href="#icon-expand"/></svg></button></div>
+        <div class="playback-end"><div class="timecode"><span id="timecode">00:00</span> <span>/ 00:28</span></div><button class="icon-button" id="snapshot-4k-button" aria-label="Export 4K PNG snapshot" title="Export 4K PNG snapshot" disabled><svg aria-hidden="true"><use href="#icon-snapshot"/></svg></button><button class="icon-button" id="fullscreen-button" aria-label="Enter full screen" title="Full screen"><svg aria-hidden="true"><use href="#icon-expand"/></svg></button></div>
       </div>
       <div class="scrub-wrap" id="scrub-wrap"><div class="scrub-track"><div class="scrub-fill" id="scrub-fill"></div></div><input id="seek" type="range" min="0" max="27.999" step="0.01" value="0" aria-label="Seek the 28-second guided loop"></div>
     </figure>
 
     <section class="telemetry" aria-label="Machine specifications and simulated live telemetry">
-      <div class="section-heading"><h2 class="eyebrow m-0">Operating envelope</h2><div class="telemetry-heading-right"><span class="sim-label"><i class="live-dot pulse" aria-hidden="true"></i><span id="telemetry-status">SIMULATED LIVE</span></span><label class="sr-only" for="feed-select">Select grain</label><select class="feed-select" id="feed-select"><option value="wheat">SOFT WHEAT</option><option value="maize">MAIZE</option></select></div></div>
+      <div class="section-heading"><h2 class="eyebrow m-0">Operating envelope</h2><div class="telemetry-heading-right"><span class="sim-label"><i class="live-dot pulse" aria-hidden="true"></i><span id="telemetry-status">SIMULATED LIVE</span></span><label class="sr-only" for="feed-select">Select grain</label><select class="feed-select" id="feed-select"><option value="wheat">SOFT WHEAT</option><option value="maize">WHITE MAIZE</option></select></div></div>
       <div class="metrics">
         <div class="metric"><span class="metric-label">Screen deck</span><div class="metric-value compact">120<span class="text-[17px]"> &times; </span>120<span class="unit">cm</span></div><span class="metric-note">Stainless / ~9&deg; incline</span></div>
         <div class="metric"><span class="metric-label">Negative pressure</span><div class="metric-value"><span id="pressure-value">12.0</span><span class="unit">mbar</span></div><span class="metric-note">12 mbar nominal</span></div>
         <div class="metric"><span class="metric-label">Aspiration</span><div class="metric-value"><span id="air-value">130</span><span class="unit">m&sup3;/min</span></div><span class="metric-note">130 m&sup3;/min nominal</span></div>
         <div class="metric"><span class="metric-label">Vibro-motor drive</span><div class="metric-value compact">2 <span class="text-[17px]">&times;</span> 0.3<span class="unit">kW</span></div><span class="metric-note">0.6 kW installed</span></div>
         <div class="metric active-feed" id="wheat-metric"><span class="metric-label">Soft wheat capacity</span><div class="metric-value">22.0<span class="unit">t/h</span></div><span class="metric-note">Maximum throughput</span></div>
-        <div class="metric" id="maize-metric"><span class="metric-label">Maize capacity</span><div class="metric-value">16.5<span class="unit">t/h</span></div><span class="metric-note">Maximum throughput</span></div>
+        <div class="metric" id="maize-metric"><span class="metric-label">White maize capacity</span><div class="metric-value">16.5<span class="unit">t/h</span></div><span class="metric-note">Maximum throughput</span></div>
       </div>
     </section>
 
@@ -554,7 +564,6 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
               <text class="chamber-code" x="255" y="68">03 · DECK</text>
               <text class="chamber-title" x="255" y="92">FLUIDISE</text>
               <text class="chamber-sub" x="255" y="106">120 × 120 cm · ~9°</text>
-              <!-- Animated micro-vibration lines -->
               <line class="vib-line" x1="258" y1="118" x2="334" y2="112"/>
               <line class="vib-line" x1="264" y1="123" x2="328" y2="118"/>
             </g>
@@ -649,7 +658,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       </div>
     </section>
     <footer class="footer">
-      <p class="footer-notes m-0">Educational cutaway; geometry, particle scale and vibration are illustrative. Live values are simulated; capacity figures are manufacturer maxima. Idealised separation is not a performance guarantee.</p>
+      <p class="footer-notes m-0">Educational cutaway; geometry, particle scale and vibration are illustrative. Live values are simulated; capacity figures are manufacturer maxima. Idealised separation is not a performance guarantee. <a href="https://dam.buhlergroup.com/asset/c0f086d5ddcf45c7a895e80e4053eb7d" target="_blank" rel="noopener noreferrer">B&uuml;hler MTSD technical data &nearr;</a></p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 001</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -670,6 +679,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       { start:23, end:28, title:'Dense matter, uphill', caption:'A separate route. A cleaner product.', detail:'Stones, glass and metal hop uphill in contact with the deck and leave exclusively through high-density outlet C. The streams never cross.', pin:'C', label:'HIGH-DENSITY OUTLET', sub:'Stones, glass + metal / uphill', point:[2.13,-.1,.35], components:[5,6], divisor:5, position:[6.5,5.5,10.2], target:[.55,2.35,.1], size:5.0 }
     ];
     let playhead = 0, activeStage = -1, isPlaying = !reducedMotion || studio, freeOrbit = false;
+    let exploded = false, explodeAmount = 0, k4Mode = false, photorealMode = false;
     let sceneReady = false, simTime = 0, feed = 'wheat', cameraSettle = 0;
     let api = null, failure = false;
     const counts = { grain:0, stone:0, wrong:0, grainAtB:0, stoneAtB:0 };
@@ -716,16 +726,48 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       $('telemetry-status').textContent = failure ? 'STATIC REFERENCE' : isPlaying ? 'SIMULATED LIVE' : 'SIMULATION HELD';
     }
     function togglePlay() { if (!sceneReady) return; isPlaying = !isPlaying; if (api) api.resumeClock(); updatePlaybackUI(); }
+    function updateViewModeLabel() {
+      const base = photorealMode ? 'STUDIO PHOTOREAL' : freeOrbit ? 'FREE EXPLORATION' : 'GUIDED EXPLORATION';
+      $('view-mode').textContent = exploded ? `${base} / EXPLODED` : base;
+    }
     function setOrbit(enabled) {
       freeOrbit = enabled;
+      if (enabled && photorealMode) setPhotoreal(false);
       document.body.classList.toggle('free-orbit', enabled);
       $('orbit-button').setAttribute('aria-pressed', String(enabled));
       $('orbit-label').textContent = enabled ? 'Guided view' : 'Free 3D orbit';
-      $('view-mode').textContent = enabled ? 'FREE EXPLORATION' : 'GUIDED EXPLORATION';
+      updateViewModeLabel();
       $('webgl').classList.toggle('orbit', enabled);
       if (api) api.setOrbit(enabled);
       cameraSettle = 1.4;
       updatePlaybackUI();
+    }
+    function setExploded(enabled) {
+      exploded = Boolean(enabled);
+      document.body.classList.toggle('exploded', exploded);
+      $('explode-button').setAttribute('aria-pressed', String(exploded));
+      $('explode-label').textContent = exploded ? 'Assembled view' : 'Exploded view';
+      updateViewModeLabel();
+      cameraSettle = 1.4;
+      if (api) api.setExploded(exploded);
+      $('animation-announcement').textContent = exploded ? 'Exploded view enabled. Sub-assemblies separated along technical axes.' : 'Assembled view restored.';
+    }
+    function setPhotoreal(enabled) {
+      photorealMode = Boolean(enabled);
+      if (photorealMode && freeOrbit) setOrbit(false);
+      document.body.classList.toggle('photoreal-mode', photorealMode);
+      $('photoreal-button').setAttribute('aria-pressed', String(photorealMode));
+      $('photoreal-label').textContent = photorealMode ? 'Live 3D' : 'Photoreal';
+      updateViewModeLabel();
+      $('animation-announcement').textContent = photorealMode ? 'Photorealistic studio render overlay enabled. Toggle Exploded view to switch plates, or Free 3D orbit to return to live 3D.' : 'Live interactive 3D cutaway restored.';
+    }
+    function set4K(enabled) {
+      k4Mode = Boolean(enabled);
+      document.body.classList.toggle('mode-4k', k4Mode);
+      $('k4-button').setAttribute('aria-pressed', String(k4Mode));
+      $('k4-label').textContent = k4Mode ? '4K ON' : '4K';
+      if (api) api.set4K(k4Mode);
+      $('animation-announcement').textContent = k4Mode ? '4K UHD rendering enabled.' : 'Standard rendering restored.';
     }
     function jumpStage(index) {
       if (index < 0 || index >= stages.length) return;
@@ -743,6 +785,10 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
     }
     $('play-button').addEventListener('click', togglePlay);
     $('orbit-button').addEventListener('click', () => { if (sceneReady) setOrbit(!freeOrbit); });
+    $('explode-button').addEventListener('click', () => { if (sceneReady) setExploded(!exploded); });
+    $('photoreal-button').addEventListener('click', () => { if (sceneReady) setPhotoreal(!photorealMode); });
+    $('k4-button').addEventListener('click', () => { if (sceneReady) set4K(!k4Mode); });
+    $('snapshot-4k-button').addEventListener('click', () => { if (sceneReady && api) api.export4K(); });
     stageElements.forEach((el) => {
       el.addEventListener('click', () => jumpStage(Number(el.dataset.stage)));
       if (el.tagName.toLowerCase() === 'g') el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpStage(Number(el.dataset.stage)); } });
@@ -759,7 +805,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       $('wheat-metric').classList.toggle('active-feed', feed === 'wheat');
       $('maize-metric').classList.toggle('active-feed', feed === 'maize');
       if (api) api.changeFeed(feed);
-      $('animation-announcement').textContent = feed === 'maize' ? 'Maize selected. Maximum rated capacity: 16.5 tonnes per hour.' : 'Soft wheat selected. Maximum rated capacity: 22 tonnes per hour.';
+      $('animation-announcement').textContent = feed === 'maize' ? 'White maize selected. Maximum rated capacity: 16.5 tonnes per hour.' : 'Soft wheat selected. Maximum rated capacity: 22 tonnes per hour.';
     });
     $('fullscreen-button').addEventListener('click', async () => {
       try { if (document.fullscreenElement) await document.exitFullscreen(); else if ($('machine-figure').requestFullscreen) await $('machine-figure').requestFullscreen(); }
@@ -772,6 +818,9 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
       if (/^[1-6]$/.test(e.key)) jumpStage(Number(e.key) - 1);
       if (e.key.toLowerCase() === 'o' && sceneReady) setOrbit(!freeOrbit);
+      if (e.key.toLowerCase() === 'e' && sceneReady) setExploded(!exploded);
+      if (e.key.toLowerCase() === 'p' && sceneReady) setPhotoreal(!photorealMode);
+      if (e.key.toLowerCase() === 'k' && sceneReady) set4K(!k4Mode);
       if (e.key === 'Escape' && freeOrbit) setOrbit(false);
     });
     setStage(0);
@@ -791,6 +840,10 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       $('loading-note').append(retry);
       $('play-button').disabled = true;
       $('orbit-button').disabled = true;
+      $('explode-button').disabled = true;
+      $('photoreal-button').disabled = true;
+      $('k4-button').disabled = true;
+      $('snapshot-4k-button').disabled = true;
       updatePlaybackUI();
       $('speed-badge').textContent = 'REFERENCE VIEW';
       console.error('SAGMA cutaway:', error);
@@ -800,7 +853,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       const [THREE, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
         import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/environments/RoomEnvironment.js')
       ]);
-      const C = { paper:0xF5F3EE, green:0x00382B, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, stone:0x334155 };
+      const C = { paper:0xF5F3EE, green:0x00382B, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, whiteMaize:0xF2EFE6, stone:0x334155 };
       const canvas = $('webgl'), viewport = $('viewport');
       const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, studio ? 1.5 : 1.8));
@@ -850,13 +903,37 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       let viewSize = stages[0].size, aspect = 2, width = 1000, height = 535;
       const desiredPosition = new THREE.Vector3(), desiredTarget = new THREE.Vector3(), lookTarget = controls.target.clone();
       const tempV = new THREE.Vector3(), tempV2 = new THREE.Vector3(), Y_AXIS = new THREE.Vector3(0,1,0);
+      // Procedural PBR micro-textures for realistic powder-coated steel and brushed stainless metalwork
+      function makeNoiseTexture(size, directional = false) {
+        const c = document.createElement('canvas'); c.width = c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        let s = directional ? 918273 : 314159;
+        const rnd = () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; };
+        for (let y = 0; y < size; y++) {
+          const streak = directional ? (rnd() - 0.5) * 34 : 0;
+          for (let x = 0; x < size; x++) {
+            const v = Math.max(0, Math.min(255, Math.round(128 + streak + (rnd() - 0.5) * (directional ? 18 : 42))));
+            const idx = (y * size + x) * 4;
+            img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = v;
+            img.data[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(directional ? 4 : 6, directional ? 4 : 6);
+        return tex;
+      }
+      const powderCoatBump = makeNoiseTexture(128, false);
+      const brushedMetalBump = makeNoiseTexture(128, true);
       const mat = {
-        enamel:new THREE.MeshStandardMaterial({ color:C.green, roughness:.31, metalness:.27 }),
-        enamelInside:new THREE.MeshStandardMaterial({ color:C.green, roughness:.5, metalness:.16, side:THREE.DoubleSide }),
-        gold:new THREE.MeshStandardMaterial({ color:C.gold, roughness:.34, metalness:.5 }),
-        frame:new THREE.MeshStandardMaterial({ color:C.ink, roughness:.44, metalness:.65 }),
-        steel:new THREE.MeshStandardMaterial({ color:C.steel, roughness:.31, metalness:.8, side:THREE.DoubleSide }),
-        brushed:new THREE.MeshStandardMaterial({ color:C.slate, roughness:.5, metalness:.7, side:THREE.DoubleSide }),
+        enamel:new THREE.MeshStandardMaterial({ color:C.green, roughness:.34, metalness:.28, bumpMap:powderCoatBump, bumpScale:.0045 }),
+        enamelInside:new THREE.MeshStandardMaterial({ color:C.green, roughness:.48, metalness:.18, bumpMap:powderCoatBump, bumpScale:.0035, side:THREE.DoubleSide }),
+        gold:new THREE.MeshStandardMaterial({ color:C.gold, roughness:.32, metalness:.52, bumpMap:powderCoatBump, bumpScale:.003 }),
+        frame:new THREE.MeshStandardMaterial({ color:C.ink, roughness:.46, metalness:.68, bumpMap:powderCoatBump, bumpScale:.004 }),
+        steel:new THREE.MeshStandardMaterial({ color:C.steel, roughness:.28, metalness:.84, bumpMap:brushedMetalBump, bumpScale:.0035, side:THREE.DoubleSide }),
+        brushed:new THREE.MeshStandardMaterial({ color:C.slate, roughness:.44, metalness:.74, bumpMap:brushedMetalBump, bumpScale:.004, side:THREE.DoubleSide }),
         rubber:new THREE.MeshStandardMaterial({ color:C.ink, roughness:.93, metalness:0 }),
         cut:new THREE.MeshBasicMaterial({ color:C.gold }),
         grain:new THREE.MeshStandardMaterial({ color:C.grain, roughness:.81, metalness:0 }),
@@ -865,15 +942,49 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         glass:new THREE.MeshPhysicalMaterial({ color:C.steel, transparent:true, opacity:.12, roughness:.14, metalness:.1, side:THREE.DoubleSide, depthWrite:false })
       };
       const machine = new THREE.Group();
+      machine.name = 'Buhler_MTSD_120_120';
       scene.add(machine);
+      const baseFrameGroup = new THREE.Group();
+      baseFrameGroup.name = 'BaseFrame';
+      machine.add(baseFrameGroup);
+      const springsGroup = new THREE.Group();
+      springsGroup.name = 'HelicalSprings';
+      machine.add(springsGroup);
       const assembly = new THREE.Group();
+      assembly.name = 'VibratingAssembly';
       const slope = THREE.MathUtils.degToRad(9), cs = Math.cos(slope), sn = Math.sin(slope);
       assembly.position.y = 2.22;
       assembly.rotation.z = slope;
       machine.add(assembly);
+      const deckFrameGroup = new THREE.Group();
+      deckFrameGroup.name = 'DeckFrame';
+      assembly.add(deckFrameGroup);
+      const sieveGroup = new THREE.Group();
+      sieveGroup.name = 'InclinedSieveDeck';
+      assembly.add(sieveGroup);
+      const cleanHopperGroup = new THREE.Group();
+      cleanHopperGroup.name = 'CleanGrainHopper';
+      assembly.add(cleanHopperGroup);
+      const stoneHopperGroup = new THREE.Group();
+      stoneHopperGroup.name = 'HighDensityHopper';
+      assembly.add(stoneHopperGroup);
+      const motorsGroup = new THREE.Group();
+      motorsGroup.name = 'VibroMotors';
+      assembly.add(motorsGroup);
       const body = new THREE.Group();
+      body.name = 'UpperBody';
       machine.add(body);
+      const enclosureGroup = new THREE.Group();
+      enclosureGroup.name = 'UpperEnclosure';
+      body.add(enclosureGroup);
+      const inletsGroup = new THREE.Group();
+      inletsGroup.name = 'InletsAndAspiration';
+      body.add(inletsGroup);
       const springs = [], rotors = [];
+      const explodeParts = [];
+      function registerExplodePart(group, ox, oy, oz) {
+        explodeParts.push({ group, base: group.position.clone(), offset: new THREE.Vector3(ox, oy, oz) });
+      }
 
       function mesh(geometry, material, parent, x=0, y=0, z=0, shadow=true) {
         const object = new THREE.Mesh(geometry, material);
@@ -941,58 +1052,58 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
 
       // A square 1.2 m deck is represented at three scene units per metre.
       for (const z of [-1.65,1.65]) {
-        box(4.35,.18,.2,mat.frame,machine,0,.14,z);
+        box(4.35,.18,.2,mat.frame,baseFrameGroup,0,.14,z);
         for (const x of [-1.8,1.8]) {
-          box(.53,.075,.5,mat.frame,machine,x,.045,z);
-          box(.2,1.04,.22,mat.frame,machine,x,.64,z);
-          box(.39,.1,.39,mat.steel,machine,x,1.17,z);
-          cylinder(.115,.115,.19,mat.rubber,machine,x,1.29,z,24);
+          box(.53,.075,.5,mat.frame,baseFrameGroup,x,.045,z);
+          box(.2,1.04,.22,mat.frame,baseFrameGroup,x,.64,z);
+          box(.39,.1,.39,mat.steel,baseFrameGroup,x,1.17,z);
+          cylinder(.115,.115,.19,mat.rubber,baseFrameGroup,x,1.29,z,24);
           const spring = new THREE.Group();
           spring.position.set(x,1.35,z);
           const helix=[];
           for(let j=0;j<=90;j++) { const t=j/90; helix.push(new THREE.Vector3(Math.cos(t*Math.PI*10)*.126,t*.34,Math.sin(t*Math.PI*10)*.126)); }
           mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix),90,.025,6,false),mat.steel,spring);
-          machine.add(spring); springs.push(spring);
-          cylinder(.17,.17,.07,mat.frame,machine,x,1.74,z,24);
+          springsGroup.add(spring); springs.push(spring);
+          cylinder(.17,.17,.07,mat.frame,springsGroup,x,1.74,z,24);
         }
       }
-      box(.19,.17,3.5,mat.frame,machine,-1.8,.24,0);
-      box(.19,.17,3.5,mat.frame,machine,1.8,.24,0);
-      box(3.5,.14,.16,mat.frame,machine,0,1.02,-1.64);
-      rod([-1.72,.38,-1.65],[1.72,1.0,-1.65],.055,mat.frame,machine);
+      box(.19,.17,3.5,mat.frame,baseFrameGroup,-1.8,.24,0);
+      box(.19,.17,3.5,mat.frame,baseFrameGroup,1.8,.24,0);
+      box(3.5,.14,.16,mat.frame,baseFrameGroup,0,1.02,-1.64);
+      rod([-1.72,.38,-1.65],[1.72,1.0,-1.65],.055,mat.frame,baseFrameGroup);
       const footBolts=[];
       for(const x of [-1.8,1.8]) for(const z of [-1.65,1.65]) for(const off of [-.17,.17]) footBolts.push([x+off,.099,z+.14]);
-      fasteners(machine,footBolts,'y');
+      fasteners(baseFrameGroup,footBolts,'y');
 
       // The near enclosure wall is omitted, rather than making the entire machine transparent.
       const rearOutline=[[-2.02,1.91],[-2.02,2.83],[-.58,3.96],[1.6,3.96],[2.04,2.61],[2.04,2.55]];
-      panel(rearOutline,.085,-1.88,mat.enamelInside,body);
-      quad([-.58,3.99,-1.9],[1.6,3.99,-1.9],[1.6,3.99,-.48],[-.58,3.99,-.48],mat.enamel,body);
-      quad([-2.04,2.83,-1.9],[-.58,3.99,-1.9],[-.58,3.99,-.48],[-2.04,2.83,-.48],mat.enamel,body);
-      quad([1.6,3.99,-1.9],[2.04,2.61,-1.9],[2.04,2.61,-.66],[1.6,3.99,-.66],mat.enamel,body);
-      line([[-2.04,2.83,-.46],[-.58,3.99,-.46],[1.6,3.99,-.46],[2.04,2.61,-.64]],C.gold,.95,body);
+      panel(rearOutline,.085,-1.88,mat.enamelInside,enclosureGroup);
+      quad([-.58,3.99,-1.9],[1.6,3.99,-1.9],[1.6,3.99,-.48],[-.58,3.99,-.48],mat.enamel,enclosureGroup);
+      quad([-2.04,2.83,-1.9],[-.58,3.99,-1.9],[-.58,3.99,-.48],[-2.04,2.83,-.48],mat.enamel,enclosureGroup);
+      quad([1.6,3.99,-1.9],[2.04,2.61,-1.9],[2.04,2.61,-.66],[1.6,3.99,-.66],mat.enamel,enclosureGroup);
+      line([[-2.04,2.83,-.46],[-.58,3.99,-.46],[1.6,3.99,-.46],[2.04,2.61,-.64]],C.gold,.95,enclosureGroup);
       const frontOutline=[[-2.03,1.9,1.87],[-2.03,2.83,1.87],[-.58,3.96,1.87],[1.6,3.96,1.87],[2.04,2.61,1.87]];
-      line(frontOutline,C.green,.14,body,true);
+      line(frontOutline,C.green,.14,enclosureGroup,true);
       for(const x of [-2.05,2.05]) {
         const y = 2.22+Math.tan(slope)*x;
-        box(.12,.31,3.96,mat.enamel,assembly,x,-.11,0);
-        rod([x,y+.12,-1.89],[x,y+.12,-.55],.027,mat.steel,body);
+        box(.12,.31,3.96,mat.enamel,deckFrameGroup,x,-.11,0);
+        rod([x,y+.12,-1.89],[x,y+.12,-.55],.027,mat.steel,enclosureGroup);
       }
-      panel([[-1.62,2.63],[-.48,3.55],[1.31,3.55],[1.58,2.77]],.015,-1.825,mat.brushed,body);
-      panel([[-1.47,2.67],[-.42,3.47],[1.22,3.47],[1.46,2.82]],.018,-1.801,mat.glass,body);
+      panel([[-1.62,2.63],[-.48,3.55],[1.31,3.55],[1.58,2.77]],.015,-1.825,mat.brushed,enclosureGroup);
+      panel([[-1.47,2.67],[-.42,3.47],[1.22,3.47],[1.46,2.82]],.018,-1.801,mat.glass,enclosureGroup);
       const rearBolts=[];
       for(let i=0;i<8;i++) rearBolts.push([-.42+i*.24,3.64,-1.79]);
       for(let i=0;i<10;i++) rearBolts.push([-1.6+i*.32,2.57+i*.025,-1.79]);
-      fasteners(body,rearBolts);
+      fasteners(enclosureGroup,rearBolts);
 
-      box(4.12,.18,.14,mat.enamel,assembly,0,-.05,1.9);
-      box(4.12,.19,.15,mat.enamel,assembly,0,-.05,-1.9);
-      box(4.0,.065,.06,mat.steel,assembly,0,.075,1.82);
-      box(4.0,.065,.06,mat.steel,assembly,0,.075,-1.82);
-      box(.09,.09,3.63,mat.steel,assembly,-1.82,.055,0);
-      box(.09,.09,3.63,mat.steel,assembly,1.82,.055,0);
-      for(const x of [-1.23,0,1.23]) box(.045,.07,3.62,mat.brushed,assembly,x,-.025,0);
-      for(const z of [-1.2,0,1.2]) box(3.61,.07,.045,mat.brushed,assembly,0,-.029,z);
+      box(4.12,.18,.14,mat.enamel,deckFrameGroup,0,-.05,1.9);
+      box(4.12,.19,.15,mat.enamel,deckFrameGroup,0,-.05,-1.9);
+      box(4.0,.065,.06,mat.steel,deckFrameGroup,0,.075,1.82);
+      box(4.0,.065,.06,mat.steel,deckFrameGroup,0,.075,-1.82);
+      box(.09,.09,3.63,mat.steel,deckFrameGroup,-1.82,.055,0);
+      box(.09,.09,3.63,mat.steel,deckFrameGroup,1.82,.055,0);
+      for(const x of [-1.23,0,1.23]) box(.045,.07,3.62,mat.brushed,deckFrameGroup,x,-.025,0);
+      for(const z of [-1.2,0,1.2]) box(3.61,.07,.045,mat.brushed,deckFrameGroup,0,-.029,z);
       const perforationCanvas=document.createElement('canvas');
       perforationCanvas.width=64; perforationCanvas.height=64;
       const perforationContext=perforationCanvas.getContext('2d');
@@ -1003,52 +1114,53 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       perforation.wrapS=perforation.wrapT=THREE.RepeatWrapping; perforation.repeat.set(24,24);
       perforation.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       const sieveMaterial=new THREE.MeshStandardMaterial({ color:C.steel,metalness:.7,roughness:.43,alphaMap:perforation,alphaTest:.5,side:THREE.DoubleSide });
-      const sieve=mesh(new THREE.PlaneGeometry(3.6,3.6),sieveMaterial,assembly,0,.06,0);
+      const sieve=mesh(new THREE.PlaneGeometry(3.6,3.6),sieveMaterial,sieveGroup,0,.06,0);
       sieve.rotation.x=-Math.PI/2;
-      const screenOutline=line([[-1.82,.105,1.82],[1.82,.105,1.82],[1.82,.105,-1.82],[-1.82,.105,-1.82],[-1.82,.105,1.82]],C.gold,.3,assembly);
+      const screenOutline=line([[-1.82,.105,1.82],[1.82,.105,1.82],[1.82,.105,-1.82],[-1.82,.105,-1.82],[-1.82,.105,1.82]],C.gold,.3,sieveGroup);
       const deckBolts=[];
       for(let i=0;i<15;i++) deckBolts.push([-1.9+i*.27,-.04,1.985]);
-      fasteners(assembly,deckBolts);
+      fasteners(deckFrameGroup,deckBolts);
 
       // Open air plenum, feed distributor and completely separate discharge funnels.
-      quad([-1.98,-.14,-1.85],[1.98,-.14,-1.85],[1.46,-.72,-1.48],[-1.46,-.72,-1.48],mat.enamelInside,assembly);
-      quad([-1.46,-.72,-1.48],[1.46,-.72,-1.48],[1.46,-.72,.5],[-1.46,-.72,.5],mat.brushed,assembly);
-      line([[-1.98,-.14,1.86],[-1.46,-.72,1.45],[1.46,-.72,1.45],[1.98,-.14,1.86]],C.green,.25,assembly,true);
-      hopper(assembly,-2.04,0,.02,.52,3.55,.51,.65,1.02,-.28,mat.steel);
-      const cleanTube=cylinder(.285,.285,.44,mat.steel,assembly,-2.32,-1.22,0,32,true,Math.PI/2,Math.PI);
-      ring(.29,.035,mat.steel,assembly,-2.32,-1.43,0);
-      hopper(assembly,2.04,0,.02,.44,3.45,.33,.43,.7,.26,mat.brushed);
-      cylinder(.205,.205,.4,mat.steel,assembly,2.30,-.88,0,24,true,Math.PI/2,Math.PI);
-      ring(.21,.025,mat.steel,assembly,2.30,-1.07,0);
+      quad([-1.98,-.14,-1.85],[1.98,-.14,-1.85],[1.46,-.72,-1.48],[-1.46,-.72,-1.48],mat.enamelInside,deckFrameGroup);
+      quad([-1.46,-.72,-1.48],[1.46,-.72,-1.48],[1.46,-.72,.5],[-1.46,-.72,.5],mat.brushed,deckFrameGroup);
+      line([[-1.98,-.14,1.86],[-1.46,-.72,1.45],[1.46,-.72,1.45],[1.98,-.14,1.86]],C.green,.25,deckFrameGroup,true);
+      hopper(cleanHopperGroup,-2.04,0,.02,.52,3.55,.51,.65,1.02,-.28,mat.steel);
+      const cleanTube=cylinder(.285,.285,.44,mat.steel,cleanHopperGroup,-2.32,-1.22,0,32,true,Math.PI/2,Math.PI);
+      ring(.29,.035,mat.steel,cleanHopperGroup,-2.32,-1.43,0);
+      hopper(stoneHopperGroup,2.04,0,.02,.44,3.45,.33,.43,.7,.26,mat.brushed);
+      cylinder(.205,.205,.4,mat.steel,stoneHopperGroup,2.30,-.88,0,24,true,Math.PI/2,Math.PI);
+      ring(.21,.025,mat.steel,stoneHopperGroup,2.30,-1.07,0);
       const distributor=new THREE.Group();
+      distributor.name='FeedDistributor';
       distributor.position.set(.06,.8,-.04);
       hopper(distributor,0,0,.25,.72,.8,.42,1.6,.55,-.04,mat.steel);
       assembly.add(distributor);
 
       const inletX=-.06, inletZ=.11;
-      cylinder(.25,.25,.86,mat.steel,body,inletX,4.49,inletZ,40,true,Math.PI/2,Math.PI);
-      ring(.268,.035,mat.steel,body,inletX,4.91,inletZ);
-      ring(.268,.022,mat.steel,body,inletX,4.07,inletZ);
-      box(.7,.1,.74,mat.enamel,body,inletX,3.98,-.27);
-      cylinder(.25,.27,.23,mat.rubber,body,inletX,3.88,inletZ,32,true,Math.PI/2,Math.PI);
-      for(let i=0;i<5;i++) ring(.264,.014,mat.brushed,body,inletX,3.78+i*.047,inletZ,true);
-      cylinder(.46,.46,.89,mat.steel,body,.88,4.57,-1.15,48,true);
-      ring(.485,.038,mat.steel,body,.88,5.015,-1.15);
-      ring(.478,.033,mat.steel,body,.88,4.15,-1.15);
-      cylinder(.44,.44,.04,mat.frame,body,.88,4.98,-1.15,48);
-      cylinder(.49,.49,.14,mat.rubber,body,.88,4.06,-1.15,48,true);
-      for(let i=0;i<4;i++) ring(.49,.018,mat.brushed,body,.88,4.01+i*.035,-1.15);
-      rod([.87,4.45,-1.6],[.87,4.45,-.67],.026,mat.brushed,body);
-      cylinder(.083,.083,.06,mat.gold,body,.88,4.46,-.64,20).rotation.x=Math.PI/2;
-      rod([-2.2,.12,-1.82],[-2.2,3.03,-1.82],.036,mat.steel,body);
-      rod([-2.2,3.03,-1.82],[-.6,4.19,-1.82],.036,mat.steel,body);
-      rod([2.2,.12,-1.82],[2.2,3.02,-1.82],.036,mat.steel,body);
+      cylinder(.25,.25,.86,mat.steel,inletsGroup,inletX,4.49,inletZ,40,true,Math.PI/2,Math.PI);
+      ring(.268,.035,mat.steel,inletsGroup,inletX,4.91,inletZ);
+      ring(.268,.022,mat.steel,inletsGroup,inletX,4.07,inletZ);
+      box(.7,.1,.74,mat.enamel,inletsGroup,inletX,3.98,-.27);
+      cylinder(.25,.27,.23,mat.rubber,inletsGroup,inletX,3.88,inletZ,32,true,Math.PI/2,Math.PI);
+      for(let i=0;i<5;i++) ring(.264,.014,mat.brushed,inletsGroup,inletX,3.78+i*.047,inletZ,true);
+      cylinder(.46,.46,.89,mat.steel,inletsGroup,.88,4.57,-1.15,48,true);
+      ring(.485,.038,mat.steel,inletsGroup,.88,5.015,-1.15);
+      ring(.478,.033,mat.steel,inletsGroup,.88,4.15,-1.15);
+      cylinder(.44,.44,.04,mat.frame,inletsGroup,.88,4.98,-1.15,48);
+      cylinder(.49,.49,.14,mat.rubber,inletsGroup,.88,4.06,-1.15,48,true);
+      for(let i=0;i<4;i++) ring(.49,.018,mat.brushed,inletsGroup,.88,4.01+i*.035,-1.15);
+      rod([.87,4.45,-1.6],[.87,4.45,-.67],.026,mat.brushed,inletsGroup);
+      cylinder(.083,.083,.06,mat.gold,inletsGroup,.88,4.46,-.64,20).rotation.x=Math.PI/2;
+      rod([-2.2,.12,-1.82],[-2.2,3.03,-1.82],.036,mat.steel,enclosureGroup);
+      rod([-2.2,3.03,-1.82],[-.6,4.19,-1.82],.036,mat.steel,enclosureGroup);
+      rod([2.2,.12,-1.82],[2.2,3.02,-1.82],.036,mat.steel,enclosureGroup);
 
       for(const x of [-1.02,1.05]) {
         const motor=new THREE.Group();
         motor.position.set(x,-.83,1.55);
         motor.rotation.z=x<0?-.52:.52;
-        assembly.add(motor);
+        motorsGroup.add(motor);
         box(.56,.11,.46,mat.frame,motor,0,.26,-.15);
         cylinder(.23,.23,.57,mat.gold,motor,0,0,0,32);
         for(let i=0;i<7;i++) cylinder(.265,.265,.023,mat.gold,motor,0,-.22+i*.07,0,32);
@@ -1061,12 +1173,12 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         rotors.push(rotor);
         box(.17,.18,.17,mat.gold,motor,.27,-.02,0);
       }
-      box(.43,.48,.25,mat.frame,machine,1.6,.61,1.91);
-      box(.34,.38,.028,mat.brushed,machine,1.6,.61,2.05);
+      box(.43,.48,.25,mat.frame,baseFrameGroup,1.6,.61,1.91);
+      box(.34,.38,.028,mat.brushed,baseFrameGroup,1.6,.61,2.05);
       const cautionShape=new THREE.Shape(); cautionShape.moveTo(0,.1); cautionShape.lineTo(-.09,-.06); cautionShape.lineTo(.09,-.06); cautionShape.closePath();
-      mesh(new THREE.ShapeGeometry(cautionShape),mat.gold,machine,1.6,.61,2.071,false);
-      rod([1.6,.85,1.93],[1.05,1.5,1.7],.022,mat.rubber,machine);
-      fasteners(machine,[[1.47,.75,2.075],[1.73,.75,2.075],[1.47,.47,2.075],[1.73,.47,2.075]]);
+      mesh(new THREE.ShapeGeometry(cautionShape),mat.gold,baseFrameGroup,1.6,.61,2.071,false);
+      rod([1.6,.85,1.93],[1.05,1.5,1.7],.022,mat.rubber,baseFrameGroup);
+      fasteners(baseFrameGroup,[[1.47,.75,2.075],[1.73,.75,2.075],[1.47,.47,2.075],[1.73,.47,2.075]]);
 
       function nameplate(text,w,h,parent,x,y,z) {
         const c=document.createElement('canvas'); c.width=768; c.height=128;
@@ -1075,25 +1187,36 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         const texture=new THREE.CanvasTexture(c); texture.colorSpace=THREE.SRGBColorSpace;
         return mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture}),parent,x,y,z,false);
       }
-      nameplate('SAGMA   /   MTSD-120/120',1.63,.22,assembly,.05,-.065,1.979);
-      nameplate('B\u00dcHLER',.87,.21,body,1.02,3.78,-.435);
+      nameplate('SAGMA   /   MTSD-120/120',1.63,.22,deckFrameGroup,.05,-.065,1.979);
+      nameplate('B\u00dcHLER',.87,.21,enclosureGroup,1.02,3.78,-.435);
+
+      registerExplodePart(baseFrameGroup, 0, -.75, 0);
+      registerExplodePart(springsGroup, 0, -.32, 0);
+      registerExplodePart(deckFrameGroup, 0, 0, 0);
+      registerExplodePart(sieveGroup, 0, .52, 0);
+      registerExplodePart(distributor, 0, .92, 0);
+      registerExplodePart(cleanHopperGroup, -.78, -.26, 0);
+      registerExplodePart(stoneHopperGroup, .78, -.22, 0);
+      registerExplodePart(motorsGroup, 0, -.62, .52);
+      registerExplodePart(enclosureGroup, 0, .95, -.52);
+      registerExplodePart(inletsGroup, 0, 1.72, -.22);
 
       // Thin arrows and instanced tracers reveal air direction without colouring the grain gold.
-      const airArrows=new THREE.Group(); assembly.add(airArrows);
+      const airArrows=new THREE.Group(); deckFrameGroup.add(airArrows);
       for(const x of [-1.25,-.62,0,.62,1.25]) {
         rod([x,-.60,1.02],[x,-.16,1.02],.009,mat.air,airArrows);
         mesh(new THREE.ConeGeometry(.052,.12,12),mat.air,airArrows,x,-.12,1.02,false);
       }
       const airCount=156;
       const airMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(.007,.009,.16,5),mat.air,airCount);
-      airMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); airMesh.frustumCulled=false; assembly.add(airMesh);
+      airMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); airMesh.frustumCulled=false; deckFrameGroup.add(airMesh);
       const dummy=new THREE.Object3D();
       let seed=72413;
       const random=()=>{ seed=(Math.imul(1664525,seed)+1013904223)>>>0; return seed/4294967296; };
       const airSeeds=Array.from({length:airCount},()=>({ x:(random()-.5)*3.3,z:(random()-.5)*3.2,phase:random(),scale:.6+random()*.7 }));
       const cushionMaterial=new THREE.MeshBasicMaterial({color:C.steel,transparent:true,opacity:.055,side:THREE.DoubleSide,depthWrite:false});
-      const cushion=mesh(new THREE.PlaneGeometry(3.55,3.5),cushionMaterial,assembly,0,.25,0,false); cushion.rotation.x=-Math.PI/2;
-      const motionArrows=new THREE.Group(); assembly.add(motionArrows);
+      const cushion=mesh(new THREE.PlaneGeometry(3.55,3.5),cushionMaterial,sieveGroup,0,.25,0,false); cushion.rotation.x=-Math.PI/2;
+      const motionArrows=new THREE.Group(); deckFrameGroup.add(motionArrows);
       const arrowLine=line([[-.58,-.34,1.93],[.58,-.34,1.93]],C.gold,.75,motionArrows);
       line([[-.44,-.25,1.93],[-.58,-.34,1.93],[-.44,-.43,1.93]],C.gold,.75,motionArrows);
       line([[.44,-.25,1.93],[.58,-.34,1.93],[.44,-.43,1.93]],C.gold,.75,motionArrows);
@@ -1115,7 +1238,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         new THREE.MeshStandardMaterial({color:C.stone,roughness:.26,metalness:.9})];
       const denseGeometries=[new THREE.IcosahedronGeometry(1,0),new THREE.TetrahedronGeometry(1.1,0),new THREE.BoxGeometry(1.6,.85,1.2)];
       const denseMeshes=denseGeometries.map((geometry,i)=>new THREE.InstancedMesh(geometry,denseMaterials[i],Math.ceil((stoneCount-i)/3)));
-      for(const m of [grainMesh,...denseMeshes]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled=false; m.castShadow=true; m.receiveShadow=true; assembly.add(m); }
+      for(const m of [grainMesh,...denseMeshes]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled=false; m.castShadow=true; m.receiveShadow=true; sieveGroup.add(m); }
       const particles=[];
       function resetParticle(p,initial=false) {
         p.x=.34+(random()-.5)*.18; p.y=2.60+random()*.07; p.z=.11+(random()-.5)*.28;
@@ -1225,10 +1348,24 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         airMesh.instanceMatrix.needsUpdate=true;
       }
 
+      function targetPixelRatio() {
+        if (k4Mode) return Math.min(4, Math.max(2.5, 3840 / Math.max(1, width)));
+        return Math.min(devicePixelRatio, studio ? 1.5 : 1.8);
+      }
       function resize() {
         const bounds=viewport.getBoundingClientRect(); width=Math.max(1,bounds.width); height=Math.max(1,bounds.height); aspect=width/height;
+        renderer.setPixelRatio(targetPixelRatio());
         renderer.setSize(width,height,false);
         updateFrustum();
+      }
+      function applyExplodeOffsets() {
+        for(const part of explodeParts) {
+          part.group.position.set(
+            part.base.x + part.offset.x * explodeAmount,
+            part.base.y + part.offset.y * explodeAmount,
+            part.base.z + part.offset.z * explodeAmount
+          );
+        }
       }
       function updateFrustum() {
         const h=viewSize*Math.max(1,1.23/aspect);
@@ -1239,12 +1376,12 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         if(freeOrbit) { controls.update(); return; }
         const s=stages[activeStage];
         desiredPosition.fromArray(s.position); desiredTarget.fromArray(s.target);
-        let size=s.size;
+        let size=s.size*(1+explodeAmount*.34);
         if(activeStage===5 && playhead>26.15) {
           const t=THREE.MathUtils.smoothstep(playhead,26.15,27.8);
           desiredPosition.lerp(tempV.fromArray(stages[0].position),t);
           desiredTarget.lerp(tempV2.fromArray(stages[0].target),t);
-          size=THREE.MathUtils.lerp(size,stages[0].size,t);
+          size=THREE.MathUtils.lerp(size,stages[0].size*(1+explodeAmount*.34),t);
         }
         if(!reducedMotion) {
           const drift=Math.sin((playhead-s.start)/(s.end-s.start)*Math.PI)*.055;
@@ -1293,9 +1430,45 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
           if(enabled) { controls.target.copy(lookTarget); controls.update(); }
           else { controls.enableDamping=false; controls.update(); controls.enableDamping=true; lookTarget.copy(controls.target); }
         },
-        changeFeed() {
+        changeFeed(nextFeed) {
+          mat.grain.color.setHex(nextFeed==='maize' ? C.whiteMaize : C.grain);
           counts.grain=counts.stone=counts.wrong=counts.grainAtB=counts.stoneAtB=0;
           updateParticleMeshes(); updateTelemetry(); renderer.render(scene,camera);
+        },
+        setExploded() {
+          if(reducedMotion) { explodeAmount = exploded ? 1 : 0; applyExplodeOffsets(); }
+          renderer.render(scene,camera);
+        },
+        set4K() {
+          resize();
+          renderer.render(scene,camera);
+        },
+        export4K() {
+          const prevPR = renderer.getPixelRatio();
+          const exportW = 3840;
+          const exportH = Math.max(1, Math.round(exportW / Math.max(0.25, aspect)));
+          try {
+            renderer.setPixelRatio(1);
+            renderer.setSize(exportW, exportH, false);
+            renderer.setClearColor(C.paper, 1);
+            updateFrustum();
+            renderer.render(scene, camera);
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `sagma-mtsd-120-120${exploded ? '-exploded' : ''}-4k.png`;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            $('animation-announcement').textContent = `Exported ${exportW} by ${exportH} 4K PNG snapshot.`;
+            return dataUrl;
+          } finally {
+            renderer.setClearColor(C.paper, 0);
+            renderer.setPixelRatio(prevPR);
+            renderer.setSize(width, height, false);
+            updateFrustum();
+            renderer.render(scene, camera);
+          }
         }
       };
       document.addEventListener('visibilitychange',()=>{visibilityReset=true;});
@@ -1305,6 +1478,15 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       window.addEventListener('afterprint',resize);
 
       function renderStep(dt, advance=isPlaying) {
+        const explodeTarget = exploded ? 1 : 0;
+        const prevExplode = explodeAmount;
+        if (Math.abs(explodeAmount - explodeTarget) > 0.0005) {
+          const blend = reducedMotion ? 1 : 1 - Math.exp(-Math.max(dt, 1 / 60) * 6.5);
+          explodeAmount = THREE.MathUtils.lerp(explodeAmount, explodeTarget, blend);
+          if (Math.abs(explodeAmount - explodeTarget) <= 0.0005) explodeAmount = explodeTarget;
+        }
+        applyExplodeOffsets();
+        const explodingTransition = Math.abs(explodeAmount - prevExplode) > 0.0001;
         if(advance) {
           if(!freeOrbit) { playhead=(playhead+dt)%LOOP; setStage(Math.max(0,stageIndexAt(playhead))); }
           const simulationScale=freeOrbit?1:1/stages[activeStage].divisor;
@@ -1323,7 +1505,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         cushionMaterial.opacity=THREE.MathUtils.lerp(cushionMaterial.opacity,activeStage===2 ? .13 : .035,.07);
         screenOutline.material.opacity=THREE.MathUtils.lerp(screenOutline.material.opacity,(activeStage===2 || activeStage===3) ? .95 : .26,.07);
         motionArrows.visible=activeStage===3 || freeOrbit;
-        if(advance || freeOrbit || cameraSettle>0) updateCamera(dt);
+        if(advance || freeOrbit || cameraSettle>0 || explodingTransition) updateCamera(dt);
         cameraSettle=Math.max(0,cameraSettle-dt);
         renderer.render(scene,camera);
         updatePin();
@@ -1339,18 +1521,22 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       resize(); updateParticleMeshes(); updateTelemetry(); renderer.render(scene,camera);
       sceneReady=true;
       document.body.classList.add('ready');
-      $('play-button').disabled=false; $('orbit-button').disabled=false;
+      $('play-button').disabled=false; $('orbit-button').disabled=false; $('explode-button').disabled=false; $('photoreal-button').disabled=false; $('k4-button').disabled=false; $('snapshot-4k-button').disabled=false;
       if(reducedMotion&&!studio) $('animation-announcement').textContent='Animation is paused to respect your reduced-motion preference. Select Play to start.';
       updatePlaybackUI();
       renderer.setAnimationLoop(animate);
       // External recorders can advance one fixed 60 fps frame and capture the full HTML poster.
       window.sagmaStudio={
         get duration(){return LOOP;},
-        get state(){return {playhead,stage:activeStage+1,isPlaying,freeOrbit,feed,counts:{...counts}};},
+        get state(){return {playhead,stage:activeStage+1,isPlaying,freeOrbit,exploded,explodeAmount,photorealMode,k4Mode,feed,counts:{...counts}};},
         pause(){isPlaying=false;updatePlaybackUI();},
         play(){isPlaying=true;api.resumeClock();updatePlaybackUI();},
+        setExploded(enabled){setExploded(enabled);return {exploded,explodeAmount};},
+        setPhotoreal(enabled){setPhotoreal(enabled);return {photorealMode};},
+        set4K(enabled){set4K(enabled);return {k4Mode};},
+        export4K(){return api.export4K();},
         seek(seconds){playhead=((Number(seconds)||0)%LOOP+LOOP)%LOOP;setOrbit(false);setStage(Math.max(0,stageIndexAt(playhead)));cameraSettle=1.5;updateTimeline();},
-        step(frames=1){renderer.setAnimationLoop(null);for(let i=0;i<Math.max(1,Math.min(1680,Math.floor(frames)));i++)renderStep(1/60,true);updateTimeline();updateTelemetry();return {time:playhead,counts:{...counts}};},
+        step(frames=1){renderer.setAnimationLoop(null);for(let i=0;i<Math.max(1,Math.min(1680,Math.floor(frames)));i++)renderStep(1/60,true);updateTimeline();updateTelemetry();return {time:playhead,explodeAmount,counts:{...counts}};},
         frame(){return canvas.toDataURL('image/png');}
       };
     } catch(error) { showFailure(error); }
@@ -1365,7 +1551,7 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       });
     })();
 
-    /* Live Pneumatic Flow & Valve Manifold + Fault Simulator */
+    /* Live Pneumatic Flow and Valve Manifold + Fault Simulator */
     (function () {
       const layer = document.getElementById('manifold-particles');
       const wrap = document.getElementById('manifold-wrap');
@@ -1377,7 +1563,6 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       let splitterUpper = true;
       window.__sagmaFaultMode = false;
 
-      // Flow speed buttons
       document.querySelectorAll('.flow-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           flowSpeed = Number(btn.dataset.flowSpeed);
@@ -1390,7 +1575,6 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         });
       });
 
-      // Y-splitter toggle on click
       const yNode = document.getElementById('y-splitter-node');
       if (yNode && flap) {
         yNode.addEventListener('click', () => {
@@ -1399,7 +1583,6 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
         });
       }
 
-      // Fault Simulator controls
       const btnAirDrop = document.getElementById('btn-sim-air-drop');
       const btnReset = document.getElementById('btn-reset-cal');
       const applyCalibration = (isFault) => {
@@ -1438,14 +1621,13 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
       btnAirDrop?.addEventListener('click', () => applyCalibration(!faultMode));
       btnReset?.addEventListener('click', () => applyCalibration(false));
 
-      // Particle simulation (60fps SVG circles)
       const NS = 'http://www.w3.org/2000/svg';
       const particles = Array.from({ length: 24 }, (_, i) => {
         const dense = i % 3 === 0;
         const el = document.createElementNS(NS, 'circle');
         el.setAttribute('r', dense ? '3.3' : '2.8');
-        el.setAttribute('fill', dense ? (i % 6 === 0 ? '#EA580C' : '#475569') : '#FDB813');
-        el.setAttribute('stroke', dense ? '#1E293B' : '#FFFBEB');
+        el.setAttribute('fill', dense ? (i % 6 === 0 ? '#EA580C' : '#475569') : '#F2EFE6');
+        el.setAttribute('stroke', dense ? '#1E293B' : '#00382B');
         el.setAttribute('stroke-width', '0.7');
         layer.appendChild(el);
         return { el, dense, t: i / 24, jitter: ((i % 5) - 2) * 1.1, cross: i % 6 === 0 };
@@ -1459,12 +1641,10 @@ html.poster-dark .pin-leader { background:#FDB813 !important; }
           p.t = (p.t + dt * 0.22 * flowSpeed) % 1;
           let x, y;
           if (p.t < 0.7) {
-            // Chamber 01 -> 04
             const u = p.t / 0.7;
             x = 104 + u * 308;
             y = 92 + p.jitter;
           } else {
-            // Split into Outlet B (upper) or Outlet C (lower)
             const u = (p.t - 0.7) / 0.3;
             const goUpper = !p.dense || (faultMode && p.cross);
             const targetY = goUpper ? 44 : 140;
