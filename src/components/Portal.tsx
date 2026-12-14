@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "./Logo";
+import IntroVideo from "./IntroVideo";
 import MachineArt from "./MachineArt";
 import DestonerModal from "./DestonerModal";
 import GrainFlowWorkbench, { type GrainFocus } from "./GrainFlowWorkbench";
@@ -201,6 +202,9 @@ export default function Portal() {
           </div>
         </div>
       </section>
+
+      {/* ═════════ 30S INTRO VIDEO ═════════ */}
+      <IntroVideo />
 
       {/* ═════════ GRAIN-FLOW WORKBENCH (Stages + Official SAGMA Avatars) ═════════ */}
       <GrainFlowWorkbench
