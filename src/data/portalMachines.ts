@@ -201,10 +201,10 @@ ds.hotspots = [
   { n: "05", name: "Pinch-Tube Outlets (Grain B / Stones C)", fn: "Flexible rubber pinch tubes discharge clean grain downhill and stones uphill.", x: 24, y: 76 },
 ];
 
-// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Cloudinary labelled image & blueprint
+// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Cloudinary photoreal image & blueprint
 const be = MACHINES.find((m) => m.code === "SAGMA-BE-150")!;
 be.name = "Industrial Bucket Elevator BE-150";
-be.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/e_trim:10,f_auto,q_auto/Bucket_Elevator_-_Photorealistic_with_labeling_yfr7px";
+be.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_4omhm04omhm04omh_krgxmr";
 be.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_nt9n6fnt9n6fnt9n_ouw3ye";
 be.interactive = "bucket-elevator";
 be.hotspots = [

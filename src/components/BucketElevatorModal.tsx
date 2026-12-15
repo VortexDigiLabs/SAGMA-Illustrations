@@ -1,28 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getAvatarForCategory } from "../data/avatars";
-
-const BUCKET_ELEVATOR_DIAGRAMS = [
-  {
-    id: "canva-labelled",
-    title: "SAGMA Canva Labelled Bucket Elevator Diagram (1 to 8)",
-    url: "/assets/bucket-elevator-diagrams/canva-bucket-elevator-labelled.png",
-  },
-  {
-    id: "boot-cutaway",
-    title: "Boot, Inlet Hopper & Tensioning Pulley Cutaway",
-    url: "/assets/bucket-elevator-diagrams/boot-inlet-cutaway.png",
-  },
-  {
-    id: "cad-view-1",
-    title: "Industrial Bucket Elevator CAD Assembly (View 1)",
-    url: "/assets/bucket-elevator-diagrams/cad-assembly-view-1.png",
-  },
-  {
-    id: "cad-view-2",
-    title: "Industrial Bucket Elevator CAD Assembly (View 2)",
-    url: "/assets/bucket-elevator-diagrams/cad-assembly-view-2.png",
-  },
-];
+import { BUCKET_ELEVATOR_DIAGRAMS, getAvatarForCategory } from "../data/avatars";
 
 /** Industrial Bucket Elevator interactive 3D technical poster modal, guided by Caleb Millstone. */
 export default function BucketElevatorModal({

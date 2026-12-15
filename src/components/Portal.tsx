@@ -5,7 +5,7 @@ import MachineArt from "./MachineArt";
 import DestonerModal from "./DestonerModal";
 import BucketElevatorModal from "./BucketElevatorModal";
 import GrainFlowWorkbench, { type GrainFocus } from "./GrainFlowWorkbench";
-import { DESTONER_CLOUDINARY_DIAGRAMS } from "../data/avatars";
+import { BUCKET_ELEVATOR_DIAGRAMS, DESTONER_CLOUDINARY_DIAGRAMS } from "../data/avatars";
 import { INSTRUCTORS, LINE_ORDER, MACHINES, STAGES, type PortalMachine, type StageId } from "../data/portalMachines";
 
 type Pill = "all" | "maize" | "wheat" | "cutaway";
@@ -310,6 +310,7 @@ export default function Portal() {
           onStep={step}
           onOpen3D={open3D}
           onOpenDestoner={(tab) => setDestoner(tab)}
+          onOpenBucketElevator={(tab) => setBucketElevator(tab)}
           onClose={() => setInspectorOpen(false)}
         />
       )}
@@ -324,7 +325,7 @@ export default function Portal() {
 
 /* ─────────────── Unit Inspector Modal (Interactive Machine Viewer + Unit Focus) ─────────────── */
 function MachineInspectorModal({
-  machine, mode, setMode, hot, setHot, onStep, onOpen3D, onOpenDestoner, onClose,
+  machine, mode, setMode, hot, setHot, onStep, onOpen3D, onOpenDestoner, onOpenBucketElevator, onClose,
 }: {
   machine: PortalMachine;
   mode: ViewMode;
@@ -334,6 +335,7 @@ function MachineInspectorModal({
   onStep: (dir: 1 | -1) => void;
   onOpen3D: () => void;
   onOpenDestoner: (tab: "poster" | "diagrams") => void;
+  onOpenBucketElevator: (tab: "poster" | "diagrams") => void;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -381,27 +383,27 @@ function MachineInspectorModal({
                 </button>
               ))}
             </div>
-            <div className="relative mx-auto aspect-[200/140] w-full max-w-[520px] p-3 pt-12">
+            <div className="relative flex flex-1 w-full items-center justify-center p-2 pt-14">
               {mode === "illustration" && machine.image ? (
-                <img src={machine.image} alt={machine.name} className="h-full w-full rounded bg-[#F5F3EE] object-contain" />
+                <img src={machine.image} alt={machine.name} className="max-h-[540px] w-full rounded object-contain" />
               ) : mode === "blueprint" && machine.blueprintImage ? (
                 <img
                   src={machine.blueprintImage}
                   alt={`${machine.name} technical blueprint`}
-                  className="h-full w-full rounded bg-[#00241b] object-contain p-1"
+                  className="max-h-[540px] w-full rounded object-contain"
                 />
               ) : (
-                <MachineArt kind={machine.art} mode={mode} className="h-full w-full" />
+                <div className="relative aspect-[200/140] w-full max-w-[520px]">
+                  <MachineArt kind={machine.art} mode={mode} className="h-full w-full" />
+                  {machine.hotspots.map((h) => (
+                    <button key={h.n} onMouseEnter={() => setHot(h.n)} onFocus={() => setHot(h.n)} onClick={() => setHot(h.n)} data-testid={`pin-${h.n}`}
+                      style={{ left: `${h.x}%`, top: `${h.y}%` }} aria-label={`${h.n} ${h.name}`}
+                      className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold transition ${hot === h.n ? "pin-pulse border-[#FDB813] bg-[#FDB813] text-[#00382B]" : "border-[#0EA5E9] bg-[#00382B] text-[#7dd3fc] hover:border-[#FDB813]"}`}>
+                      {h.n}
+                    </button>
+                  ))}
+                </div>
               )}
-              {!(mode === "illustration" && machine.image) &&
-                !(mode === "blueprint" && machine.blueprintImage) &&
-                machine.hotspots.map((h) => (
-                  <button key={h.n} onMouseEnter={() => setHot(h.n)} onFocus={() => setHot(h.n)} onClick={() => setHot(h.n)} data-testid={`pin-${h.n}`}
-                    style={{ left: `${h.x}%`, top: `${h.y}%` }} aria-label={`${h.n} ${h.name}`}
-                    className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold transition ${hot === h.n ? "pin-pulse border-[#FDB813] bg-[#FDB813] text-[#00382B]" : "border-[#0EA5E9] bg-[#00382B] text-[#7dd3fc] hover:border-[#FDB813]"}`}>
-                    {h.n}
-                  </button>
-                ))}
             </div>
             {activeHotspot && (
               <div className="mx-3 mb-3 rounded border border-[#0EA5E9]/40 bg-[#00241b]/85 p-2.5 text-white" data-testid="hotspot-info">
@@ -433,16 +435,33 @@ function MachineInspectorModal({
               </div>
             </div>
 
-            {/* Dry Destoner Cloudinary diagrams quick-access inside its own unit modal */}
+            {/* Dry Destoner technical diagrams quick-access inside its own unit modal */}
             {machine.interactive === "destoner" && (
               <div className="rounded-md border border-[#FDB813]/40 bg-white/5 p-2.5">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#FDB813]">Cloudinary Technical Diagrams ({DESTONER_CLOUDINARY_DIAGRAMS.length})</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#FDB813]">Technical Diagrams ({DESTONER_CLOUDINARY_DIAGRAMS.length})</span>
                   <button onClick={() => onOpenDestoner("diagrams")} className="text-xs font-bold text-[#14B8A6] hover:underline">View All →</button>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
                   {DESTONER_CLOUDINARY_DIAGRAMS.map((d) => (
                     <button key={d.id} onClick={() => onOpenDestoner("diagrams")} className="overflow-hidden rounded border border-white/15 bg-white p-1 hover:border-[#FDB813]">
+                      <img src={d.url} alt={d.title} loading="lazy" className="h-14 w-full object-contain" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Bucket Elevator technical diagrams quick-access inside its own unit modal */}
+            {machine.interactive === "bucket-elevator" && (
+              <div className="rounded-md border border-[#FDB813]/40 bg-white/5 p-2.5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#FDB813]">Technical Diagrams ({BUCKET_ELEVATOR_DIAGRAMS.length})</span>
+                  <button onClick={() => onOpenBucketElevator("diagrams")} className="text-xs font-bold text-[#14B8A6] hover:underline">View All →</button>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {BUCKET_ELEVATOR_DIAGRAMS.map((d) => (
+                    <button key={d.id} onClick={() => onOpenBucketElevator("diagrams")} className="overflow-hidden rounded border border-white/15 bg-white p-1 hover:border-[#FDB813]">
                       <img src={d.url} alt={d.title} loading="lazy" className="h-14 w-full object-contain" />
                     </button>
                   ))}

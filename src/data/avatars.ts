@@ -43,6 +43,39 @@ export const DESTONER_CLOUDINARY_DIAGRAMS = [
   },
 ];
 
+export const BUCKET_ELEVATOR_DIAGRAMS = [
+  {
+    id: "be-photoreal-labelled",
+    title: "Bucket Elevator Photorealistic Labelled View",
+    url: `${CLOUD_BASE},e_trim:10/Bucket_Elevator_-_Photorealistic_with_labeling_yfr7px`,
+  },
+  {
+    id: "be-blueprint",
+    title: "Bucket Elevator Technical Specification Blueprint",
+    url: `${CLOUD_BASE}/Gemini_Generated_Image_nt9n6fnt9n6fnt9n_ouw3ye`,
+  },
+  {
+    id: "canva-labelled",
+    title: "SAGMA Canva Labelled Bucket Elevator Diagram (1 to 8)",
+    url: "/assets/bucket-elevator-diagrams/canva-bucket-elevator-labelled.png",
+  },
+  {
+    id: "boot-cutaway",
+    title: "Boot, Inlet Hopper & Tensioning Pulley Cutaway",
+    url: "/assets/bucket-elevator-diagrams/boot-inlet-cutaway.png",
+  },
+  {
+    id: "cad-view-1",
+    title: "Industrial Bucket Elevator CAD Assembly (View 1)",
+    url: "/assets/bucket-elevator-diagrams/cad-assembly-view-1.png",
+  },
+  {
+    id: "cad-view-2",
+    title: "Industrial Bucket Elevator CAD Assembly (View 2)",
+    url: "/assets/bucket-elevator-diagrams/cad-assembly-view-2.png",
+  },
+];
+
 export const SAGMA_AVATARS: SagmaAvatar[] = [
   {
     id: "nadia",
