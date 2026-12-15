@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "./Logo";
 import IntroVideo from "./IntroVideo";
-import BucketElevatorSection from "./BucketElevatorSection";
 import MachineArt from "./MachineArt";
 import DestonerModal from "./DestonerModal";
+import BucketElevatorModal from "./BucketElevatorModal";
 import GrainFlowWorkbench, { type GrainFocus } from "./GrainFlowWorkbench";
 import { DESTONER_CLOUDINARY_DIAGRAMS } from "../data/avatars";
 import { INSTRUCTORS, LINE_ORDER, MACHINES, STAGES, type PortalMachine, type StageId } from "../data/portalMachines";
@@ -38,6 +38,7 @@ export default function Portal() {
   const [hot, setHot] = useState<string | null>("01");
   const [show3D, setShow3D] = useState(false);
   const [destoner, setDestoner] = useState<null | "poster" | "diagrams">(null);
+  const [bucketElevator, setBucketElevator] = useState<null | "poster" | "diagrams">(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -89,6 +90,8 @@ export default function Portal() {
   const open3D = () => {
     if (selected.interactive === "destoner") {
       setDestoner("poster");
+    } else if (selected.interactive === "bucket-elevator") {
+      setBucketElevator("poster");
     } else {
       setShow3D(true);
     }
@@ -187,9 +190,8 @@ export default function Portal() {
             >
               Explore the Units →
             </button>
-            <div className="mt-1 grid w-full max-w-sm grid-cols-2 gap-x-5 gap-y-2.5 px-2 sm:max-w-3xl sm:grid-cols-4 sm:gap-x-0 sm:divide-x sm:divide-white/20 sm:px-0">
+            <div className="mt-1 grid w-full max-w-sm grid-cols-3 gap-x-4 gap-y-2.5 px-2 sm:max-w-2xl sm:grid-cols-3 sm:gap-x-0 sm:divide-x sm:divide-white/20 sm:px-0">
               {([
-                [I.cube, "Interactive", "3D Models", () => setDestoner("poster")],
                 [I.plan, "Unit", "Schematics", () => inspect(selected, "blueprint")],
                 [I.sift, "Sifting &", "Milling", () => { setInstructor(null); setStage("sifting"); scrollTo("directory"); }],
                 [I.book, "Learn &", "Explore", () => scrollTo("instructors")],
@@ -206,9 +208,6 @@ export default function Portal() {
 
       {/* ═════════ 30S INTRO VIDEO ═════════ */}
       <IntroVideo />
-
-      {/* ═════════ BUCKET ELEVATOR SHIFT CHALLENGE ═════════ */}
-      <BucketElevatorSection />
 
       {/* ═════════ GRAIN-FLOW WORKBENCH (Stages + Official SAGMA Avatars) ═════════ */}
       <GrainFlowWorkbench
@@ -317,6 +316,7 @@ export default function Portal() {
 
       {show3D && <Viewer3D machine={selected} onClose={() => setShow3D(false)} />}
       {destoner && <DestonerModal initialTab={destoner} onClose={() => setDestoner(null)} />}
+      {bucketElevator && <BucketElevatorModal initialTab={bucketElevator} onClose={() => setBucketElevator(null)} />}
       {aboutOpen && <AboutModal onClose={() => setAboutOpen(false)} />}
     </div>
   );
@@ -445,7 +445,7 @@ function MachineInspectorModal({
               <button onClick={() => onStep(1)} className="rounded-full border border-white/25 py-1.5 text-sm font-bold hover:border-white" data-testid="next">Next Unit →</button>
             </div>
             <button onClick={onOpen3D} className="rounded-full bg-[#FDB813] py-2 text-sm font-bold text-[#00382B] hover:bg-[#ffc93d]" data-testid="open-3d">
-              {machine.interactive === "destoner" ? "Open 3D Technical Poster →" : "Open 3D Interactive Viewer →"}
+              {machine.interactive === "destoner" || machine.interactive === "bucket-elevator" ? "Open 3D Technical Poster →" : "Open 3D Interactive Viewer →"}
             </button>
           </div>
         </div>

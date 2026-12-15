@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DESTONER_CLOUDINARY_DIAGRAMS, getAvatarForCategory } from "../data/avatars";
 
-/** Dry Destoner interactive technical illustration — content preserved, restyled to the portal theme. */
+/** Dry Destoner interactive technical illustration, restyled to the portal theme. */
 export default function DestonerModal({ onClose, initialTab = "poster" }: { onClose: () => void; initialTab?: "poster" | "diagrams" }) {
   const [tab, setTab] = useState<"poster" | "diagrams">(initialTab);
   const [theme, setTheme] = useState<"light" | "dark">(() =>

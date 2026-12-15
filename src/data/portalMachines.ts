@@ -26,7 +26,7 @@ export interface PortalMachine {
   /** Real studio/Cloudinary image — the other 69 units get theirs later. */
   image?: string;
   /** Linked legacy interactive technical illustration. */
-  interactive?: "destoner";
+  interactive?: "destoner" | "bucket-elevator";
 }
 
 export const STAGES: { id: StageId; label: string; short: string; instructor: string }[] = [
@@ -190,6 +190,12 @@ const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
 ds.name = "Buhler Dry Destoner DS-300";
 ds.image = "/assets/destoner-mill-hero.jpg";
 ds.interactive = "destoner";
+
+// Industrial Bucket Elevator (EP-02) interactive 3D technical poster
+const be = MACHINES.find((m) => m.code === "SAGMA-BE-150")!;
+be.name = "Industrial Bucket Elevator BE-150";
+be.image = "/assets/bucket-elevator-diagrams/cad-assembly-view-1.png";
+be.interactive = "bucket-elevator";
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];

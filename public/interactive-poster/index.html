@@ -343,7 +343,7 @@
     .fault-btn.reset-btn:hover { background:#FFC93D; color:#00382B; }
     .component-section { padding:16px 0 18px; }
     .component-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-    .components { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+    .components { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
     .component { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px; background:#F7F6F2; border:1px solid #D8E2DF; border-top:3px solid #CBD5E1; border-radius:4px; cursor:pointer; text-align:left; transition:all .15s; }
     .component:hover { border-color:#00382B; border-top-color:#00382B; background:#FFFFFF; }
     .component.active { border-color:#00382B; border-top:3px solid #FDB813; background:#FFFFFF; box-shadow:0 3px 10px rgba(0,56,43,.08); padding-top:10px; }
@@ -495,21 +495,21 @@
           <button class="control-button" id="photoreal-button" aria-pressed="false" title="Toggle photorealistic studio render overlay (P)" disabled><span id="photoreal-label">Photoreal</span></button>
           <button class="control-button" id="k4-button" aria-pressed="false" title="Toggle 4K UHD render mode (K)" disabled><span id="k4-label">4K</span></button>
         </div>
-        <div class="stage-controls" aria-label="Jump to a camera stage"><span class="stage-controls-label">EXPLORE</span><button class="stage-button active" data-stage="0" aria-label="Stage 1: feed and distribution" aria-pressed="true">1</button><button class="stage-button" data-stage="1" aria-label="Stage 2: upward air stream" aria-pressed="false">2</button><button class="stage-button" data-stage="2" aria-label="Stage 3: fluidised air cushion" aria-pressed="false">3</button><button class="stage-button" data-stage="3" aria-label="Stage 4: vibrating separating screen" aria-pressed="false">4</button><button class="stage-button" data-stage="4" aria-label="Stage 5: cleaned grain discharge" aria-pressed="false">5</button><button class="stage-button" data-stage="5" aria-label="Stage 6: high-density rejection" aria-pressed="false">6</button></div>
+        <div class="stage-controls" aria-label="Jump to a part callout"><span class="stage-controls-label">PARTS</span><button class="stage-button active" data-stage="0" aria-label="Part 1: Product inlet and airlock gate" aria-pressed="true">1</button><button class="stage-button" data-stage="1" aria-label="Part 2: Aspiration hood and throttle gate" aria-pressed="false">2</button><button class="stage-button" data-stage="2" aria-label="Part 3: Inclined stoning deck" aria-pressed="false">3</button><button class="stage-button" data-stage="3" aria-label="Part 4: Counter-rotating vibromotors" aria-pressed="false">4</button><button class="stage-button" data-stage="4" aria-label="Part 5: Pinch-tube outlets B and C" aria-pressed="false">5</button></div>
         <div class="playback-end"><div class="timecode"><span id="timecode">00:00</span> <span>/ 00:28</span></div><button class="icon-button" id="snapshot-4k-button" aria-label="Export 4K PNG snapshot" title="Export 4K PNG snapshot" disabled><svg aria-hidden="true"><use href="#icon-snapshot"/></svg></button><button class="icon-button" id="fullscreen-button" aria-label="Enter full screen" title="Full screen"><svg aria-hidden="true"><use href="#icon-expand"/></svg></button></div>
       </div>
       <div class="scrub-wrap" id="scrub-wrap"><div class="scrub-track"><div class="scrub-fill" id="scrub-fill"></div></div><input id="seek" type="range" min="0" max="27.999" step="0.01" value="0" aria-label="Seek the 28-second guided loop"></div>
     </figure>
 
     <section class="telemetry" aria-label="Machine specifications and simulated live telemetry">
-      <div class="section-heading"><h2 class="eyebrow m-0">Operating envelope</h2><div class="telemetry-heading-right"><span class="sim-label"><i class="live-dot pulse" aria-hidden="true"></i><span id="telemetry-status">SIMULATED LIVE</span></span><label class="sr-only" for="feed-select">Select grain</label><select class="feed-select" id="feed-select"><option value="wheat">SOFT WHEAT</option><option value="maize">WHITE MAIZE</option></select></div></div>
+      <div class="section-heading"><h2 class="eyebrow m-0">Operating envelope</h2><div class="telemetry-heading-right"><span class="sim-label"><i class="live-dot pulse" aria-hidden="true"></i><span id="telemetry-status">SIMULATED LIVE</span></span><label class="sr-only" for="feed-select">Select grain</label><select class="feed-select" id="feed-select"><option value="wheat">SOFT WHEAT</option><option value="durum">DURUM WHEAT</option><option value="maize">WHITE MAIZE</option></select></div></div>
       <div class="metrics">
-        <div class="metric"><span class="metric-label">Screen deck</span><div class="metric-value compact">120<span class="text-[17px]"> &times; </span>120<span class="unit">cm</span></div><span class="metric-note">Stainless / ~9&deg; incline</span></div>
+        <div class="metric"><span class="metric-label">Screen deck</span><div class="metric-value compact">120<span class="text-[17px]"> &times; </span>120<span class="unit">cm</span></div><span class="metric-note">Heavy wire mesh / p.s.m.</span></div>
         <div class="metric"><span class="metric-label">Negative pressure</span><div class="metric-value"><span id="pressure-value">12.0</span><span class="unit">mbar</span></div><span class="metric-note">12 mbar nominal</span></div>
         <div class="metric"><span class="metric-label">Aspiration</span><div class="metric-value"><span id="air-value">130</span><span class="unit">m&sup3;/min</span></div><span class="metric-note">130 m&sup3;/min nominal</span></div>
-        <div class="metric"><span class="metric-label">Vibro-motor drive</span><div class="metric-value compact">2 <span class="text-[17px]">&times;</span> 0.3<span class="unit">kW</span></div><span class="metric-note">0.6 kW installed</span></div>
-        <div class="metric active-feed" id="wheat-metric"><span class="metric-label">Soft wheat capacity</span><div class="metric-value">22.0<span class="unit">t/h</span></div><span class="metric-note">Maximum throughput</span></div>
-        <div class="metric" id="maize-metric"><span class="metric-label">White maize capacity</span><div class="metric-value">16.5<span class="unit">t/h</span></div><span class="metric-note">Maximum throughput</span></div>
+        <div class="metric"><span class="metric-label">Vibromotor drive</span><div class="metric-value compact">2 <span class="text-[17px]">&times;</span> 0.3<span class="unit">kW</span></div><span class="metric-note">Counter-rotating / 600 kg net</span></div>
+        <div class="metric active-feed" id="wheat-metric"><span class="metric-label" id="wheat-metric-label">Soft wheat capacity</span><div class="metric-value" id="wheat-metric-val">12 to 22<span class="unit">t/h</span></div><span class="metric-note" id="wheat-metric-note">MTSD-120/120 brochure range</span></div>
+        <div class="metric" id="maize-metric"><span class="metric-label">White maize capacity</span><div class="metric-value">9 to 16.5<span class="unit">t/h</span></div><span class="metric-note">MTSD-120/120 brochure range</span></div>
       </div>
     </section>
 
@@ -588,7 +588,7 @@
             </g>
 
             <!-- Lower Chute: OUTLET C: DENSE MATTER -->
-            <g class="flow-node" data-stage="5" role="button" tabindex="0" aria-label="Outlet C: Dense Matter" aria-pressed="false">
+            <g class="flow-node" data-stage="4" role="button" tabindex="0" aria-label="Outlet C: Dense Matter" aria-pressed="false">
               <rect class="chamber-box" x="506" y="108" width="124" height="64" rx="4"/>
               <rect class="chamber-hdr" x="507" y="109" width="122" height="18" rx="3"/>
               <text class="chamber-code" x="513" y="121">OUTLET C · UPHILL</text>
@@ -629,31 +629,27 @@
     </section>
 
     <section class="component-section" aria-labelledby="component-title">
-      <div class="component-heading"><h2 class="eyebrow m-0" id="component-title">Component index</h2><span class="hint">SELECT A TELEMETRY BLADE TO INSPECT &nbsp; &nearr;</span></div>
+      <div class="component-heading"><h2 class="eyebrow m-0" id="component-title">Key machine parts (5 callouts)</h2><span class="hint">SELECT A PART TO INSPECT &nbsp; &nearr;</span></div>
       <div class="components">
-        <button class="component" data-component="1" data-stage="1" aria-pressed="false">
-          <span class="blade-top"><span class="component-number">01</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 9 Q6 2 13 6 T25 3"/></svg></span>
-          <span class="component-name">Air stream</span>
+        <button class="component active" data-component="1" data-stage="0" aria-pressed="true">
+          <span class="blade-top"><span class="component-number">01</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 1 V10 M8 6 L13 11 L18 6"/></svg></span>
+          <span class="component-name">Product inlet &amp; airlock gate</span>
         </button>
-        <button class="component" data-component="2" data-stage="3" aria-pressed="false">
-          <span class="blade-top"><span class="component-number">02</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8 H25 M4 5 H22 M7 11 H19"/></svg></span>
-          <span class="component-name">Separating screen</span>
+        <button class="component" data-component="2" data-stage="1" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">02</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 9 Q6 2 13 6 T25 3"/></svg></span>
+          <span class="component-name">Aspiration hood &amp; throttle gate</span>
         </button>
         <button class="component" data-component="3" data-stage="2" aria-pressed="false">
-          <span class="blade-top"><span class="component-number">03</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 10 V3 M13 10 V2 M21 10 V3"/></svg></span>
-          <span class="component-name">Air cushion</span>
+          <span class="blade-top"><span class="component-number">03</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8 H25 M4 5 H22 M7 11 H19"/></svg></span>
+          <span class="component-name">Inclined stoning deck</span>
         </button>
-        <button class="component active" data-component="4" data-stage="4" aria-pressed="true">
-          <span class="blade-top"><span class="component-number">04</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3 L22 9 M17 5 L23 9 L17 11"/></svg></span>
-          <span class="component-name">Product motion</span>
+        <button class="component" data-component="4" data-stage="3" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">04</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6 L5 2 L9 10 L13 2 L17 10 L21 2 L25 6"/></svg></span>
+          <span class="component-name">Counter-rotating vibromotors</span>
         </button>
-        <button class="component" data-component="5" data-stage="5" aria-pressed="false">
-          <span class="blade-top"><span class="component-number">05</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 9 L22 3 M17 1 L23 3 L17 7"/></svg></span>
-          <span class="component-name">High-density matter</span>
-        </button>
-        <button class="component" data-component="6" data-stage="3" aria-pressed="false">
-          <span class="blade-top"><span class="component-number">06</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6 L5 2 L9 10 L13 2 L17 10 L21 2 L25 6"/></svg></span>
-          <span class="component-name">Table motion</span>
+        <button class="component" data-component="5" data-stage="4" aria-pressed="false">
+          <span class="blade-top"><span class="component-number">05</span><svg class="blade-wave" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3 L22 9 M17 5 L23 9 L17 11"/></svg></span>
+          <span class="component-name">Pinch-tube outlets (B / C)</span>
         </button>
       </div>
     </section>
@@ -671,12 +667,11 @@
     const reducedMotion = !studio && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const LOOP = 28;
     const stages = [
-      { start:0, end:5, title:'Feed & distribution', caption:'One inlet. Two very different paths.', detail:'Uncleaned grain and dense contaminants enter together. The feed is distributed onto the separating deck.', pin:'A', label:'PRODUCT INLET', sub:'Grain + high-density matter', point:[.34,2.35,.12], components:[4], divisor:1, position:[7.5,6.1,10.5], target:[0,2.45,0], size:6.45 },
-      { start:5, end:9, title:'An upward current', caption:'Air creates the conditions for separation.', detail:'Aspiration draws 130 cubic metres of air per minute upward through the sieve at a nominal negative pressure of 12 mbar.', pin:'01', label:'UPWARD AIR STREAM', sub:'12 mbar / 130 m\u00b3/min', point:[-.6,-.38,1.16], components:[1], divisor:2, position:[5.0,4.0,10.0], target:[-.05,2.07,.2], size:4.45 },
-      { start:9, end:14, title:'The fluidised bed', caption:'Same size. Different specific gravity.', detail:'Light grain floats on the air cushion. Stones, glass and metal overcome the lift and settle onto the perforated screen.', pin:'03', label:'FLUIDISED AIR CUSHION', sub:'Light kernels float above the screen', point:[-.55,.28,1.05], components:[2,3], divisor:4, position:[5.0,7.4,9.4], target:[-.15,2.45,.15], size:4.55 },
-      { start:14, end:19, title:'Vibration makes the difference', caption:'Two eccentric motors. One directed motion.', detail:'Two 0.3 kW vibro-motors oscillate the inclined 120 \u00d7 120 cm deck. Heavy particles make short, repeated hops uphill.', pin:'06', label:'TABLE MOTION', sub:'2 \u00d7 0.3 kW / ~9\u00b0 deck incline', point:[.92,-.72,1.7], components:[2,6], divisor:6, position:[5.5,4.1,10.5], target:[.1,1.9,.3], size:4.9 },
-      { start:19, end:23, title:'Clean grain, downhill', caption:'Gravity guides the lighter fraction to B.', detail:'Supported by the air cushion, off-white grain glides downhill and leaves exclusively through cleaned product outlet B.', pin:'B', label:'CLEANED PRODUCT OUTLET', sub:'Light grain / downhill discharge', point:[-2.30,-.54,.3], components:[3,4], divisor:3, position:[5.2,5.5,11.0], target:[-.6,2.1,.2], size:5.3 },
-      { start:23, end:28, title:'Dense matter, uphill', caption:'A separate route. A cleaner product.', detail:'Stones, glass and metal hop uphill in contact with the deck and leave exclusively through high-density outlet C. The streams never cross.', pin:'C', label:'HIGH-DENSITY OUTLET', sub:'Stones, glass + metal / uphill', point:[2.13,-.1,.35], components:[5,6], divisor:5, position:[6.5,5.5,10.2], target:[.55,2.35,.1], size:5.0 }
+      { start:0, end:5.6, title:'Product inlet & airlock gate', caption:'Balanced feed gate seals against pirate air.', detail:'Uncleaned grain and dense contaminants enter through the top inlet. An adjustable feed plate builds a steady grain seal and spreads stock evenly onto the preparation area.', pin:'01', label:'PRODUCT INLET & AIRLOCK', sub:'Balanced feed gate / prevents pirate air', point:[-.06,4.28,.11], components:[1], divisor:1, position:[7.5,6.1,10.5], target:[0,2.55,0], size:6.45 },
+      { start:5.6, end:11.2, title:'Aspiration hood & throttle gate', caption:'Upward air current stratifies the stock.', detail:'The top aspiration plenum and throttle gate draw 130 m\u00b3/min of air upward through the deck at 12 mbar negative pressure, lifting lighter grain into a fluidised air cushion.', pin:'02', label:'ASPIRATION HOOD & THROTTLE', sub:'130 m\u00b3/min / 12 mbar negative pressure', point:[.88,4.38,.01], components:[2], divisor:2, position:[5.2,5.0,10.0], target:[.2,2.85,0], size:5.15 },
+      { start:11.2, end:16.8, title:'Inclined stoning deck', caption:'Heavy plated wire mesh over perforated sheet metal.', detail:'Light grain floats above the 120 \u00d7 120 cm dual-layer deck and glides downhill. Stones, glass and non-ferrous metals sink onto the mesh and advance uphill toward the final separating zone.', pin:'03', label:'INCLINED STONING DECK', sub:'Heavy wire mesh over p.s.m. / ~9\u00b0 slope', point:[-.25,2.32,.85], components:[3], divisor:4, position:[5.0,7.2,9.4], target:[-.1,2.45,.15], size:4.65 },
+      { start:16.8, end:22.4, title:'Counter-rotating vibromotors', caption:'Two inclined eccentric-weight motors drive oscillation.', detail:'Two 0.3 kW vibromotors with adjustable eccentric weights run in opposite directions beneath the deck, isolated from the floor by helical springs and rubber shock absorbers.', pin:'04', label:'TWIN VIBROMOTORS', sub:'2 \u00d7 0.3 kW counter-rotating / springs', point:[.86,1.38,1.42], components:[4], divisor:5, position:[5.5,3.8,10.5], target:[.15,1.85,.3], size:4.95 },
+      { start:22.4, end:28, title:'Pinch-tube outlets (B & C)', caption:'Clean grain downhill. Dense matter uphill.', detail:'Clean grain exits downhill at Outlet B and stones, glass and non-ferrous metals exit uphill at Outlet C. Both outlets use flexible rubber pinch tubes to block pirate air.', pin:'05', label:'PINCH-TUBE OUTLETS (B / C)', sub:'Rubber air seals / grain downhill, stones uphill', point:[-2.32,.98,0], components:[5], divisor:3, position:[6.2,4.8,10.8], target:[0,1.95,.1], size:5.65 }
     ];
     let playhead = 0, activeStage = -1, isPlaying = !reducedMotion || studio, freeOrbit = false;
     let exploded = false, explodeAmount = 0, k4Mode = false, photorealMode = false;
@@ -802,10 +797,21 @@
     });
     $('feed-select').addEventListener('change', (e) => {
       feed = e.target.value;
-      $('wheat-metric').classList.toggle('active-feed', feed === 'wheat');
+      $('wheat-metric').classList.toggle('active-feed', feed === 'wheat' || feed === 'durum');
       $('maize-metric').classList.toggle('active-feed', feed === 'maize');
+      if (feed === 'durum') {
+        $('wheat-metric-label').textContent = 'Durum wheat capacity';
+        $('wheat-metric-val').innerHTML = '8 to 14.5<span class="unit">t/h</span>';
+      } else {
+        $('wheat-metric-label').textContent = 'Soft wheat capacity';
+        $('wheat-metric-val').innerHTML = '12 to 22<span class="unit">t/h</span>';
+      }
       if (api) api.changeFeed(feed);
-      $('animation-announcement').textContent = feed === 'maize' ? 'White maize selected. Maximum rated capacity: 16.5 tonnes per hour.' : 'Soft wheat selected. Maximum rated capacity: 22 tonnes per hour.';
+      $('animation-announcement').textContent = feed === 'maize'
+        ? 'White maize selected. Brochure capacity range: 9 to 16.5 tonnes per hour.'
+        : feed === 'durum'
+          ? 'Durum wheat selected. Brochure capacity range: 8 to 14.5 tonnes per hour.'
+          : 'Soft wheat selected. Brochure capacity range: 12 to 22 tonnes per hour.';
     });
     $('fullscreen-button').addEventListener('click', async () => {
       try { if (document.fullscreenElement) await document.exitFullscreen(); else if ($('machine-figure').requestFullscreen) await $('machine-figure').requestFullscreen(); }
@@ -816,7 +822,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || (e.target instanceof Element && (e.target.matches('input,select,textarea,button,[role="button"]') || e.target.isContentEditable))) return;
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-      if (/^[1-6]$/.test(e.key)) jumpStage(Number(e.key) - 1);
+      if (/^[1-5]$/.test(e.key)) jumpStage(Number(e.key) - 1);
       if (e.key.toLowerCase() === 'o' && sceneReady) setOrbit(!freeOrbit);
       if (e.key.toLowerCase() === 'e' && sceneReady) setExploded(!exploded);
       if (e.key.toLowerCase() === 'p' && sceneReady) setPhotoreal(!photorealMode);
@@ -853,7 +859,7 @@
       const [THREE, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
         import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/environments/RoomEnvironment.js')
       ]);
-      const C = { paper:0xF5F3EE, green:0x00382B, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, whiteMaize:0xF2EFE6, stone:0x334155 };
+      const C = { paper:0xF5F3EE, green:0x00382B, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, durum:0xE6D9B8, whiteMaize:0xF2EFE6, stone:0x334155 };
       const canvas = $('webgl'), viewport = $('viewport');
       const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, studio ? 1.5 : 1.8));
@@ -1052,27 +1058,33 @@
 
       // A square 1.2 m deck is represented at three scene units per metre.
       for (const z of [-1.65,1.65]) {
-        box(4.35,.18,.2,mat.frame,baseFrameGroup,0,.14,z);
+        box(4.35,.18,.2,mat.frame,baseFrameGroup,0,.34,z);
         for (const x of [-1.8,1.8]) {
-          box(.53,.075,.5,mat.frame,baseFrameGroup,x,.045,z);
-          box(.2,1.04,.22,mat.frame,baseFrameGroup,x,.64,z);
-          box(.39,.1,.39,mat.steel,baseFrameGroup,x,1.17,z);
-          cylinder(.115,.115,.19,mat.rubber,baseFrameGroup,x,1.29,z,24);
+          // Square floor anchor plate + heavy-duty cylindrical black rubber shock-absorber foot
+          box(.56,.06,.54,mat.steel,baseFrameGroup,x,.03,z);
+          cylinder(.21,.21,.24,mat.rubber,baseFrameGroup,x,.18,z,24);
+          box(.2,.92,.22,mat.frame,baseFrameGroup,x,.74,z);
+          box(.39,.1,.39,mat.steel,baseFrameGroup,x,1.22,z);
+          cylinder(.115,.115,.16,mat.rubber,baseFrameGroup,x,1.32,z,24);
           const spring = new THREE.Group();
-          spring.position.set(x,1.35,z);
+          spring.position.set(x,1.37,z);
           const helix=[];
           for(let j=0;j<=90;j++) { const t=j/90; helix.push(new THREE.Vector3(Math.cos(t*Math.PI*10)*.126,t*.34,Math.sin(t*Math.PI*10)*.126)); }
           mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix),90,.025,6,false),mat.steel,spring);
           springsGroup.add(spring); springs.push(spring);
-          cylinder(.17,.17,.07,mat.frame,springsGroup,x,1.74,z,24);
+          cylinder(.17,.17,.07,mat.frame,springsGroup,x,1.76,z,24);
         }
       }
-      box(.19,.17,3.5,mat.frame,baseFrameGroup,-1.8,.24,0);
-      box(.19,.17,3.5,mat.frame,baseFrameGroup,1.8,.24,0);
-      box(3.5,.14,.16,mat.frame,baseFrameGroup,0,1.02,-1.64);
-      rod([-1.72,.38,-1.65],[1.72,1.0,-1.65],.055,mat.frame,baseFrameGroup);
+      box(.19,.17,3.5,mat.frame,baseFrameGroup,-1.8,.34,0);
+      box(.19,.17,3.5,mat.frame,baseFrameGroup,1.8,.34,0);
+      box(3.5,.14,.16,mat.frame,baseFrameGroup,0,1.06,-1.64);
+      rod([-1.72,.46,-1.65],[1.72,1.04,-1.65],.055,mat.frame,baseFrameGroup);
+      // Inclination adjustment handwheel and threaded jack screw on high-end support
+      cylinder(.042,.042,.72,mat.steel,baseFrameGroup,1.8,1.18,1.26,16);
+      ring(.15,.022,mat.gold,baseFrameGroup,1.8,1.54,1.26);
+      rod([1.66,1.54,1.26],[1.94,1.54,1.26],.018,mat.frame,baseFrameGroup);
       const footBolts=[];
-      for(const x of [-1.8,1.8]) for(const z of [-1.65,1.65]) for(const off of [-.17,.17]) footBolts.push([x+off,.099,z+.14]);
+      for(const x of [-1.8,1.8]) for(const z of [-1.65,1.65]) for(const off of [-.19,.19]) footBolts.push([x+off,.075,z+.16]);
       fasteners(baseFrameGroup,footBolts,'y');
 
       // The near enclosure wall is omitted, rather than making the entire machine transparent.
@@ -1113,9 +1125,25 @@
       const perforation=new THREE.CanvasTexture(perforationCanvas);
       perforation.wrapS=perforation.wrapT=THREE.RepeatWrapping; perforation.repeat.set(24,24);
       perforation.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-      const sieveMaterial=new THREE.MeshStandardMaterial({ color:C.steel,metalness:.7,roughness:.43,alphaMap:perforation,alphaTest:.5,side:THREE.DoubleSide });
-      const sieve=mesh(new THREE.PlaneGeometry(3.6,3.6),sieveMaterial,sieveGroup,0,.06,0);
+      // Dual-layer stoning deck: underside perforated sheet metal + upper heavy-plated fine wire mesh
+      const psmMaterial=new THREE.MeshStandardMaterial({ color:C.slate,metalness:.72,roughness:.46,alphaMap:perforation,alphaTest:.5,side:THREE.DoubleSide });
+      const psmUnderDeck=mesh(new THREE.PlaneGeometry(3.6,3.6),psmMaterial,sieveGroup,0,.025,0);
+      psmUnderDeck.rotation.x=-Math.PI/2;
+      const meshCanvas=document.createElement('canvas');
+      meshCanvas.width=64; meshCanvas.height=64;
+      const meshCtx=meshCanvas.getContext('2d');
+      meshCtx.fillStyle='#000000'; meshCtx.fillRect(0,0,64,64);
+      meshCtx.strokeStyle='#ffffff'; meshCtx.lineWidth=10;
+      for(let k=8;k<64;k+=16) { meshCtx.beginPath(); meshCtx.moveTo(k,0); meshCtx.lineTo(k,64); meshCtx.stroke(); meshCtx.beginPath(); meshCtx.moveTo(0,k); meshCtx.lineTo(64,k); meshCtx.stroke(); }
+      const wireMeshTex=new THREE.CanvasTexture(meshCanvas);
+      wireMeshTex.wrapS=wireMeshTex.wrapT=THREE.RepeatWrapping; wireMeshTex.repeat.set(36,36);
+      wireMeshTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+      const sieveMaterial=new THREE.MeshStandardMaterial({ color:C.steel,metalness:.78,roughness:.36,alphaMap:wireMeshTex,alphaTest:.45,side:THREE.DoubleSide });
+      const sieve=mesh(new THREE.PlaneGeometry(3.6,3.6),sieveMaterial,sieveGroup,0,.068,0);
       sieve.rotation.x=-Math.PI/2;
+      // Pre-separation (preparation) zone & final separating zone visual markers on the deck
+      box(.04,.025,3.58,mat.gold,sieveGroup,-.52,.082,0);
+      box(.04,.025,3.58,mat.gold,sieveGroup,1.24,.082,0);
       const screenOutline=line([[-1.82,.105,1.82],[1.82,.105,1.82],[1.82,.105,-1.82],[-1.82,.105,-1.82],[-1.82,.105,1.82]],C.gold,.3,sieveGroup);
       const deckBolts=[];
       for(let i=0;i<15;i++) deckBolts.push([-1.9+i*.27,-.04,1.985]);
@@ -1125,51 +1153,66 @@
       quad([-1.98,-.14,-1.85],[1.98,-.14,-1.85],[1.46,-.72,-1.48],[-1.46,-.72,-1.48],mat.enamelInside,deckFrameGroup);
       quad([-1.46,-.72,-1.48],[1.46,-.72,-1.48],[1.46,-.72,.5],[-1.46,-.72,.5],mat.brushed,deckFrameGroup);
       line([[-1.98,-.14,1.86],[-1.46,-.72,1.45],[1.46,-.72,1.45],[1.98,-.14,1.86]],C.green,.25,deckFrameGroup,true);
+      // Clean grain outlet B (downhill) with flexible black rubber pinch-tube air seal
       hopper(cleanHopperGroup,-2.04,0,.02,.52,3.55,.51,.65,1.02,-.28,mat.steel);
-      const cleanTube=cylinder(.285,.285,.44,mat.steel,cleanHopperGroup,-2.32,-1.22,0,32,true,Math.PI/2,Math.PI);
-      ring(.29,.035,mat.steel,cleanHopperGroup,-2.32,-1.43,0);
+      const cleanTube=cylinder(.27,.18,.48,mat.rubber,cleanHopperGroup,-2.32,-1.24,0,32,false);
+      ring(.28,.026,mat.steel,cleanHopperGroup,-2.32,-1.04,0);
+      ring(.195,.022,mat.steel,cleanHopperGroup,-2.32,-1.47,0);
+      // High-density stone outlet C (uphill) with flexible black rubber pinch-tube air seal
       hopper(stoneHopperGroup,2.04,0,.02,.44,3.45,.33,.43,.7,.26,mat.brushed);
-      cylinder(.205,.205,.4,mat.steel,stoneHopperGroup,2.30,-.88,0,24,true,Math.PI/2,Math.PI);
-      ring(.21,.025,mat.steel,stoneHopperGroup,2.30,-1.07,0);
+      cylinder(.19,.12,.44,mat.rubber,stoneHopperGroup,2.30,-.90,0,24,false);
+      ring(.20,.022,mat.steel,stoneHopperGroup,2.30,-.71,0);
+      ring(.135,.018,mat.steel,stoneHopperGroup,2.30,-1.11,0);
+      // Balanced feed gate and adjustable feed plate (gate-type airlock)
       const distributor=new THREE.Group();
       distributor.name='FeedDistributor';
       distributor.position.set(.06,.8,-.04);
       hopper(distributor,0,0,.25,.72,.8,.42,1.6,.55,-.04,mat.steel);
+      box(.05,.28,1.45,mat.gold,distributor,-.12,-.16,0);
       assembly.add(distributor);
 
+      // Top aspiration plenum box, feed inlet airlock, throttle gate, and curved floor support pipe
       const inletX=-.06, inletZ=.11;
+      box(1.75,.56,1.62,mat.enamel,inletsGroup,.56,4.34,-.82);
       cylinder(.25,.25,.86,mat.steel,inletsGroup,inletX,4.49,inletZ,40,true,Math.PI/2,Math.PI);
       ring(.268,.035,mat.steel,inletsGroup,inletX,4.91,inletZ);
       ring(.268,.022,mat.steel,inletsGroup,inletX,4.07,inletZ);
       box(.7,.1,.74,mat.enamel,inletsGroup,inletX,3.98,-.27);
       cylinder(.25,.27,.23,mat.rubber,inletsGroup,inletX,3.88,inletZ,32,true,Math.PI/2,Math.PI);
       for(let i=0;i<5;i++) ring(.264,.014,mat.brushed,inletsGroup,inletX,3.78+i*.047,inletZ,true);
-      cylinder(.46,.46,.89,mat.steel,inletsGroup,.88,4.57,-1.15,48,true);
-      ring(.485,.038,mat.steel,inletsGroup,.88,5.015,-1.15);
+      cylinder(.46,.46,.95,mat.steel,inletsGroup,.88,4.68,-1.15,48,true);
+      ring(.485,.038,mat.steel,inletsGroup,.88,5.15,-1.15);
       ring(.478,.033,mat.steel,inletsGroup,.88,4.15,-1.15);
-      cylinder(.44,.44,.04,mat.frame,inletsGroup,.88,4.98,-1.15,48);
+      cylinder(.44,.44,.04,mat.frame,inletsGroup,.88,5.12,-1.15,48);
       cylinder(.49,.49,.14,mat.rubber,inletsGroup,.88,4.06,-1.15,48,true);
       for(let i=0;i<4;i++) ring(.49,.018,mat.brushed,inletsGroup,.88,4.01+i*.035,-1.15);
-      rod([.87,4.45,-1.6],[.87,4.45,-.67],.026,mat.brushed,inletsGroup);
-      cylinder(.083,.083,.06,mat.gold,inletsGroup,.88,4.46,-.64,20).rotation.x=Math.PI/2;
+      // Aspiration throttle gate shaft and handwheel on plenum box
+      rod([.87,4.38,-1.64],[.87,4.38,-.02],.028,mat.brushed,inletsGroup);
+      cylinder(.095,.095,.05,mat.gold,inletsGroup,.88,4.38,.01,20).rotation.x=Math.PI/2;
+      // Signature vertical floor-mounted support stanchion pipe from top plenum box
+      rod([1.44,4.38,-1.55],[2.32,4.38,-1.55],.055,mat.steel,inletsGroup);
+      rod([2.32,4.38,-1.55],[2.32,.08,-1.55],.055,mat.steel,inletsGroup);
+      box(.36,.06,.36,mat.steel,inletsGroup,2.32,.03,-1.55);
       rod([-2.2,.12,-1.82],[-2.2,3.03,-1.82],.036,mat.steel,enclosureGroup);
       rod([-2.2,3.03,-1.82],[-.6,4.19,-1.82],.036,mat.steel,enclosureGroup);
       rod([2.2,.12,-1.82],[2.2,3.02,-1.82],.036,mat.steel,enclosureGroup);
 
-      for(const x of [-1.02,1.05]) {
+      // Twin inclined counter-rotating vibromotors with semicircular adjustable eccentric weights (Diagram 59)
+      for(const x of [-.86,.86]) {
         const motor=new THREE.Group();
-        motor.position.set(x,-.83,1.55);
-        motor.rotation.z=x<0?-.52:.52;
+        motor.position.set(x,-.86,1.42);
+        motor.rotation.z=-.48;
         motorsGroup.add(motor);
         box(.56,.11,.46,mat.frame,motor,0,.26,-.15);
         cylinder(.23,.23,.57,mat.gold,motor,0,0,0,32);
         for(let i=0;i<7;i++) cylinder(.265,.265,.023,mat.gold,motor,0,-.22+i*.07,0,32);
         cylinder(.225,.225,.12,mat.frame,motor,0,-.34,0,32);
         cylinder(.225,.225,.1,mat.gold,motor,0,.33,0,32);
-        ring(.175,.018,mat.steel,motor,0,.388,0);
-        const rotor=new THREE.Group(); rotor.position.y=.399; motor.add(rotor);
-        cylinder(.08,.08,.027,mat.steel,rotor,0,0,0,24);
-        box(.12,.025,.06,mat.frame,rotor,.055,0,0);
+        ring(.185,.018,mat.steel,motor,0,.388,0);
+        const rotor=new THREE.Group(); rotor.position.y=.405; motor.add(rotor);
+        cylinder(.06,.06,.07,mat.steel,rotor,0,0,0,20);
+        mesh(new THREE.CylinderGeometry(.175,.175,.05,24,1,false,0,Math.PI),mat.frame,rotor,0,0,0);
+        mesh(new THREE.CylinderGeometry(.165,.165,.038,24,1,false,Math.PI*.22,Math.PI),mat.steel,rotor,0,.042,0);
         rotors.push(rotor);
         box(.17,.18,.17,mat.gold,motor,.27,-.02,0);
       }
@@ -1431,7 +1474,7 @@
           else { controls.enableDamping=false; controls.update(); controls.enableDamping=true; lookTarget.copy(controls.target); }
         },
         changeFeed(nextFeed) {
-          mat.grain.color.setHex(nextFeed==='maize' ? C.whiteMaize : C.grain);
+          mat.grain.color.setHex(nextFeed==='maize' ? C.whiteMaize : nextFeed==='durum' ? C.durum : C.grain);
           counts.grain=counts.stone=counts.wrong=counts.grainAtB=counts.stoneAtB=0;
           updateParticleMeshes(); updateTelemetry(); renderer.render(scene,camera);
         },

@@ -26,6 +26,21 @@ export const DESTONER_CLOUDINARY_DIAGRAMS = [
     title: "Air Stream & Separating Screen Schematic",
     url: `${CLOUD_BASE}/Canva_Destoner_Air_Stream_Diagram_vesaeg`,
   },
+  {
+    id: "diagram-59",
+    title: "Diagram 59: Vibrating Motor Drive & Adjustable Weights",
+    url: "/assets/destoner-diagrams/diagram-59-vibromotor-drive.png",
+  },
+  {
+    id: "diagram-60",
+    title: "Diagram 60: 4-Step Motion Sequence with Vibromotor",
+    url: "/assets/destoner-diagrams/diagram-60-motion-sequence.png",
+  },
+  {
+    id: "mtsd-studio-ref",
+    title: "Buhler MTSD-120/120 4-Angle Assembly Reference",
+    url: "/assets/destoner-diagrams/mtsd-studio-4-angle-reference.jpg",
+  },
 ];
 
 export const SAGMA_AVATARS: SagmaAvatar[] = [
