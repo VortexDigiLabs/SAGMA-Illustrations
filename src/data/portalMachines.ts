@@ -187,11 +187,11 @@ export const MACHINES: PortalMachine[] = (Object.keys(ROWS) as StageId[]).flatMa
   })
 );
 
-// Dry Destoner keeps its full interactive technical illustration + Cloudinary blueprint & studio render
+// Dry Destoner keeps its full interactive technical illustration + Cloudinary photoreal & blueprint
 const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
 ds.name = "Buhler Dry Destoner DS-300";
-ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_b1jjewb1jjewb1jj_i6ub24";
-ds.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_yx91jlyx91jlyx91_xu3hxl";
+ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_j49rfqj49rfqj49r_uomvap";
+ds.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_b1jjewb1jjewb1jj_i6ub24";
 ds.interactive = "destoner";
 ds.hotspots = [
   { n: "01", name: "Product Inlet & Airlock Gate", fn: "Balanced feed gate builds a grain seal to prevent pirate air.", x: 46, y: 18 },
