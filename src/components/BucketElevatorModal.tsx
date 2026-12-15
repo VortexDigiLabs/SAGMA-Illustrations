@@ -3,6 +3,11 @@ import { getAvatarForCategory } from "../data/avatars";
 
 const BUCKET_ELEVATOR_DIAGRAMS = [
   {
+    id: "canva-labelled",
+    title: "SAGMA Canva Labelled Bucket Elevator Diagram (1 to 8)",
+    url: "/assets/bucket-elevator-diagrams/canva-bucket-elevator-labelled.png",
+  },
+  {
     id: "boot-cutaway",
     title: "Boot, Inlet Hopper & Tensioning Pulley Cutaway",
     url: "/assets/bucket-elevator-diagrams/boot-inlet-cutaway.png",

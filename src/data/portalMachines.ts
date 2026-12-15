@@ -23,9 +23,11 @@ export interface PortalMachine {
   instructorTip: string;
   art: ArtKind;
   flagship?: boolean;
-  /** Real studio/Cloudinary image — the other 69 units get theirs later. */
+  /** Real studio/Cloudinary image. */
   image?: string;
-  /** Linked legacy interactive technical illustration. */
+  /** Labelled Canva technical diagram shown in Blueprint Cutaway View. */
+  blueprintImage?: string;
+  /** Linked interactive 3D technical poster. */
   interactive?: "destoner" | "bucket-elevator";
 }
 
@@ -185,17 +187,33 @@ export const MACHINES: PortalMachine[] = (Object.keys(ROWS) as StageId[]).flatMa
   })
 );
 
-// Dry Destoner keeps its full interactive technical illustration + Cloudinary diagrams
+// Dry Destoner keeps its full interactive technical illustration + Canva labelled diagram
 const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
 ds.name = "Buhler Dry Destoner DS-300";
 ds.image = "/assets/destoner-mill-hero.jpg";
+ds.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Canva_W3_PG12_Vibro_Dry_Destoner_s8rvd0";
 ds.interactive = "destoner";
+ds.hotspots = [
+  { n: "01", name: "Product Inlet & Airlock Gate", fn: "Balanced feed gate builds a grain seal to prevent pirate air.", x: 46, y: 18 },
+  { n: "02", name: "Aspiration Hood & Throttle Gate", fn: "Draws 130 m³/min of air upward at 12 mbar negative pressure.", x: 64, y: 20 },
+  { n: "03", name: "Inclined Stoning Deck", fn: "120 × 120 cm heavy plated wire mesh over perforated sheet metal.", x: 52, y: 48 },
+  { n: "04", name: "Twin Counter-Rotating Vibromotors", fn: "Two 0.3 kW eccentric-weight motors driving uphill stone motion.", x: 56, y: 74 },
+  { n: "05", name: "Pinch-Tube Outlets (Grain B / Stones C)", fn: "Flexible rubber pinch tubes discharge clean grain downhill and stones uphill.", x: 24, y: 76 },
+];
 
-// Industrial Bucket Elevator (EP-02) interactive 3D technical poster
+// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Canva labelled diagram
 const be = MACHINES.find((m) => m.code === "SAGMA-BE-150")!;
 be.name = "Industrial Bucket Elevator BE-150";
 be.image = "/assets/bucket-elevator-diagrams/cad-assembly-view-1.png";
+be.blueprintImage = "/assets/bucket-elevator-diagrams/canva-bucket-elevator-labelled.png";
 be.interactive = "bucket-elevator";
+be.hotspots = [
+  { n: "01", name: "Elevator Head & Drive Pulley", fn: "3-section split head with cambered drive pulley and 6.0 kW geared motor.", x: 28, y: 20 },
+  { n: "02", name: "Up-Leg & Down-Leg Trunking", fn: "Enclosed steel legs with bolted angle flanges and tool-only access plates.", x: 35, y: 48 },
+  { n: "03", name: "Endless Belt & Bolted Buckets", fn: "Antistatic DIN 22104 belt carrying deep buckets at 300 mm pitch.", x: 24, y: 60 },
+  { n: "04", name: "Elevator Boot & Tension Pulley", fn: "Lower terminal pulley with threaded belt tensioners and choke slide valve.", x: 30, y: 84 },
+  { n: "05", name: "Inlet Hopper & Discharge Chute", fn: "Down-leg boot infeed and centrifugal throw-out chute with rubber deflector.", x: 20, y: 34 },
+];
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];

@@ -382,16 +382,25 @@ function MachineInspectorModal({
               ))}
             </div>
             <div className="relative mx-auto aspect-[200/140] w-full max-w-[520px] p-3 pt-12">
-              {mode === "illustration" && machine.image
-                ? <img src={machine.image} alt={machine.name} className="h-full w-full rounded object-cover" />
-                : <MachineArt kind={machine.art} mode={mode} className="h-full w-full" />}
-              {machine.hotspots.map((h) => (
-                <button key={h.n} onMouseEnter={() => setHot(h.n)} onFocus={() => setHot(h.n)} onClick={() => setHot(h.n)} data-testid={`pin-${h.n}`}
-                  style={{ left: `${h.x}%`, top: `${h.y}%` }} aria-label={`${h.n} ${h.name}`}
-                  className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold transition ${hot === h.n ? "pin-pulse border-[#FDB813] bg-[#FDB813] text-[#00382B]" : "border-[#0EA5E9] bg-[#00382B] text-[#7dd3fc] hover:border-[#FDB813]"}`}>
-                  {h.n}
-                </button>
-              ))}
+              {mode === "illustration" && machine.image ? (
+                <img src={machine.image} alt={machine.name} className="h-full w-full rounded object-cover" />
+              ) : mode === "blueprint" && machine.blueprintImage ? (
+                <img
+                  src={machine.blueprintImage}
+                  alt={`${machine.name} labelled Canva technical diagram`}
+                  className="h-full w-full rounded bg-[#F5F3EE] object-contain p-1"
+                />
+              ) : (
+                <MachineArt kind={machine.art} mode={mode} className="h-full w-full" />
+              )}
+              {!(mode === "blueprint" && machine.blueprintImage) &&
+                machine.hotspots.map((h) => (
+                  <button key={h.n} onMouseEnter={() => setHot(h.n)} onFocus={() => setHot(h.n)} onClick={() => setHot(h.n)} data-testid={`pin-${h.n}`}
+                    style={{ left: `${h.x}%`, top: `${h.y}%` }} aria-label={`${h.n} ${h.name}`}
+                    className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold transition ${hot === h.n ? "pin-pulse border-[#FDB813] bg-[#FDB813] text-[#00382B]" : "border-[#0EA5E9] bg-[#00382B] text-[#7dd3fc] hover:border-[#FDB813]"}`}>
+                    {h.n}
+                  </button>
+                ))}
             </div>
             {activeHotspot && (
               <div className="mx-3 mb-3 rounded border border-[#0EA5E9]/40 bg-[#00241b]/85 p-2.5 text-white" data-testid="hotspot-info">
