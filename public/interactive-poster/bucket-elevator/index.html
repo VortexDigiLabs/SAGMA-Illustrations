@@ -398,35 +398,52 @@
     updateTimeline();
 
     try {
-      const [THREE, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
-        import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/environments/RoomEnvironment.js')
+      const [THREE, { OrbitControls }, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+        import('three'),
+        import('three/addons/controls/OrbitControls.js'),
+        import('three/addons/environments/RoomEnvironment.js'),
+        import('three/addons/geometries/RoundedBoxGeometry.js')
       ]);
-      const C = { paper:0xF5F3EE, green:0x00382B, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, whiteMaize:0xF2EFE6 };
+      const C = { paper:0xF5F3EE, green:0x00382B, greenInterior:0x002B21, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, whiteMaize:0xF2EFE6 };
       const canvas = $('webgl'), viewport = $('viewport');
       const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:true });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+      renderer.setPixelRatio(Math.min(devicePixelRatio, studio ? 1.5 : 2));
       renderer.setClearColor(C.paper, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.22;
+      renderer.toneMappingExposure = 1.12;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
       const env = new RoomEnvironment();
-      scene.environment = pmrem.fromScene(env, .035).texture;
-      scene.environmentIntensity = .62;
+      scene.environment = pmrem.fromScene(env, .04).texture;
+      scene.environmentIntensity = .78;
       env.dispose(); pmrem.dispose();
-      scene.add(new THREE.HemisphereLight(C.paper, C.slate, 2.0));
-      const keyLight = new THREE.DirectionalLight(C.paper, 3.8);
-      keyLight.position.set(5, 9, 7); keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1536, 1536);
+
+      // Balanced 3-point + dual interior cavity industrial studio lighting
+      scene.add(new THREE.HemisphereLight(0xF8F6F0, 0x3A4754, .92));
+      const keyLight = new THREE.DirectionalLight(0xFFFDF8, 2.75);
+      keyLight.position.set(5.2, 9.8, 6.8); keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
       Object.assign(keyLight.shadow.camera, { left:-6, right:6, top:8, bottom:-3, near:.1, far:26 });
+      keyLight.shadow.normalBias = .022;
+      keyLight.shadow.bias = -.0002;
+      keyLight.shadow.radius = 2.6;
       scene.add(keyLight);
-      const fillLight = new THREE.DirectionalLight(C.steel, 2.2);
-      fillLight.position.set(-5, 4, -4);
+      const fillLight = new THREE.DirectionalLight(0xDCE5EE, 1.15);
+      fillLight.position.set(-5.5, 4.4, -3.5);
       scene.add(fillLight);
+      const rimLight = new THREE.DirectionalLight(0xEEF2F6, 1.45);
+      rimLight.position.set(4.8, 6.2, -6.2);
+      scene.add(rimLight);
+      const headCavityLight = new THREE.PointLight(0xF5F3EE, .65, 5.5, 2);
+      headCavityLight.position.set(.15, 5.15, .65);
+      scene.add(headCavityLight);
+      const bootCavityLight = new THREE.PointLight(0xF5F3EE, .55, 4.5, 2);
+      bootCavityLight.position.set(.05, .95, .65);
+      scene.add(bootCavityLight);
 
       const camera = new THREE.OrthographicCamera(-6, 6, 3.2, -3.2, .1, 80);
       const controls = new OrbitControls(camera, canvas);
@@ -437,39 +454,65 @@
       camera.lookAt(controls.target);
 
       let viewSize = stages[0].size, aspect = 2, width = 1000, height = 550;
-      const desiredPos = new THREE.Vector3(), desiredTarget = new THREE.Vector3(), lookTarget = controls.target.clone(), tempV = new THREE.Vector3();
+      const desiredPos = new THREE.Vector3(), desiredTarget = new THREE.Vector3(), lookTarget = controls.target.clone(), tempV = new THREE.Vector3(), tempV2 = new THREE.Vector3(), Y_AXIS = new THREE.Vector3(0, 1, 0);
+      const camPosVel = new THREE.Vector3(), camTargetVel = new THREE.Vector3();
+      let viewSizeVel = 0, camZoomVel = 0, explodeVel = 0;
 
-      // Procedural PBR micro-textures for powder-coated enamel and brushed sheet steel
-      function makeNoiseTexture(size, directional = false) {
+      // Critically damped spring solver for smooth, overshoot-free transitions
+      function springScalar(value, velocity, target, stiffness, dt) {
+        const damping = 2 * Math.sqrt(stiffness);
+        const force = (target - value) * stiffness - velocity * damping;
+        const nextVel = velocity + force * dt;
+        const nextVal = value + nextVel * dt;
+        return [nextVal, nextVel];
+      }
+      function springVec3(vec, vel, target, stiffness, dt) {
+        const damping = 2 * Math.sqrt(stiffness);
+        vel.x += ((target.x - vec.x) * stiffness - vel.x * damping) * dt;
+        vel.y += ((target.y - vec.y) * stiffness - vel.y * damping) * dt;
+        vel.z += ((target.z - vec.z) * stiffness - vel.z * damping) * dt;
+        vec.x += vel.x * dt;
+        vec.y += vel.y * dt;
+        vec.z += vel.z * dt;
+      }
+
+      // Procedural PBR micro-textures for powder-coated enamel, brushed sheet steel, and elastomer rubber
+      function makeNoiseTexture(size, mode = 'powder') {
         const c = document.createElement('canvas'); c.width = c.height = size;
         const ctx = c.getContext('2d'); const img = ctx.createImageData(size, size);
-        let s = directional ? 918273 : 314159;
+        let s = mode === 'brushed' ? 918273 : mode === 'rubber' ? 543217 : 314159;
         const rnd = () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; };
         for (let y = 0; y < size; y++) {
-          const streak = directional ? (rnd() - .5) * 34 : 0;
+          const streak = mode === 'brushed' ? (rnd() - .5) * 44 : 0;
           for (let x = 0; x < size; x++) {
-            const v = Math.max(0, Math.min(255, Math.round(128 + streak + (rnd() - .5) * (directional ? 18 : 40))));
+            const grain = mode === 'brushed' ? (rnd() - .5) * 14 : mode === 'rubber' ? (rnd() - .5) * 68 : (rnd() - .5) * 38;
+            const v = Math.max(0, Math.min(255, Math.round(128 + streak + grain)));
             const idx = (y * size + x) * 4;
             img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = v; img.data[idx + 3] = 255;
           }
         }
         ctx.putImageData(img, 0, 0);
         const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(directional ? 4 : 6, directional ? 4 : 6);
+        tex.repeat.set(mode === 'brushed' ? 5 : mode === 'rubber' ? 8 : 6, mode === 'brushed' ? 5 : mode === 'rubber' ? 8 : 6);
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         return tex;
       }
-      const powderBump = makeNoiseTexture(128, false);
-      const brushedBump = makeNoiseTexture(128, true);
+      const powderBump = makeNoiseTexture(256, 'powder');
+      const brushedBump = makeNoiseTexture(256, 'brushed');
+      const rubberBump = makeNoiseTexture(128, 'rubber');
 
       const mat = {
-        enamel: new THREE.MeshStandardMaterial({ color:C.green, roughness:.34, metalness:.28, bumpMap:powderBump, bumpScale:.004, side:THREE.DoubleSide }),
-        gold: new THREE.MeshStandardMaterial({ color:C.gold, roughness:.32, metalness:.52, bumpMap:powderBump, bumpScale:.003 }),
-        frame: new THREE.MeshStandardMaterial({ color:C.ink, roughness:.46, metalness:.68, bumpMap:powderBump, bumpScale:.0035 }),
-        steel: new THREE.MeshStandardMaterial({ color:C.steel, roughness:.28, metalness:.84, bumpMap:brushedBump, bumpScale:.0035, side:THREE.DoubleSide }),
-        brushed: new THREE.MeshStandardMaterial({ color:C.slate, roughness:.42, metalness:.74, bumpMap:brushedBump, bumpScale:.004, side:THREE.DoubleSide }),
-        rubber: new THREE.MeshStandardMaterial({ color:C.ink, roughness:.92, metalness:.02, side:THREE.DoubleSide }),
-        grain: new THREE.MeshStandardMaterial({ color:C.grain, roughness:.82, metalness:0 }),
-        bucket: new THREE.MeshStandardMaterial({ color:C.steel, roughness:.32, metalness:.8, bumpMap:brushedBump, bumpScale:.003, side:THREE.DoubleSide })
+        enamel: new THREE.MeshPhysicalMaterial({ color:C.green, roughness:.36, metalness:.22, clearcoat:.44, clearcoatRoughness:.28, bumpMap:powderBump, bumpScale:.0038, envMapIntensity:1.05, side:THREE.DoubleSide }),
+        enamelInside: new THREE.MeshStandardMaterial({ color:C.greenInterior, roughness:.56, metalness:.16, bumpMap:powderBump, bumpScale:.0032, envMapIntensity:.72, side:THREE.DoubleSide }),
+        gold: new THREE.MeshPhysicalMaterial({ color:C.gold, roughness:.28, metalness:.58, clearcoat:.38, clearcoatRoughness:.22, bumpMap:powderBump, bumpScale:.0026, envMapIntensity:1.15 }),
+        frame: new THREE.MeshPhysicalMaterial({ color:C.ink, roughness:.44, metalness:.72, clearcoat:.18, clearcoatRoughness:.42, bumpMap:powderBump, bumpScale:.0038, envMapIntensity:1.0 }),
+        steel: new THREE.MeshStandardMaterial({ color:C.steel, roughness:.24, metalness:.88, bumpMap:brushedBump, bumpScale:.0032, envMapIntensity:1.25, side:THREE.DoubleSide }),
+        brushed: new THREE.MeshStandardMaterial({ color:C.slate, roughness:.38, metalness:.78, bumpMap:brushedBump, bumpScale:.0038, envMapIntensity:1.1, side:THREE.DoubleSide }),
+        rubber: new THREE.MeshStandardMaterial({ color:0x1C2024, roughness:.88, metalness:.04, bumpMap:rubberBump, bumpScale:.0045, envMapIntensity:.45, side:THREE.DoubleSide }),
+        cut: new THREE.MeshStandardMaterial({ color:C.gold, roughness:.3, metalness:.65, emissive:0x3D2900, emissiveIntensity:.25 }),
+        grain: new THREE.MeshStandardMaterial({ color:0xFFFFFF, roughness:.76, metalness:0, envMapIntensity:.55 }),
+        grainFill: new THREE.MeshStandardMaterial({ color:C.grain, roughness:.78, metalness:0, envMapIntensity:.55 }),
+        bucket: new THREE.MeshPhysicalMaterial({ color:C.steel, roughness:.28, metalness:.82, clearcoat:.24, clearcoatRoughness:.3, bumpMap:brushedBump, bumpScale:.003, side:THREE.DoubleSide })
       };
 
       const machine = new THREE.Group(); scene.add(machine);
@@ -483,8 +526,19 @@
       const explodeParts = [];
       const regExplode = (g, x, y, z) => explodeParts.push({ group:g, base:g.position.clone(), offset:new THREE.Vector3(x,y,z) });
       function addMesh(geo, m, parent, x=0, y=0, z=0) { const o = new THREE.Mesh(geo, m); o.position.set(x,y,z); o.castShadow = true; o.receiveShadow = true; parent.add(o); return o; }
-      const box = (w,h,d,m,p,x=0,y=0,z=0) => addMesh(new THREE.BoxGeometry(w,h,d), m, p, x,y,z);
+      function box(w,h,d,m,p,x=0,y=0,z=0) {
+        const radius = Math.min(Math.min(w,h,d) * .14, .022);
+        const geo = radius >= .003 ? new RoundedBoxGeometry(w,h,d,2,radius) : new THREE.BoxGeometry(w,h,d);
+        return addMesh(geo, m, p, x,y,z);
+      }
       const cyl = (rt,rb,h,m,p,x=0,y=0,z=0,seg=28) => addMesh(new THREE.CylinderGeometry(rt,rb,h,seg), m, p, x,y,z);
+      function rod(a,b,r,m,parent) {
+        const av = new THREE.Vector3(...a), bv = new THREE.Vector3(...b), dir = bv.clone().sub(av);
+        const o = cyl(r, r, dir.length(), m, parent, 0, 0, 0, 12);
+        o.position.copy(av).add(bv).multiplyScalar(.5);
+        o.quaternion.setFromUnitVectors(Y_AXIS, dir.normalize());
+        return o;
+      }
       function fasteners(parent, positions, axis='z') {
         const inst = new THREE.InstancedMesh(new THREE.CylinderGeometry(.024,.024,.032,6), mat.steel, positions.length);
         const d = new THREE.Object3D();
@@ -502,32 +556,40 @@
         box(.12, .16, .12, mat.frame, bootGroup, fx, .12, fz);
       }
       box(1.88, .06, 1.04, mat.frame, bootGroup, 0, .2, 0); // lower boot flange
-      box(1.76, 1.28, .06, mat.enamel, bootGroup, 0, .86, -.46); // rear wall
+      box(1.76, 1.28, .06, mat.enamelInside, bootGroup, 0, .86, -.46); // rear inner wall
       box(.06, 1.28, .94, mat.enamel, bootGroup, -.85, .86, 0); // left wall
       box(.06, 1.28, .94, mat.enamel, bootGroup, .85, .86, 0); // right wall
       box(1.88, .07, 1.04, mat.frame, bootGroup, 0, 1.5, 0); // upper boot bolted angle flange
+      rod([-.85, .22, .47], [-.85, 1.48, .47], .014, mat.cut, bootGroup);
+      rod([.85, .22, .47], [.85, 1.48, .47], .014, mat.cut, bootGroup);
       // Cleanout doors & choke slide valve
-      box(.05, .44, .54, mat.steel, bootGroup, -.9, .54, 0);
+      box(.05, .48, .58, mat.steel, bootGroup, -.9, .54, 0);
       box(.05, .08, .22, mat.gold, bootGroup, -.94, .54, 0);
-      // Boot take-up bearing tensioning assembly (pillow blocks + vertical threaded take-up screws + lock nuts)
+      // Boot take-up bearing tensioning assembly (self-cleaning wing pulley + pillow blocks + take-up screws)
       const bootPulley = new THREE.Group(); bootPulley.position.set(0, Y_BOOT, 0); bootGroup.add(bootPulley);
       const bp = cyl(R_PULLEY, R_PULLEY, .56, mat.steel, bootPulley, 0, 0, 0, 32); bp.rotation.x = Math.PI/2;
+      for (const bz of [-.27, .27]) { const rim = cyl(R_PULLEY + .025, R_PULLEY + .025, .03, mat.frame, bootPulley, 0, 0, bz, 32); rim.rotation.x = Math.PI/2; }
+      for (let w = 0; w < 3; w++) { const wing = box(R_PULLEY * 1.9, .03, .52, mat.brushed, bootPulley, 0, 0, 0); wing.rotation.z = (w * Math.PI) / 3; }
       const bs = cyl(.09, .09, 1.22, mat.frame, bootPulley, 0, 0, 0, 20); bs.rotation.x = Math.PI/2;
       for (const z of [-.52, .52]) {
         box(.32, .32, .14, mat.frame, bootGroup, 0, Y_BOOT, z);
+        box(.06, .88, .12, mat.brushed, bootGroup, -.19, Y_BOOT + .32, z);
+        box(.06, .88, .12, mat.brushed, bootGroup, .19, Y_BOOT + .32, z);
         cyl(.036, .036, .82, mat.steel, bootGroup, 0, Y_BOOT + .5, z, 14);
         cyl(.08, .08, .07, mat.gold, bootGroup, 0, Y_BOOT + .86, z, 6);
       }
       const bootBolts = [];
       for (let i = -3; i <= 3; i++) { bootBolts.push([i * .26, 1.54, .48]); bootBolts.push([i * .26, .24, .48]); }
+      for (const fx of [-.86, .86]) for (const fz of [-.42, .42]) bootBolts.push([fx - .11, .065, fz + .1], [fx + .11, .065, fz + .1]);
       fasteners(bootGroup, bootBolts, 'y');
 
       // 2. TWIN VERTICAL LEG CASINGS, BOLTED ANGLE FLANGES, RETENTION FRAME & BELT INSTALLATION SECTION
       const legBolts = [];
       for (const x of [-.54, .54]) {
-        box(.54, 3.05, .05, mat.enamel, trunkingGroup, x, 3.06, -.42);
+        box(.54, 3.05, .05, mat.enamelInside, trunkingGroup, x, 3.06, -.42);
         box(.05, 3.05, .84, mat.enamel, trunkingGroup, x < 0 ? x - .27 : x + .27, 3.06, 0);
         box(.04, 3.05, .84, mat.brushed, trunkingGroup, x < 0 ? x + .27 : x - .27, 3.06, 0);
+        rod([x < 0 ? x - .27 : x + .27, 1.54, .42], [x < 0 ? x - .27 : x + .27, 4.56, .42], .014, mat.cut, trunkingGroup);
         for (const y of [1.54, 2.52, 3.55, 4.46]) {
           box(.66, .06, .94, mat.frame, trunkingGroup, x, y, 0);
           legBolts.push([x - .22, y + .035, .44], [x + .22, y + .035, .44]);
@@ -535,94 +597,176 @@
       }
       // Retention frame bracing across both legs + removable belt installation/tensioning door
       box(1.72, .1, .1, mat.frame, trunkingGroup, 0, 3.55, -.46);
+      box(1.72, .08, .08, mat.frame, trunkingGroup, 0, 2.52, -.46);
       box(.06, .82, .62, mat.steel, trunkingGroup, -.85, 2.98, 0);
       box(.04, .22, .08, mat.gold, trunkingGroup, -.89, 2.98, .22);
       fasteners(trunkingGroup, legBolts, 'y');
 
       // 3. UPPER CURVED SPLIT ELEVATOR HEAD HOOD, WEAR LINERS, RUBBER DEFLECTOR, EXPANSION JOINT & DRIVE
-      // Expansion joint bellows below head
-      box(1.82, .16, .96, mat.rubber, headGroup, 0, 4.56, 0);
-      box(1.9, .06, 1.04, mat.frame, headGroup, 0, 4.66, 0);
+      // Pleated expansion joint bellows below head between bolted steel flanges
+      box(1.9, .06, 1.04, mat.frame, headGroup, 0, 4.48, 0);
+      for (const ey of [4.53, 4.58, 4.63]) box(1.82, .038, .96, mat.rubber, headGroup, 0, ey, 0);
+      box(1.9, .06, 1.04, mat.frame, headGroup, 0, 4.68, 0);
       // 3-section split head hood (rear wall + left wall + curved top hood arch, front cutaway open)
-      box(1.9, 1.24, .06, mat.enamel, headGroup, 0, 5.28, -.46);
+      box(1.9, 1.24, .06, mat.enamelInside, headGroup, 0, 5.28, -.46);
       box(.06, 1.24, .94, mat.enamel, headGroup, -.92, 5.28, 0);
-      const hoodArch = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .94, 32, 1, true, -Math.PI/2, Math.PI), mat.enamel);
+      box(1.94, .055, .98, mat.frame, headGroup, 0, 5.28, 0); // split-hood horizontal seam flange
+      const hoodArch = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .94, 36, 1, true, -Math.PI/2, Math.PI), mat.enamel);
       hoodArch.rotation.z = Math.PI/2; hoodArch.rotation.y = Math.PI/2; hoodArch.position.set(0, 5.28, 0);
       headGroup.add(hoodArch);
+      const hoodRim = new THREE.Mesh(new THREE.TorusGeometry(.95, .016, 10, 40, Math.PI), mat.cut);
+      hoodRim.position.set(0, 5.28, .47);
+      headGroup.add(hoodRim);
       // Internal wear-resistant steel liner plates inside head arch
-      const wearLiner = new THREE.Mesh(new THREE.CylinderGeometry(.88, .88, .82, 28, 1, true, -Math.PI/2, Math.PI), mat.brushed);
+      const wearLiner = new THREE.Mesh(new THREE.CylinderGeometry(.88, .88, .82, 32, 1, true, -Math.PI/2, Math.PI), mat.brushed);
       wearLiner.rotation.z = Math.PI/2; wearLiner.rotation.y = Math.PI/2; wearLiner.position.set(0, 5.28, 0);
       headGroup.add(wearLiner);
-      // Cambered head drive pulley + shaft
+      // Cambered head drive pulley + radial spoke web + shaft
       const headPulley = new THREE.Group(); headPulley.position.set(0, Y_HEAD, 0); headGroup.add(headPulley);
-      const hp1 = cyl(R_PULLEY + .02, R_PULLEY, .28, mat.gold, headPulley, 0, 0, -.14, 32); hp1.rotation.x = Math.PI/2;
-      const hp2 = cyl(R_PULLEY, R_PULLEY + .02, .28, mat.gold, headPulley, 0, 0, .14, 32); hp2.rotation.x = Math.PI/2;
+      const hp1 = cyl(R_PULLEY + .02, R_PULLEY, .28, mat.gold, headPulley, 0, 0, -.14, 36); hp1.rotation.x = Math.PI/2;
+      const hp2 = cyl(R_PULLEY, R_PULLEY + .02, .28, mat.gold, headPulley, 0, 0, .14, 36); hp2.rotation.x = Math.PI/2;
+      for (let s = 0; s < 2; s++) { const spoke = box(R_PULLEY * 1.9, .05, .36, mat.frame, headPulley, 0, 0, 0); spoke.rotation.z = (s * Math.PI) / 2; }
       const hs = cyl(.1, .1, 1.5, mat.frame, headPulley, 0, 0, -.12, 20); hs.rotation.x = Math.PI/2;
       // Flexible wear-resistant rubber deflector & grain saddle inside head throat
       const deflector = box(.52, .05, .7, mat.rubber, headGroup, .84, 5.02, 0); deflector.rotation.z = -.45;
       const saddle = box(.4, .05, .7, mat.steel, headGroup, .62, 4.58, 0); saddle.rotation.z = -.55;
-      // Head gearmotor drive + flexible coupling on rear of head shaft
+      // Head gearmotor drive + cooling fins + terminal box + flexible coupling + pillow-block bearing
+      box(.32, .32, .16, mat.frame, driveGroup, 0, Y_HEAD, -.54);
       box(.58, .46, .46, mat.frame, driveGroup, -.25, Y_HEAD, -.9);
-      const motorBody = cyl(.25, .25, .76, mat.gold, driveGroup, -.8, Y_HEAD, -.9, 24); motorBody.rotation.z = Math.PI/2;
-      const coupling = cyl(.15, .15, .24, mat.steel, driveGroup, .02, Y_HEAD, -.76, 20); coupling.rotation.x = Math.PI/2;
+      const motorBody = cyl(.24, .24, .76, mat.gold, driveGroup, -.8, Y_HEAD, -.9, 28); motorBody.rotation.z = Math.PI/2;
+      for (let f = -3; f <= 3; f++) { const fin = cyl(.27, .27, .024, mat.gold, driveGroup, -.8 + f * .09, Y_HEAD, -.9, 28); fin.rotation.z = Math.PI/2; }
+      box(.18, .18, .18, mat.frame, driveGroup, -.78, Y_HEAD + .28, -.9);
+      const coupling = cyl(.16, .16, .24, mat.steel, driveGroup, .02, Y_HEAD, -.76, 24); coupling.rotation.x = Math.PI/2;
 
-      // 4. ANGLED FEED SPOUT (BOOT) & SADDLE / FLOUR BOX DISCHARGE SPOUT (HEAD)
-      const inletChute = box(.86, .52, .68, mat.steel, chutesGroup, 1.2, 1.2, 0); inletChute.rotation.z = .55;
-      box(.94, .06, .76, mat.frame, chutesGroup, 1.5, 1.44, 0);
-      const outChute = box(.98, .54, .7, mat.steel, chutesGroup, 1.26, 4.74, 0); outChute.rotation.z = -.52;
-      box(.08, .6, .76, mat.frame, chutesGroup, 1.7, 4.48, 0);
+      // 4. OPEN-CUTAWAY ANGLED FEED SPOUT (BOOT) & SADDLE / FLOUR BOX DISCHARGE SPOUT (HEAD)
+      const inletGroup = new THREE.Group(); inletGroup.position.set(1.2, 1.2, 0); inletGroup.rotation.z = .55; chutesGroup.add(inletGroup);
+      box(.88, .52, .05, mat.enamelInside, inletGroup, 0, 0, -.32); // rear wall
+      box(.88, .05, .68, mat.steel, inletGroup, 0, -.24, 0); // bottom slide plate
+      box(.88, .05, .68, mat.steel, inletGroup, 0, .24, 0); // top plate
+      rod([-.44, -.24, .34], [.44, -.24, .34], .014, mat.cut, inletGroup);
+      rod([-.44, .24, .34], [.44, .24, .34], .014, mat.cut, inletGroup);
+      box(.08, .58, .76, mat.frame, inletGroup, .44, 0, 0); // inlet entry flange
 
-      // 5. CONTINUOUS DIN 22104 ANTISTATIC BELT LOOP & 20 CLOSELY SPACED BUCKETS
+      const outGroup = new THREE.Group(); outGroup.position.set(1.26, 4.74, 0); outGroup.rotation.z = -.52; chutesGroup.add(outGroup);
+      box(.98, .54, .05, mat.enamelInside, outGroup, 0, 0, -.33); // rear wall
+      box(.98, .05, .7, mat.steel, outGroup, 0, -.25, 0); // bottom wear plate
+      box(.98, .05, .7, mat.steel, outGroup, 0, .25, 0); // top hood plate
+      rod([-.49, -.25, .35], [.49, -.25, .35], .014, mat.cut, outGroup);
+      rod([-.49, .25, .35], [.49, .25, .35], .014, mat.cut, outGroup);
+      box(.08, .62, .78, mat.frame, outGroup, .49, 0, 0); // discharge flange
+
+      // 5. CONTINUOUS DIN 22104 ANTISTATIC BELT LOOP & 20 EXTRUDED DEEP BUCKETS
       box(.04, Y_HEAD - Y_BOOT, .46, mat.rubber, beltGroup, -R_PULLEY, (Y_HEAD + Y_BOOT)/2, 0);
       box(.04, Y_HEAD - Y_BOOT, .46, mat.rubber, beltGroup, R_PULLEY, (Y_HEAD + Y_BOOT)/2, 0);
-      const topArc = new THREE.Mesh(new THREE.CylinderGeometry(R_PULLEY + .02, R_PULLEY + .02, .46, 28, 1, true, 0, Math.PI), mat.rubber);
+      const topArc = new THREE.Mesh(new THREE.CylinderGeometry(R_PULLEY + .02, R_PULLEY + .02, .46, 32, 1, true, 0, Math.PI), mat.rubber);
       topArc.rotation.x = Math.PI/2; topArc.position.set(0, Y_HEAD, 0); beltGroup.add(topArc);
-      const botArc = new THREE.Mesh(new THREE.CylinderGeometry(R_PULLEY + .02, R_PULLEY + .02, .46, 28, 1, true, Math.PI, Math.PI), mat.rubber);
+      const botArc = new THREE.Mesh(new THREE.CylinderGeometry(R_PULLEY + .02, R_PULLEY + .02, .46, 32, 1, true, Math.PI, Math.PI), mat.rubber);
       botArc.rotation.x = Math.PI/2; botArc.position.set(0, Y_BOOT, 0); beltGroup.add(botArc);
+
+      // Deep high-capacity bucket profile (sloped backplate, curved scoop bottom, angled front lip; mouth-UP on up-leg)
+      const bucketShape = new THREE.Shape();
+      bucketShape.moveTo(0, .09);
+      bucketShape.lineTo(.035, .09);
+      bucketShape.quadraticCurveTo(.19, .09, .24, -.03);
+      bucketShape.lineTo(.26, -.09);
+      bucketShape.lineTo(.215, -.09);
+      bucketShape.lineTo(.185, -.01);
+      bucketShape.quadraticCurveTo(.14, .055, .035, .055);
+      bucketShape.lineTo(.035, -.09);
+      bucketShape.lineTo(0, -.09);
+      bucketShape.closePath();
+      const bucketGeo = new THREE.ExtrudeGeometry(bucketShape, { depth:.36, bevelEnabled:true, bevelSize:.006, bevelThickness:.006, bevelSegments:2, steps:1 });
+      bucketGeo.translate(0, 0, -.18);
+      const bucketSideShape = new THREE.Shape();
+      bucketSideShape.moveTo(0, .09);
+      bucketSideShape.lineTo(.035, .09);
+      bucketSideShape.quadraticCurveTo(.19, .09, .24, -.03);
+      bucketSideShape.lineTo(.26, -.09);
+      bucketSideShape.lineTo(0, -.09);
+      bucketSideShape.closePath();
+      const bucketEndCapGeo = new THREE.ExtrudeGeometry(bucketSideShape, { depth:.014, bevelEnabled:false, steps:1 });
 
       const L_STRAIGHT = Y_HEAD - Y_BOOT, L_ARC = Math.PI * R_PULLEY, PERIMETER = 2 * L_STRAIGHT + 2 * L_ARC;
       const NUM_BUCKETS = 20, buckets = [];
       for (let i = 0; i < NUM_BUCKETS; i++) {
         const bg = new THREE.Group();
-        box(.22, .18, .38, mat.bucket, bg, .12, 0, 0);
+        addMesh(bucketGeo, mat.bucket, bg, .01, 0, 0);
+        addMesh(bucketEndCapGeo, mat.bucket, bg, .01, 0, -.187);
+        addMesh(bucketEndCapGeo, mat.bucket, bg, .01, 0, .173);
         for (const bz of [-.1, .1]) { const bolt = cyl(.024, .024, .05, mat.gold, bg, 0, 0, bz, 10); bolt.rotation.z = Math.PI/2; }
-        const fill = addMesh(new THREE.SphereGeometry(.12, 10, 8), mat.grain, bg, .13, .06, 0);
-        fill.scale.set(.85, .55, 1.4);
+        const fill = addMesh(new THREE.SphereGeometry(.115, 12, 8), mat.grainFill, bg, .125, -.035, 0);
+        fill.scale.set(.85, .52, 1.35);
         beltGroup.add(bg);
         buckets.push({ group:bg, fill, s:(i / NUM_BUCKETS) * PERIMETER });
       }
 
-      // Conveyed grain particles (white maize / light natural wheat)
-      const P_COUNT = 90;
-      const pMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.038, 7, 6), mat.grain, P_COUNT);
+      // Conveyed grain particles (120 kernels with natural per-kernel tonal palette)
+      const P_COUNT = 120;
+      const pMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.038, 12, 8), mat.grain, P_COUNT);
+      pMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); pMesh.frustumCulled = false; pMesh.castShadow = true;
       chutesGroup.add(pMesh);
+      const grainColor = new THREE.Color();
+      function applyGrainPalette(feedType) {
+        const baseHex = feedType === 'maize' ? C.whiteMaize : C.grain;
+        mat.grainFill.color.setHex(baseHex);
+        const base = new THREE.Color(baseHex);
+        const hsl = { h:0, s:0, l:0 };
+        base.getHSL(hsl);
+        const spread = feedType === 'maize' ? .03 : .04;
+        for (let i = 0; i < P_COUNT; i++) {
+          const t = (((i * 73 + 19) % 97) / 96) * 2 - 1;
+          const b = (((i * 41 + 7) % 53) / 52) * 2 - 1;
+          grainColor.setHSL(hsl.h + b * .008, THREE.MathUtils.clamp(hsl.s + b * .02, 0, .45), THREE.MathUtils.clamp(hsl.l + t * spread, .65, .97));
+          pMesh.setColorAt(i, grainColor);
+        }
+        if (pMesh.instanceColor) pMesh.instanceColor.needsUpdate = true;
+      }
+      applyGrainPalette(feed);
       const pState = Array.from({ length:P_COUNT }, (_, i) => ({
-        isOut: i >= 40, t: (i % 50) / 50, z: (((i * 37) % 100) / 100 - .5) * .48, jitter: (((i * 19) % 100) / 100 - .5) * .12
+        isOut: i >= 50, t: (i % 70) / 70, z: (((i * 37) % 100) / 100 - .5) * .48, jitter: (((i * 19) % 100) / 100 - .5) * .12, size: .82 + (i % 4) * .11
       }));
       const dummy = new THREE.Object3D();
 
-      // Ground shadow plane
-      const shadow = addMesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ color:C.ink, opacity:.14 }), scene, 0, .005, 0);
+      // Grounded shadow plane + 4-foot ambient-occlusion contact pools
+      const shadow = addMesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ color:C.ink, opacity:.16 }), scene, 0, .005, 0);
       shadow.rotation.x = -Math.PI/2; shadow.castShadow = false;
+      const contactCanvas = document.createElement('canvas'); contactCanvas.width = contactCanvas.height = 256;
+      const contactCtx = contactCanvas.getContext('2d');
+      const baseAo = contactCtx.createRadialGradient(128, 128, 14, 128, 128, 120);
+      baseAo.addColorStop(0, 'rgba(33,37,41,0.12)'); baseAo.addColorStop(1, 'rgba(33,37,41,0)');
+      contactCtx.fillStyle = baseAo; contactCtx.fillRect(0, 0, 256, 256);
+      for (const fx of [-.86, .86]) for (const fz of [-.42, .42]) {
+        const cx = 128 + (fx / 1.8) * 100, cy = 128 + (fz / 1.2) * 100;
+        const fg = contactCtx.createRadialGradient(cx, cy, 4, cx, cy, 28);
+        fg.addColorStop(0, 'rgba(20,24,28,0.28)'); fg.addColorStop(1, 'rgba(20,24,28,0)');
+        contactCtx.fillStyle = fg; contactCtx.beginPath(); contactCtx.arc(cx, cy, 28, 0, Math.PI * 2); contactCtx.fill();
+      }
+      const contact = addMesh(new THREE.PlaneGeometry(3.8, 2.6), new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(contactCanvas), transparent:true, depthWrite:false }), scene, 0, .01, 0);
+      contact.rotation.x = -Math.PI/2; contact.castShadow = false;
 
       // Exploded view offsets (clean vertical and horizontal separation with zero clipping)
-      regExplode(bootGroup, 0, -.7, 0);
-      regExplode(trunkingGroup, 0, 0, -.65);
-      regExplode(headGroup, 0, .85, 0);
-      regExplode(driveGroup, -.85, .85, -.65);
-      regExplode(beltGroup, 0, 0, .72);
-      regExplode(chutesGroup, .95, 0, 0);
+      regExplode(bootGroup, 0, -.55, 0);
+      regExplode(trunkingGroup, 0, 0, -.6);
+      regExplode(headGroup, 0, .68, 0);
+      regExplode(driveGroup, -.75, .68, -.55);
+      regExplode(beltGroup, 0, 0, .65);
+      regExplode(chutesGroup, .82, 0, 0);
 
       function samplePath(s) {
         s = ((s % PERIMETER) + PERIMETER) % PERIMETER;
-        if (s < L_STRAIGHT) return { x: -R_PULLEY, y: Y_BOOT + s, angle: Math.PI, full: true };
+        if (s < L_STRAIGHT) return { x: -R_PULLEY, y: Y_BOOT + s, angle: Math.PI, fillLevel: 1 };
         s -= L_STRAIGHT;
-        if (s < L_ARC) { const a = Math.PI - (s / L_ARC) * Math.PI; return { x: Math.cos(a) * R_PULLEY, y: Y_HEAD + Math.sin(a) * R_PULLEY, angle: a, full: a > Math.PI * .45 }; }
+        if (s < L_ARC) {
+          const u = s / L_ARC, a = Math.PI - u * Math.PI;
+          const fillLevel = 1 - THREE.MathUtils.smoothstep(u, .18, .65);
+          return { x: Math.cos(a) * R_PULLEY, y: Y_HEAD + Math.sin(a) * R_PULLEY, angle: a, fillLevel };
+        }
         s -= L_ARC;
-        if (s < L_STRAIGHT) return { x: R_PULLEY, y: Y_HEAD - s, angle: 0, full: false };
+        if (s < L_STRAIGHT) return { x: R_PULLEY, y: Y_HEAD - s, angle: 0, fillLevel: 0 };
         s -= L_STRAIGHT;
-        const a = -(s / L_ARC) * Math.PI;
-        return { x: Math.cos(a) * R_PULLEY, y: Y_BOOT + Math.sin(a) * R_PULLEY, angle: a, full: a < -Math.PI * .55 };
+        const u = s / L_ARC, a = -u * Math.PI;
+        const fillLevel = THREE.MathUtils.smoothstep(u, .35, .95);
+        return { x: Math.cos(a) * R_PULLEY, y: Y_BOOT + Math.sin(a) * R_PULLEY, angle: a, fillLevel };
       }
 
       function updateFrustum() {
@@ -633,41 +777,64 @@
       function resize() {
         const r = viewport.getBoundingClientRect();
         width = Math.max(1, r.width); height = Math.max(1, r.height); aspect = width / height;
-        renderer.setPixelRatio(k4Mode ? Math.min(4, Math.max(2.5, 3840 / width)) : Math.min(devicePixelRatio, 1.8));
+        renderer.setPixelRatio(k4Mode ? Math.min(4, Math.max(2.5, 3840 / width)) : Math.min(devicePixelRatio, studio ? 1.5 : 2));
         renderer.setSize(width, height, false);
         updateFrustum();
       }
       new ResizeObserver(resize).observe(viewport);
 
+      const pinGroups = [headGroup, trunkingGroup, beltGroup, bootGroup, chutesGroup];
+      const pinAnchors = [[0, 5.25, .45], [-.62, 2.95, .48], [-.52, 3.35, .28], [0, .88, .55], [1.26, 4.74, .25]];
+      const pinLabel = $('callout-pin').querySelector('.pin-label');
+      let pinLabelWidth = pinLabel.offsetWidth;
+      new ResizeObserver(() => { pinLabelWidth = pinLabel.offsetWidth; }).observe(pinLabel);
       function updatePin() {
-        const s = stages[Math.max(0, activeStage)];
-        tempV.set(...s.point).project(camera);
+        const idx = Math.max(0, Math.min(pinGroups.length - 1, activeStage));
+        tempV.fromArray(pinAnchors[idx]);
+        pinGroups[idx].localToWorld(tempV);
+        tempV.project(camera);
         const x = (tempV.x * .5 + .5) * width, y = (-tempV.y * .5 + .5) * height;
+        const visible = tempV.z > -1 && tempV.z < 1 && x > 14 && x < width - 14 && y > 55 && y < height - 32;
         const pin = $('callout-pin');
+        pin.style.visibility = visible ? 'visible' : 'hidden';
         pin.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-        pin.classList.toggle('right', x < width * .45);
+        pin.classList.toggle('right', x - 34 - pinLabelWidth < 12 && x + 34 + pinLabelWidth < width - 8);
       }
 
       api = {
-        setOrbit(en) { controls.enabled = en; if (en) { controls.target.copy(lookTarget); controls.update(); } },
-        setExploded() { renderer.render(scene, camera); },
+        setOrbit(en) {
+          controls.enabled = en;
+          if (en) { controls.target.copy(lookTarget); controls.update(); }
+          else { controls.enableDamping = false; controls.update(); controls.enableDamping = true; lookTarget.copy(controls.target); camPosVel.set(0,0,0); camTargetVel.set(0,0,0); viewSizeVel = 0; camZoomVel = 0; }
+        },
+        setExploded() {
+          if (reducedMotion) { explodeAmount = exploded ? 1 : 0; explodeVel = 0; }
+          renderer.render(scene, camera);
+        },
         set4K() { resize(); renderer.render(scene, camera); },
-        changeFeed(f) { mat.grain.color.setHex(f === 'maize' ? C.whiteMaize : C.grain); renderer.render(scene, camera); },
+        changeFeed(f) { applyGrainPalette(f); renderer.render(scene, camera); },
         export4K() {
           const prevPR = renderer.getPixelRatio(), w = 3840, h = Math.round(w / Math.max(.25, aspect));
           try {
-            renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.render(scene, camera);
+            renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.setClearColor(C.paper, 1); renderer.render(scene, camera);
             const a = document.createElement('a'); a.download = `sagma-be-150${exploded ? '-exploded' : ''}-4k.png`;
             a.href = canvas.toDataURL('image/png'); a.click();
-          } finally { renderer.setPixelRatio(prevPR); renderer.setSize(width, height, false); updateFrustum(); renderer.render(scene, camera); }
+          } finally { renderer.setClearColor(C.paper, 0); renderer.setPixelRatio(prevPR); renderer.setSize(width, height, false); updateFrustum(); renderer.render(scene, camera); }
         }
       };
 
       let beltOffset = 0, last = performance.now(), uiTimer = 0;
       function animate(now) {
         const dt = Math.min(.05, (now - last) / 1000); last = now;
+        const stepDt = Math.min(Math.max(dt, 1 / 120), .05);
         const targetExp = exploded ? 1 : 0;
-        explodeAmount = THREE.MathUtils.lerp(explodeAmount, targetExp, 1 - Math.exp(-dt * 6.5));
+        if (reducedMotion) {
+          explodeAmount = targetExp; explodeVel = 0;
+        } else if (Math.abs(explodeAmount - targetExp) > .0005 || Math.abs(explodeVel) > .002) {
+          [explodeAmount, explodeVel] = springScalar(explodeAmount, explodeVel, targetExp, 42, stepDt);
+          explodeAmount = THREE.MathUtils.clamp(explodeAmount, 0, 1);
+          if (Math.abs(explodeAmount - targetExp) <= .0005 && Math.abs(explodeVel) <= .002) { explodeAmount = targetExp; explodeVel = 0; }
+        }
         for (const p of explodeParts) p.group.position.set(p.base.x + p.offset.x * explodeAmount, p.base.y + p.offset.y * explodeAmount, p.base.z + p.offset.z * explodeAmount);
 
         if (isPlaying) {
@@ -680,14 +847,16 @@
             const pt = samplePath(b.s + beltOffset);
             b.group.position.set(pt.x, pt.y, 0);
             b.group.rotation.z = pt.angle;
-            b.fill.visible = pt.full;
+            b.fill.visible = pt.fillLevel > .03;
+            if (b.fill.visible) b.fill.scale.set(.85 * pt.fillLevel, .52 * pt.fillLevel, 1.35);
           }
           pState.forEach((p, i) => {
             p.t = (p.t + dt * (p.isOut ? .85 : .65)) % 1;
             const u = p.t;
             if (p.isOut) dummy.position.set(.25 + u * 1.5, 5.52 - u * u * 1.25 + p.jitter, p.z);
             else dummy.position.set(1.44 - u * .92, 1.4 - u * .72 + p.jitter, p.z);
-            dummy.scale.setScalar(.85 + (i % 3) * .12);
+            if (feed === 'maize') dummy.scale.set(.96 * p.size, .78 * p.size, .86 * p.size);
+            else dummy.scale.set(.74 * p.size, .62 * p.size, 1.28 * p.size);
             dummy.updateMatrix();
             pMesh.setMatrixAt(i, dummy.matrix);
           });
@@ -697,10 +866,24 @@
         if (!freeOrbit) {
           const s = stages[Math.max(0, activeStage)];
           desiredPos.fromArray(s.position); desiredTarget.fromArray(s.target);
-          const alpha = 1 - Math.exp(-dt * 4.5);
-          camera.position.lerp(desiredPos, alpha);
-          lookTarget.lerp(desiredTarget, alpha);
-          viewSize = THREE.MathUtils.lerp(viewSize, s.size * (1 + explodeAmount * .3), alpha);
+          desiredTarget.y += explodeAmount * .14;
+          let targetSize = s.size * (1 + explodeAmount * .42);
+          if (activeStage === stages.length - 1 && playhead > 26.0) {
+            const t = THREE.MathUtils.smoothstep(playhead, 26.0, 27.85);
+            desiredPos.lerp(tempV.fromArray(stages[0].position), t);
+            desiredTarget.lerp(tempV2.fromArray(stages[0].target).addScaledVector(Y_AXIS, explodeAmount * .14), t);
+            targetSize = THREE.MathUtils.lerp(targetSize, stages[0].size * (1 + explodeAmount * .42), t);
+          }
+          if (reducedMotion) {
+            camera.position.copy(desiredPos); lookTarget.copy(desiredTarget); viewSize = targetSize; camera.zoom = 1;
+            camPosVel.set(0,0,0); camTargetVel.set(0,0,0); viewSizeVel = 0; camZoomVel = 0;
+          } else {
+            springVec3(camera.position, camPosVel, desiredPos, 28, stepDt);
+            springVec3(lookTarget, camTargetVel, desiredTarget, 28, stepDt);
+            [viewSize, viewSizeVel] = springScalar(viewSize, viewSizeVel, targetSize, 32, stepDt);
+            [camera.zoom, camZoomVel] = springScalar(camera.zoom, camZoomVel, 1, 32, stepDt);
+          }
+          controls.target.copy(lookTarget);
           updateFrustum();
           camera.lookAt(lookTarget);
         } else {
@@ -719,7 +902,11 @@
       updatePlaybackUI();
       renderer.setAnimationLoop(animate);
       window.sagmaStudio = {
-        get state() { return { playhead, stage: activeStage + 1, isPlaying, freeOrbit, exploded, k4Mode, feed }; },
+        get duration() { return LOOP; },
+        get state() { return { playhead, stage: activeStage + 1, isPlaying, freeOrbit, exploded, explodeAmount, k4Mode, feed }; },
+        pause() { isPlaying = false; updatePlaybackUI(); },
+        play() { isPlaying = true; updatePlaybackUI(); },
+        seek(seconds) { playhead = ((Number(seconds) || 0) % LOOP + LOOP) % LOOP; setOrbit(false); setStage(stageIndexAt(playhead)); updateTimeline(); },
         setExploded, set4K, export4K: () => api.export4K()
       };
     } catch (err) {

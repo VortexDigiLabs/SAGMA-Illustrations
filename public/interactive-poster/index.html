@@ -856,40 +856,51 @@
     }
 
     try {
-      const [THREE, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
-        import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/environments/RoomEnvironment.js')
+      const [THREE, { OrbitControls }, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+        import('three'),
+        import('three/addons/controls/OrbitControls.js'),
+        import('three/addons/environments/RoomEnvironment.js'),
+        import('three/addons/geometries/RoundedBoxGeometry.js')
       ]);
-      const C = { paper:0xF5F3EE, green:0x00382B, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, durum:0xE6D9B8, whiteMaize:0xF2EFE6, stone:0x334155 };
+      const C = { paper:0xF5F3EE, green:0x00382B, greenInterior:0x002B21, gold:0xFDB813, ink:0x212529, steel:0xCBD5E1, slate:0x64748B, grain:0xE9E2CC, durum:0xE6D9B8, whiteMaize:0xF2EFE6, stone:0x334155 };
       const canvas = $('webgl'), viewport = $('viewport');
       const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:true });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, studio ? 1.5 : 1.8));
+      renderer.setPixelRatio(Math.min(devicePixelRatio, studio ? 1.5 : 2));
       renderer.setClearColor(C.paper, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.22;
+      renderer.toneMappingExposure = 1.12;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
       const environment = new RoomEnvironment();
-      const environmentTarget = pmrem.fromScene(environment, .035);
+      const environmentTarget = pmrem.fromScene(environment, .04);
       scene.environment = environmentTarget.texture;
-      scene.environmentIntensity = .6;
+      scene.environmentIntensity = .78;
       environment.dispose();
       pmrem.dispose();
-      scene.add(new THREE.HemisphereLight(C.paper, C.slate, 2.0));
-      const keyLight = new THREE.DirectionalLight(C.paper, 4.0);
-      keyLight.position.set(-3,9,6);
+
+      // Balanced 3-point + cavity industrial studio lighting for crisp chamfer highlights and cutaway depth
+      scene.add(new THREE.HemisphereLight(0xF8F6F0, 0x3A4754, .92));
+      const keyLight = new THREE.DirectionalLight(0xFFFDF8, 2.75);
+      keyLight.position.set(-4.2, 9.6, 6.8);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1536,1536);
-      Object.assign(keyLight.shadow.camera, { left:-6,right:6,top:7,bottom:-5,near:.1,far:24 });
-      keyLight.shadow.normalBias = .035;
-      keyLight.shadow.bias = -.0003;
-      keyLight.shadow.radius = 3;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      Object.assign(keyLight.shadow.camera, { left:-5.6, right:5.6, top:6.4, bottom:-4.6, near:.5, far:24 });
+      keyLight.shadow.normalBias = .024;
+      keyLight.shadow.bias = -.0002;
+      keyLight.shadow.radius = 2.6;
       scene.add(keyLight);
-      const fillLight = new THREE.DirectionalLight(C.steel, 2.4);
-      fillLight.position.set(5,4,-4);
+      const fillLight = new THREE.DirectionalLight(0xDCE5EE, 1.15);
+      fillLight.position.set(6.2, 4.2, -3.5);
       scene.add(fillLight);
+      const rimLight = new THREE.DirectionalLight(0xEEF2F6, 1.45);
+      rimLight.position.set(-5.0, 5.8, -6.5);
+      scene.add(rimLight);
+      const cavityLight = new THREE.PointLight(0xF5F3EE, .65, 6.5, 2);
+      cavityLight.position.set(.1, 3.05, .35);
+      scene.add(cavityLight);
 
       const camera = new THREE.OrthographicCamera(-6,6,3.225,-3.225,.1,80);
       const controls = new OrbitControls(camera, canvas);
@@ -908,18 +919,40 @@
       camera.lookAt(controls.target);
       let viewSize = stages[0].size, aspect = 2, width = 1000, height = 535;
       const desiredPosition = new THREE.Vector3(), desiredTarget = new THREE.Vector3(), lookTarget = controls.target.clone();
+      const camPosVel = new THREE.Vector3(), camTargetVel = new THREE.Vector3();
+      let viewSizeVel = 0, camZoomVel = 0, explodeVel = 0;
       const tempV = new THREE.Vector3(), tempV2 = new THREE.Vector3(), Y_AXIS = new THREE.Vector3(0,1,0);
-      // Procedural PBR micro-textures for realistic powder-coated steel and brushed stainless metalwork
-      function makeNoiseTexture(size, directional = false) {
+
+      // Critically damped spring solver for smooth, deterministic, overshoot-free transitions
+      function springScalar(value, velocity, target, stiffness, dt) {
+        const damping = 2 * Math.sqrt(stiffness);
+        const force = (target - value) * stiffness - velocity * damping;
+        const nextVel = velocity + force * dt;
+        const nextVal = value + nextVel * dt;
+        return [nextVal, nextVel];
+      }
+      function springVec3(vec, vel, target, stiffness, dt) {
+        const damping = 2 * Math.sqrt(stiffness);
+        vel.x += ((target.x - vec.x) * stiffness - vel.x * damping) * dt;
+        vel.y += ((target.y - vec.y) * stiffness - vel.y * damping) * dt;
+        vel.z += ((target.z - vec.z) * stiffness - vel.z * damping) * dt;
+        vec.x += vel.x * dt;
+        vec.y += vel.y * dt;
+        vec.z += vel.z * dt;
+      }
+
+      // Procedural PBR micro-textures for powder-coated enamel, brushed stainless, and elastomer rubber
+      function makeNoiseTexture(size, mode = 'powder') {
         const c = document.createElement('canvas'); c.width = c.height = size;
         const ctx = c.getContext('2d');
         const img = ctx.createImageData(size, size);
-        let s = directional ? 918273 : 314159;
+        let s = mode === 'brushed' ? 918273 : mode === 'rubber' ? 543217 : 314159;
         const rnd = () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; };
         for (let y = 0; y < size; y++) {
-          const streak = directional ? (rnd() - 0.5) * 34 : 0;
+          const streak = mode === 'brushed' ? (rnd() - 0.5) * 44 : 0;
           for (let x = 0; x < size; x++) {
-            const v = Math.max(0, Math.min(255, Math.round(128 + streak + (rnd() - 0.5) * (directional ? 18 : 42))));
+            const grain = mode === 'brushed' ? (rnd() - 0.5) * 14 : mode === 'rubber' ? (rnd() - 0.5) * 68 : (rnd() - 0.5) * 38;
+            const v = Math.max(0, Math.min(255, Math.round(128 + streak + grain)));
             const idx = (y * size + x) * 4;
             img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = v;
             img.data[idx + 3] = 255;
@@ -928,24 +961,26 @@
         ctx.putImageData(img, 0, 0);
         const tex = new THREE.CanvasTexture(c);
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(directional ? 4 : 6, directional ? 4 : 6);
+        tex.repeat.set(mode === 'brushed' ? 5 : mode === 'rubber' ? 8 : 6, mode === 'brushed' ? 5 : mode === 'rubber' ? 8 : 6);
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         return tex;
       }
-      const powderCoatBump = makeNoiseTexture(128, false);
-      const brushedMetalBump = makeNoiseTexture(128, true);
+      const powderCoatBump = makeNoiseTexture(256, 'powder');
+      const brushedMetalBump = makeNoiseTexture(256, 'brushed');
+      const rubberBump = makeNoiseTexture(128, 'rubber');
       const mat = {
-        enamel:new THREE.MeshStandardMaterial({ color:C.green, roughness:.34, metalness:.28, bumpMap:powderCoatBump, bumpScale:.0045 }),
-        enamelInside:new THREE.MeshStandardMaterial({ color:C.green, roughness:.48, metalness:.18, bumpMap:powderCoatBump, bumpScale:.0035, side:THREE.DoubleSide }),
-        gold:new THREE.MeshStandardMaterial({ color:C.gold, roughness:.32, metalness:.52, bumpMap:powderCoatBump, bumpScale:.003 }),
-        frame:new THREE.MeshStandardMaterial({ color:C.ink, roughness:.46, metalness:.68, bumpMap:powderCoatBump, bumpScale:.004 }),
-        steel:new THREE.MeshStandardMaterial({ color:C.steel, roughness:.28, metalness:.84, bumpMap:brushedMetalBump, bumpScale:.0035, side:THREE.DoubleSide }),
-        brushed:new THREE.MeshStandardMaterial({ color:C.slate, roughness:.44, metalness:.74, bumpMap:brushedMetalBump, bumpScale:.004, side:THREE.DoubleSide }),
-        rubber:new THREE.MeshStandardMaterial({ color:C.ink, roughness:.93, metalness:0 }),
-        cut:new THREE.MeshBasicMaterial({ color:C.gold }),
-        grain:new THREE.MeshStandardMaterial({ color:C.grain, roughness:.81, metalness:0 }),
-        stone:new THREE.MeshStandardMaterial({ color:C.stone, roughness:.7, metalness:.2, flatShading:true }),
+        enamel:new THREE.MeshPhysicalMaterial({ color:C.green, roughness:.36, metalness:.22, clearcoat:.44, clearcoatRoughness:.28, bumpMap:powderCoatBump, bumpScale:.0038, envMapIntensity:1.05 }),
+        enamelInside:new THREE.MeshStandardMaterial({ color:C.greenInterior, roughness:.56, metalness:.16, bumpMap:powderCoatBump, bumpScale:.0032, envMapIntensity:.72, side:THREE.DoubleSide }),
+        gold:new THREE.MeshPhysicalMaterial({ color:C.gold, roughness:.28, metalness:.58, clearcoat:.38, clearcoatRoughness:.22, bumpMap:powderCoatBump, bumpScale:.0026, envMapIntensity:1.15 }),
+        frame:new THREE.MeshPhysicalMaterial({ color:C.ink, roughness:.44, metalness:.72, clearcoat:.18, clearcoatRoughness:.42, bumpMap:powderCoatBump, bumpScale:.0038, envMapIntensity:1.0 }),
+        steel:new THREE.MeshStandardMaterial({ color:C.steel, roughness:.24, metalness:.88, bumpMap:brushedMetalBump, bumpScale:.0032, envMapIntensity:1.25, side:THREE.DoubleSide }),
+        brushed:new THREE.MeshStandardMaterial({ color:C.slate, roughness:.38, metalness:.78, bumpMap:brushedMetalBump, bumpScale:.0038, envMapIntensity:1.1, side:THREE.DoubleSide }),
+        rubber:new THREE.MeshStandardMaterial({ color:0x1C2024, roughness:.88, metalness:.04, bumpMap:rubberBump, bumpScale:.0045, envMapIntensity:.45 }),
+        cut:new THREE.MeshStandardMaterial({ color:C.gold, roughness:.3, metalness:.65, emissive:0x3D2900, emissiveIntensity:.25 }),
+        grain:new THREE.MeshStandardMaterial({ color:0xFFFFFF, roughness:.76, metalness:0, envMapIntensity:.55 }),
+        stone:new THREE.MeshStandardMaterial({ color:C.stone, roughness:.68, metalness:.24, flatShading:true }),
         air:new THREE.MeshBasicMaterial({ color:C.slate, transparent:true, opacity:.27, depthWrite:false }),
-        glass:new THREE.MeshPhysicalMaterial({ color:C.steel, transparent:true, opacity:.12, roughness:.14, metalness:.1, side:THREE.DoubleSide, depthWrite:false })
+        glass:new THREE.MeshPhysicalMaterial({ color:0xDCE6F0, transparent:true, opacity:.16, roughness:.06, metalness:.06, clearcoat:1.0, clearcoatRoughness:.05, reflectivity:.92, envMapIntensity:1.45, side:THREE.DoubleSide, depthWrite:false })
       };
       const machine = new THREE.Group();
       machine.name = 'Buhler_MTSD_120_120';
@@ -1000,7 +1035,11 @@
         parent.add(object);
         return object;
       }
-      function box(w,h,d,material,parent,x=0,y=0,z=0) { return mesh(new THREE.BoxGeometry(w,h,d),material,parent,x,y,z); }
+      function box(w,h,d,material,parent,x=0,y=0,z=0) {
+        const radius = Math.min(Math.min(w,h,d) * .14, .022);
+        const geo = radius >= .003 ? new RoundedBoxGeometry(w,h,d,2,radius) : new THREE.BoxGeometry(w,h,d);
+        return mesh(geo,material,parent,x,y,z);
+      }
       function cylinder(rt,rb,h,material,parent,x=0,y=0,z=0,segments=32,open=false,start=0,length=Math.PI*2) { return mesh(new THREE.CylinderGeometry(rt,rb,h,segments,1,open,start,length),material,parent,x,y,z); }
       function rod(a,b,r,material,parent) {
         const av = new THREE.Vector3(...a), bv = new THREE.Vector3(...b), direction = bv.clone().sub(av);
@@ -1021,7 +1060,7 @@
         shape.moveTo(...points[0]);
         for (let i=1;i<points.length;i++) shape.lineTo(...points[i]);
         shape.closePath();
-        const geometry = new THREE.ExtrudeGeometry(shape,{ depth, bevelEnabled:true, bevelSize:.012, bevelThickness:.012, bevelSegments:1, steps:1 });
+        const geometry = new THREE.ExtrudeGeometry(shape,{ depth, bevelEnabled:true, bevelSize:.016, bevelThickness:.016, bevelSegments:3, steps:1 });
         geometry.translate(0,0,-depth/2);
         return mesh(geometry,material,parent,0,0,z);
       }
@@ -1069,9 +1108,10 @@
           const spring = new THREE.Group();
           spring.position.set(x,1.37,z);
           const helix=[];
-          for(let j=0;j<=90;j++) { const t=j/90; helix.push(new THREE.Vector3(Math.cos(t*Math.PI*10)*.126,t*.34,Math.sin(t*Math.PI*10)*.126)); }
-          mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix),90,.025,6,false),mat.steel,spring);
+          for(let j=0;j<=128;j++) { const t=j/128; helix.push(new THREE.Vector3(Math.cos(t*Math.PI*10)*.126,t*.34,Math.sin(t*Math.PI*10)*.126)); }
+          mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix),128,.026,10,false),mat.steel,spring);
           springsGroup.add(spring); springs.push(spring);
+          cylinder(.15,.16,.045,mat.rubber,springsGroup,x,1.71,z,24);
           cylinder(.17,.17,.07,mat.frame,springsGroup,x,1.76,z,24);
         }
       }
@@ -1094,6 +1134,10 @@
       quad([-2.04,2.83,-1.9],[-.58,3.99,-1.9],[-.58,3.99,-.48],[-2.04,2.83,-.48],mat.enamel,enclosureGroup);
       quad([1.6,3.99,-1.9],[2.04,2.61,-1.9],[2.04,2.61,-.66],[1.6,3.99,-.66],mat.enamel,enclosureGroup);
       line([[-2.04,2.83,-.46],[-.58,3.99,-.46],[1.6,3.99,-.46],[2.04,2.61,-.64]],C.gold,.95,enclosureGroup);
+      rod([-2.04,2.83,-.48],[-.58,3.99,-.48],.016,mat.cut,enclosureGroup);
+      rod([-.58,3.99,-.48],[1.6,3.99,-.48],.016,mat.cut,enclosureGroup);
+      rod([1.6,3.99,-.48],[2.04,2.61,-.66],.016,mat.cut,enclosureGroup);
+      box(2.1,.055,.06,mat.enamelInside,enclosureGroup,.51,3.95,-1.84);
       const frontOutline=[[-2.03,1.9,1.87],[-2.03,2.83,1.87],[-.58,3.96,1.87],[1.6,3.96,1.87],[2.04,2.61,1.87]];
       line(frontOutline,C.green,.14,enclosureGroup,true);
       for(const x of [-2.05,2.05]) {
@@ -1242,7 +1286,7 @@
       registerExplodePart(stoneHopperGroup, .78, -.22, 0);
       registerExplodePart(motorsGroup, 0, -.62, .52);
       registerExplodePart(enclosureGroup, 0, .95, -.52);
-      registerExplodePart(inletsGroup, 0, 1.72, -.22);
+      registerExplodePart(inletsGroup, 0, 1.38, -.22);
 
       // Thin arrows and instanced tracers reveal air direction without colouring the grain gold.
       const airArrows=new THREE.Group(); deckFrameGroup.add(airArrows);
@@ -1251,31 +1295,58 @@
         mesh(new THREE.ConeGeometry(.052,.12,12),mat.air,airArrows,x,-.12,1.02,false);
       }
       const airCount=156;
-      const airMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(.007,.009,.16,5),mat.air,airCount);
+      const airMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(.0035,.011,.22,6),mat.air,airCount);
       airMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); airMesh.frustumCulled=false; deckFrameGroup.add(airMesh);
       const dummy=new THREE.Object3D();
       let seed=72413;
       const random=()=>{ seed=(Math.imul(1664525,seed)+1013904223)>>>0; return seed/4294967296; };
       const airSeeds=Array.from({length:airCount},()=>({ x:(random()-.5)*3.3,z:(random()-.5)*3.2,phase:random(),scale:.6+random()*.7 }));
-      const cushionMaterial=new THREE.MeshBasicMaterial({color:C.steel,transparent:true,opacity:.055,side:THREE.DoubleSide,depthWrite:false});
+      const cushionCanvas=document.createElement('canvas'); cushionCanvas.width=cushionCanvas.height=128;
+      const cushionCtx=cushionCanvas.getContext('2d');
+      const cushionGrad=cushionCtx.createRadialGradient(64,64,12,64,64,64);
+      cushionGrad.addColorStop(0,'rgba(203,213,225,1)'); cushionGrad.addColorStop(.72,'rgba(203,213,225,.55)'); cushionGrad.addColorStop(1,'rgba(203,213,225,0)');
+      cushionCtx.fillStyle=cushionGrad; cushionCtx.fillRect(0,0,128,128);
+      const cushionMaterial=new THREE.MeshBasicMaterial({color:C.steel,alphaMap:new THREE.CanvasTexture(cushionCanvas),transparent:true,opacity:.065,side:THREE.DoubleSide,depthWrite:false});
       const cushion=mesh(new THREE.PlaneGeometry(3.55,3.5),cushionMaterial,sieveGroup,0,.25,0,false); cushion.rotation.x=-Math.PI/2;
       const motionArrows=new THREE.Group(); deckFrameGroup.add(motionArrows);
       const arrowLine=line([[-.58,-.34,1.93],[.58,-.34,1.93]],C.gold,.75,motionArrows);
       line([[-.44,-.25,1.93],[-.58,-.34,1.93],[-.44,-.43,1.93]],C.gold,.75,motionArrows);
       line([[.44,-.25,1.93],[.58,-.34,1.93],[.44,-.43,1.93]],C.gold,.75,motionArrows);
 
-      const shadow=mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({color:C.ink,opacity:.14}),scene,0,.006,0,false);
+      const shadow=mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({color:C.ink,opacity:.16}),scene,0,.006,0,false);
       shadow.rotation.x=-Math.PI/2; shadow.receiveShadow=true;
-      const contactCanvas=document.createElement('canvas'); contactCanvas.width=contactCanvas.height=128;
+      const contactCanvas=document.createElement('canvas'); contactCanvas.width=contactCanvas.height=256;
       const contactCtx=contactCanvas.getContext('2d');
-      const contactGradient=contactCtx.createRadialGradient(64,64,8,64,64,64);
-      contactGradient.addColorStop(0,'rgba(33,37,41,0.12)'); contactGradient.addColorStop(1,'rgba(33,37,41,0)');
-      contactCtx.fillStyle=contactGradient; contactCtx.fillRect(0,0,128,128);
+      const contactGradient=contactCtx.createRadialGradient(128,128,18,128,128,124);
+      contactGradient.addColorStop(0,'rgba(33,37,41,0.10)'); contactGradient.addColorStop(1,'rgba(33,37,41,0)');
+      contactCtx.fillStyle=contactGradient; contactCtx.fillRect(0,0,256,256);
+      for(const fx of [-1.8,1.8]) for(const fz of [-1.65,1.65]) {
+        const cx = 128 + (fx / 3.4) * 128, cy = 128 + (fz / 2.9) * 128;
+        const footGrad = contactCtx.createRadialGradient(cx,cy,4,cx,cy,26);
+        footGrad.addColorStop(0,'rgba(20,24,28,0.28)'); footGrad.addColorStop(1,'rgba(20,24,28,0)');
+        contactCtx.fillStyle=footGrad; contactCtx.beginPath(); contactCtx.arc(cx,cy,26,0,Math.PI*2); contactCtx.fill();
+      }
       const contact=mesh(new THREE.PlaneGeometry(6.8,5.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(contactCanvas),transparent:true,depthWrite:false}),scene,0,.012,0,false); contact.rotation.x=-Math.PI/2;
 
       const grainCount=520, stoneCount=46;
-      const grainGeometry=new THREE.SphereGeometry(1,9,6);
+      const grainGeometry=new THREE.SphereGeometry(1,14,10);
       const grainMesh=new THREE.InstancedMesh(grainGeometry,mat.grain,grainCount);
+      const grainColor=new THREE.Color();
+      function applyGrainPalette(feedType) {
+        const baseHex = feedType==='maize' ? C.whiteMaize : feedType==='durum' ? C.durum : C.grain;
+        const base = new THREE.Color(baseHex);
+        const hsl = { h:0, s:0, l:0 };
+        base.getHSL(hsl);
+        const spread = feedType==='maize' ? .03 : .04;
+        for(let i=0;i<grainCount;i++) {
+          const t = (((i * 73 + 19) % 97) / 96) * 2 - 1;
+          const b = (((i * 41 + 7) % 53) / 52) * 2 - 1;
+          grainColor.setHSL(hsl.h + b * .008, THREE.MathUtils.clamp(hsl.s + b * .02, 0, .45), THREE.MathUtils.clamp(hsl.l + t * spread, .65, .97));
+          grainMesh.setColorAt(i, grainColor);
+        }
+        if(grainMesh.instanceColor) grainMesh.instanceColor.needsUpdate=true;
+      }
+      applyGrainPalette(feed);
       const denseMaterials=[mat.stone,
         new THREE.MeshStandardMaterial({color:C.stone,roughness:.17,metalness:.28,flatShading:true}),
         new THREE.MeshStandardMaterial({color:C.stone,roughness:.26,metalness:.9})];
@@ -1419,33 +1490,45 @@
         if(freeOrbit) { controls.update(); return; }
         const s=stages[activeStage];
         desiredPosition.fromArray(s.position); desiredTarget.fromArray(s.target);
-        let size=s.size*(1+explodeAmount*.34);
-        if(activeStage===5 && playhead>26.15) {
-          const t=THREE.MathUtils.smoothstep(playhead,26.15,27.8);
+        desiredTarget.y += explodeAmount * .38;
+        let size=s.size*(1+explodeAmount*.44);
+        if(activeStage===stages.length-1 && playhead>26.0) {
+          const t=THREE.MathUtils.smoothstep(playhead,26.0,27.85);
           desiredPosition.lerp(tempV.fromArray(stages[0].position),t);
-          desiredTarget.lerp(tempV2.fromArray(stages[0].target),t);
-          size=THREE.MathUtils.lerp(size,stages[0].size*(1+explodeAmount*.34),t);
+          desiredTarget.lerp(tempV2.fromArray(stages[0].target).addScaledVector(Y_AXIS, explodeAmount * .38),t);
+          size=THREE.MathUtils.lerp(size,stages[0].size*(1+explodeAmount*.44),t);
         }
         if(!reducedMotion) {
           const drift=Math.sin((playhead-s.start)/(s.end-s.start)*Math.PI)*.055;
           desiredPosition.x+=drift;
         }
-        const blend=reducedMotion?1:1-Math.exp(-dt*3.9);
-        camera.position.lerp(desiredPosition,blend);
-        lookTarget.lerp(desiredTarget,blend);
+        if(reducedMotion) {
+          camera.position.copy(desiredPosition);
+          lookTarget.copy(desiredTarget);
+          viewSize=size;
+          camera.zoom=1;
+          camPosVel.set(0,0,0); camTargetVel.set(0,0,0); viewSizeVel=0; camZoomVel=0;
+        } else {
+          const stepDt=Math.min(Math.max(dt,1/120),.05);
+          springVec3(camera.position,camPosVel,desiredPosition,28,stepDt);
+          springVec3(lookTarget,camTargetVel,desiredTarget,28,stepDt);
+          [viewSize,viewSizeVel]=springScalar(viewSize,viewSizeVel,size,32,stepDt);
+          [camera.zoom,camZoomVel]=springScalar(camera.zoom,camZoomVel,1,32,stepDt);
+        }
         controls.target.copy(lookTarget);
-        viewSize=THREE.MathUtils.lerp(viewSize,size,blend);
-        camera.zoom=THREE.MathUtils.lerp(camera.zoom,1,blend);
         updateFrustum(); camera.lookAt(lookTarget);
       }
       const pinPosition=new THREE.Vector3();
+      const pinGroups=[inletsGroup,inletsGroup,sieveGroup,motorsGroup,cleanHopperGroup];
+      const pinAnchors=[[-.06,4.28,.11],[.88,4.38,.01],[0,.12,.85],[.86,-.86,1.42],[-2.32,-1.24,0]];
       const pinLabel=$('callout-pin').querySelector('.pin-label');
       let pinLabelWidth=pinLabel.offsetWidth;
       const pinObserver=new ResizeObserver(()=>{pinLabelWidth=pinLabel.offsetWidth;});
       pinObserver.observe(pinLabel);
       function updatePin() {
-        pinPosition.fromArray(stages[activeStage].point);
-        assembly.localToWorld(pinPosition);
+        const idx=Math.max(0,Math.min(pinGroups.length-1,activeStage));
+        pinPosition.fromArray(pinAnchors[idx]);
+        pinGroups[idx].localToWorld(pinPosition);
         pinPosition.project(camera);
         const x=(pinPosition.x*.5+.5)*width, y=(-pinPosition.y*.5+.5)*height;
         const visible=pinPosition.z>-1 && pinPosition.z<1 && x>14 && x<width-14 && y>55 && y<height-32;
@@ -1471,15 +1554,15 @@
         setOrbit(enabled) {
           controls.enabled=enabled;
           if(enabled) { controls.target.copy(lookTarget); controls.update(); }
-          else { controls.enableDamping=false; controls.update(); controls.enableDamping=true; lookTarget.copy(controls.target); }
+          else { controls.enableDamping=false; controls.update(); controls.enableDamping=true; lookTarget.copy(controls.target); camPosVel.set(0,0,0); camTargetVel.set(0,0,0); viewSizeVel=0; camZoomVel=0; }
         },
         changeFeed(nextFeed) {
-          mat.grain.color.setHex(nextFeed==='maize' ? C.whiteMaize : nextFeed==='durum' ? C.durum : C.grain);
+          applyGrainPalette(nextFeed);
           counts.grain=counts.stone=counts.wrong=counts.grainAtB=counts.stoneAtB=0;
           updateParticleMeshes(); updateTelemetry(); renderer.render(scene,camera);
         },
         setExploded() {
-          if(reducedMotion) { explodeAmount = exploded ? 1 : 0; applyExplodeOffsets(); }
+          if(reducedMotion) { explodeAmount = exploded ? 1 : 0; explodeVel = 0; applyExplodeOffsets(); }
           renderer.render(scene,camera);
         },
         set4K() {
@@ -1523,32 +1606,39 @@
       function renderStep(dt, advance=isPlaying) {
         const explodeTarget = exploded ? 1 : 0;
         const prevExplode = explodeAmount;
-        if (Math.abs(explodeAmount - explodeTarget) > 0.0005) {
-          const blend = reducedMotion ? 1 : 1 - Math.exp(-Math.max(dt, 1 / 60) * 6.5);
-          explodeAmount = THREE.MathUtils.lerp(explodeAmount, explodeTarget, blend);
-          if (Math.abs(explodeAmount - explodeTarget) <= 0.0005) explodeAmount = explodeTarget;
+        const stepDt = Math.min(Math.max(dt, 1 / 120), 0.05);
+        if (reducedMotion) {
+          explodeAmount = explodeTarget; explodeVel = 0;
+        } else if (Math.abs(explodeAmount - explodeTarget) > 0.0005 || Math.abs(explodeVel) > 0.002) {
+          [explodeAmount, explodeVel] = springScalar(explodeAmount, explodeVel, explodeTarget, 42, stepDt);
+          explodeAmount = THREE.MathUtils.clamp(explodeAmount, 0, 1);
+          if (Math.abs(explodeAmount - explodeTarget) <= 0.0005 && Math.abs(explodeVel) <= 0.002) {
+            explodeAmount = explodeTarget; explodeVel = 0;
+          }
         }
         applyExplodeOffsets();
         const explodingTransition = Math.abs(explodeAmount - prevExplode) > 0.0001;
+        const vibEnvelope = 1 - explodeAmount * .88;
         if(advance) {
           if(!freeOrbit) { playhead=(playhead+dt)%LOOP; setStage(Math.max(0,stageIndexAt(playhead))); }
           const simulationScale=freeOrbit?1:1/stages[activeStage].divisor;
           accumulator+=dt*simulationScale*(feed==='maize' ? .75 : 1);
           let iterations=0;
           while(accumulator>=fixedStep && iterations<16) { physicsStep(fixedStep); accumulator-=fixedStep; iterations++; }
-          const visualTime=simTime+accumulator, oscillation=Math.sin(visualTime*34);
-          assembly.position.set(oscillation*.015,2.22+Math.sin(visualTime*34+.65)*.009,0);
-          springs.forEach((spring,i)=>{spring.scale.y=1+Math.sin(visualTime*34+(i%2)*.1)*.025;});
+          const visualTime=simTime+accumulator, oscX=Math.sin(visualTime*34), oscY=Math.sin(visualTime*34+.55);
+          assembly.position.set(oscX*.014*vibEnvelope,2.22+oscY*.008*vibEnvelope,0);
+          springs.forEach((spring,i)=>{spring.scale.y=1+Math.sin(visualTime*34+(i%2)*.1)*.025*vibEnvelope;});
           rotors.forEach((rotor,i)=>{rotor.rotation.y=visualTime*34*(i===0?1:-1);});
-          motionArrows.position.x=oscillation*.045;
+          motionArrows.position.x=oscX*.045*vibEnvelope;
           updateParticleMeshes();
         }
         const airflowFocus=activeStage===1 || activeStage===2;
         mat.air.opacity=THREE.MathUtils.lerp(mat.air.opacity,airflowFocus ? .48 : .23,.07);
-        cushionMaterial.opacity=THREE.MathUtils.lerp(cushionMaterial.opacity,activeStage===2 ? .13 : .035,.07);
+        cushionMaterial.opacity=THREE.MathUtils.lerp(cushionMaterial.opacity,activeStage===2 ? .14 : .04,.07);
         screenOutline.material.opacity=THREE.MathUtils.lerp(screenOutline.material.opacity,(activeStage===2 || activeStage===3) ? .95 : .26,.07);
         motionArrows.visible=activeStage===3 || freeOrbit;
-        if(advance || freeOrbit || cameraSettle>0 || explodingTransition) updateCamera(dt);
+        const cameraMoving = camPosVel.lengthSq() > 1e-6 || camTargetVel.lengthSq() > 1e-6 || Math.abs(viewSizeVel) > 1e-4;
+        if(advance || freeOrbit || cameraSettle>0 || explodingTransition || cameraMoving) updateCamera(dt);
         cameraSettle=Math.max(0,cameraSettle-dt);
         renderer.render(scene,camera);
         updatePin();
