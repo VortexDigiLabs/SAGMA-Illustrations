@@ -1,4 +1,13 @@
-// SAGMA Grain Milling Student Portal — 70-unit catalogue (mock data)
+import {
+  BUCKET_ELEVATOR_DIAGRAMS,
+  CHAIN_CONVEYOR_DIAGRAMS,
+  DESTONER_CLOUDINARY_DIAGRAMS,
+  PURIFIER_DIAGRAMS,
+  type MachineDiagram,
+  type SagmaAvatar,
+} from "./avatars";
+
+// SAGMA Grain Milling Student Portal - 70-unit catalogue (mock data)
 // Distribution: Intake & Cleaning 14 · Conditioning 8 · Roller Milling 18 · Plansifting & Purifying 16 · QA & Packing 14
 
 export type StageId = "intake" | "conditioning" | "roller" | "sifting" | "qa";
@@ -23,12 +32,18 @@ export interface PortalMachine {
   instructorTip: string;
   art: ArtKind;
   flagship?: boolean;
-  /** Real studio/Cloudinary image. */
+  /** Main unobstructed illustration or labelled diagram shown in Illustration View. */
   image?: string;
-  /** Labelled Canva technical diagram shown in Blueprint Cutaway View. */
-  blueprintImage?: string;
-  /** Linked interactive 3D technical poster. */
-  interactive?: "destoner" | "bucket-elevator";
+  /** Optional directory card thumbnail override when image is a labelled diagram. */
+  cardImage?: string;
+  /** Relative URL to the self-contained 3D technical poster HTML. */
+  posterUrl?: string;
+  /** Optional custom heading shown in the 3D poster modal header. */
+  posterTitle?: string;
+  /** Assigned SAGMA instructor avatar for the 3D poster modal header. */
+  avatarId?: SagmaAvatar["id"];
+  /** Technical reference diagrams shown in the unit modal and poster Diagrams tab. */
+  diagrams?: MachineDiagram[];
 }
 
 export const STAGES: { id: StageId; label: string; short: string; instructor: string }[] = [
@@ -71,7 +86,7 @@ const ROWS: Record<StageId, Row[]> = {
     ["DM", "140", "Intensive Dampener", "conveyor", "Both", true, "Paddle Mixer | ±0.2% H₂O", "adding precise water to grain"],
     ["MC", "220", "Moisture Controller", "box", "Both", false, "Microwave Sensor | Inline", "measuring and dosing moisture automatically"],
     ["TB", "600", "Tempering Bin", "hopper", "Both", false, "24 h Rest | 400 t", "letting water soak evenly into kernels"],
-    ["WS", "130", "Water Flow Meter", "box", "Both", false, "Electromagnetic | 0–800 l/h", "metering conditioning water"],
+    ["WS", "130", "Water Flow Meter", "box", "Both", false, "Electromagnetic | 0-800 l/h", "metering conditioning water"],
     ["SM", "330", "Steam Conditioner", "cylinder", "White Maize", true, "Low-pressure Steam | 8 t/h", "softening maize bran with gentle steam"],
     ["FS", "240", "Flow Balancer", "scale", "Both", false, "Gravimetric | ±0.25%", "keeping grain flow constant into the mill"],
     ["TS", "260", "Tempered Grain Scale", "scale", "Both", false, "Batch Weigher | 500 kg", "recording grain weight into first break"],
@@ -118,9 +133,9 @@ const ROWS: Record<StageId, Row[]> = {
     ["FD", "100", "Micro-ingredient Feeder", "box", "Both", false, "Loss-in-weight | Fortification", "dosing vitamins and minerals"],
     ["FW", "200", "Flow Scale", "scale", "Both", false, "Legal-for-trade | ±0.1%", "recording finished product output"],
     ["MD", "300", "Metal Detector", "box", "Both", true, "Aperture Coil | 1.5 mm Fe", "rejecting metal-contaminated product"],
-    ["BG", "400", "Open-mouth Bagger", "bagger", "Both", true, "12.5–50 kg | 8 bags/min", "filling and weighing bags"],
+    ["BG", "400", "Open-mouth Bagger", "bagger", "Both", true, "12.5-50 kg | 8 bags/min", "filling and weighing bags"],
     ["BG", "250", "Valve Bagger", "bagger", "White Maize", false, "Impeller | 25 kg", "filling valve bags with maize meal"],
-    ["PK", "100", "Retail Packer", "bagger", "Both", true, "1–5 kg Pillow Pack", "packing retail flour and meal"],
+    ["PK", "100", "Retail Packer", "bagger", "Both", true, "1-5 kg Pillow Pack", "packing retail flour and meal"],
     ["CW", "150", "Check-weigher", "scale", "Both", false, "Dynamic | 60 packs/min", "rejecting under-weight packs"],
     ["SW", "220", "Bag Sewing Unit", "box", "Both", false, "Crepe Tape Seal", "closing filled bags"],
     ["PL", "500", "Robotic Palletiser", "box", "Both", true, "4-Axis | 600 bags/h", "stacking bags on pallets"],
@@ -133,7 +148,7 @@ const ROWS: Record<StageId, Row[]> = {
 };
 
 const COMPONENTS: Record<ArtKind, [string, string][]> = {
-  roller: [["Feed Rolls", "Feed-roll system of accurate stock distribution"], ["Grinding Flutes", "7–10 flutes/cm shearing endosperm from bran"], ["Nip Adjustment", "Servo handwheel sets precise roll gap"], ["Roll Scraper", "Keeps smooth rolls clean of flaked stock"], ["Discharge Hopper", "Routes ground stock to pneumatic lift"]],
+  roller: [["Feed Rolls", "Feed-roll system of accurate stock distribution"], ["Grinding Flutes", "7-10 flutes/cm shearing endosperm from bran"], ["Nip Adjustment", "Servo handwheel sets precise roll gap"], ["Roll Scraper", "Keeps smooth rolls clean of flaked stock"], ["Discharge Hopper", "Routes ground stock to pneumatic lift"]],
   sifter: [["Inlet Sleeve", "Flexible sock feeds stock without dust"], ["Sieve Stack", "Stacked frames split particles by size"], ["Sieve Cleaners", "Pads bounce to keep mesh open"], ["Drive Unit", "Eccentric weight creates gyratory motion"], ["Outlet Spouts", "Each fraction exits to its own stream"]],
   cylinder: [["Inlet", "Even feed across rotor width"], ["Rotor", "High-speed rotor impacts or tumbles stock"], ["Screen Jacket", "Perforated shell separates fines"], ["Drive Motor", "Belt drive with tension guard"], ["Outlet", "Clean stock discharges by gravity"]],
   cyclone: [["Air Inlet", "Tangential entry creates vortex"], ["Cyclone Body", "Centrifugal force drops heavy particles"], ["Vortex Finder", "Clean air exits through the top"], ["Fan", "Generates negative pressure"], ["Airlock", "Rotary valve discharges collected material"]],
@@ -149,10 +164,10 @@ const COMPONENTS: Record<ArtKind, [string, string][]> = {
 const PIN_POS = [[18, 28], [44, 16], [80, 30], [70, 72], [28, 78]];
 
 const TIPS: Record<StageId, string> = {
-  intake: "Clean grain is safe grain — check the aspirator air velocity every shift so you lift chaff, not kernels.",
+  intake: "Clean grain is safe grain: check the aspirator air velocity every shift so you lift chaff, not kernels.",
   conditioning: "Measure moisture before AND after dampening; for white maize keep tempering short to protect the germ split.",
   roller: "Ensure roll differential ratio matches white maize flute specifications for optimal starch release.",
-  sifting: "Listen to your plansifter — a change in rhythm usually means a blinded sieve or a broken cleaner.",
+  sifting: "Listen to your plansifter: a change in rhythm usually means a blinded sieve or a broken cleaner.",
   qa: "Never skip the retained sample: label it with lot, time and bin so every bag is fully traceable.",
 };
 
@@ -187,12 +202,14 @@ export const MACHINES: PortalMachine[] = (Object.keys(ROWS) as StageId[]).flatMa
   })
 );
 
-// Dry Destoner keeps its full interactive technical illustration + Cloudinary photoreal & blueprint
+// Dry Destoner keeps its full interactive technical illustration + Cloudinary photoreal
 const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
 ds.name = "Buhler Dry Destoner DS-300";
 ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_j49rfqj49rfqj49r_uomvap";
-ds.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_b1jjewb1jjewb1jj_i6ub24";
-ds.interactive = "destoner";
+ds.posterUrl = "/interactive-poster/index.html";
+ds.posterTitle = "Buhler Dry Destoner / Vibrostoner";
+ds.avatarId = "nadia";
+ds.diagrams = DESTONER_CLOUDINARY_DIAGRAMS;
 ds.hotspots = [
   { n: "01", name: "Product Inlet & Airlock Gate", fn: "Balanced feed gate builds a grain seal to prevent pirate air.", x: 46, y: 18 },
   { n: "02", name: "Aspiration Hood & Throttle Gate", fn: "Draws 130 m³/min of air upward at 12 mbar negative pressure.", x: 64, y: 20 },
@@ -201,12 +218,14 @@ ds.hotspots = [
   { n: "05", name: "Pinch-Tube Outlets (Grain B / Stones C)", fn: "Flexible rubber pinch tubes discharge clean grain downhill and stones uphill.", x: 24, y: 76 },
 ];
 
-// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Cloudinary photoreal image & blueprint
+// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Cloudinary photoreal image
 const be = MACHINES.find((m) => m.code === "SAGMA-BE-150")!;
 be.name = "Industrial Bucket Elevator BE-150";
 be.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_4omhm04omhm04omh_krgxmr";
-be.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_nt9n6fnt9n6fnt9n_ouw3ye";
-be.interactive = "bucket-elevator";
+be.posterUrl = "/interactive-poster/bucket-elevator/index.html";
+be.posterTitle = "Industrial Bucket Elevator";
+be.avatarId = "caleb";
+be.diagrams = BUCKET_ELEVATOR_DIAGRAMS;
 be.hotspots = [
   { n: "01", name: "Elevator Head & Drive Pulley", fn: "3-section split head with cambered drive pulley and 6.0 kW geared motor.", x: 28, y: 20 },
   { n: "02", name: "Up-Leg & Down-Leg Trunking", fn: "Enclosed steel legs with bolted angle flanges and tool-only access plates.", x: 35, y: 48 },
@@ -214,6 +233,59 @@ be.hotspots = [
   { n: "04", name: "Elevator Boot & Tension Pulley", fn: "Lower terminal pulley with threaded belt tensioners and choke slide valve.", x: 30, y: 84 },
   { n: "05", name: "Inlet Hopper & Discharge Chute", fn: "Down-leg boot infeed and centrifugal throw-out chute with rubber deflector.", x: 20, y: 34 },
 ];
+
+// Horizontal Chain Conveyor (EP-03) interactive 3D technical poster + Diagram 90
+const cc = MACHINES.find((m) => m.code === "SAGMA-CC-200")!;
+cc.name = "Horizontal Chain Conveyor CC-200";
+cc.shortSpec = "En Masse | Minimum Breakage";
+cc.description = "Transports bulk wheat and white maize horizontally as a solid en-masse bed with minimum breakage. Stock falls through the top slack chain onto the trough floor and slides to the discharge outlet.";
+cc.technicalSpecs = {
+  "Conveying Principle": "En-masse solid bed (bottom tight side)",
+  "Chain Profile": "Hardened horizontal T-flights (Diagram 90a)",
+  "Series Margin": "+5% extra capacity per downstream unit",
+  "Grain Type": "White Maize & Wheat",
+  "Safety Rule": "Isolate before work; clear chokes with timber cane",
+};
+cc.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Chain_Conveyor_Hero_img_zyu6i6";
+cc.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/W4_DIAGRAM_90_-_Horizontal_chain_conveyors_6_pqakkz";
+cc.posterUrl = "/interactive-poster/chain-conveyor/index.html";
+cc.posterTitle = "Horizontal Chain Conveyor (Redler / En Masse)";
+cc.avatarId = "caleb";
+cc.diagrams = CHAIN_CONVEYOR_DIAGRAMS;
+cc.hotspots = [
+  { n: "01", name: "Product Feed Inlet & En-Masse Bed", fn: "Stock enters the feed inlet and falls through the top slack chain onto the bottom floor.", x: 72, y: 24 },
+  { n: "02", name: "Intermediate Troughs & Return Rails", fn: "Rectangular bolted steel casing with internal return runners supporting the empty top strand.", x: 46, y: 42 },
+  { n: "03", name: "Endless Hardened Conveyor Chain", fn: "Hardened horizontal T-flight scraper links (Diagram 90a) sliding stock gently with low breakage.", x: 38, y: 62 },
+  { n: "04", name: "Tensioning Station & Take-Up Roll", fn: "Tail tensioning roll and external adjustable take-up device (isolate machine before adjusting).", x: 86, y: 50 },
+  { n: "05", name: "Drive Station, Sprocket & Outlet", fn: "Geared drive shaft and toothed sprocket pulling the tight bottom strand to the discharge outlet.", x: 16, y: 68 },
+];
+cc.instructorTip = "Never walk on the conveyor casing or place a hand inside a running trough. Always isolate before adjusting tension, and use a light timber cane to clear chokes.";
+
+// Semolina Purifier (EP-04) interactive 3D technical poster + 6 Cloudinary diagrams
+const pf = MACHINES.find((m) => m.code === "SAGMA-PF-305")!;
+pf.name = "Semolina Purifier PF-305 (Puromat MQRF)";
+pf.shortSpec = "3 Decks | 460 mm Width | 16 Air Gates";
+pf.description = "Separates loose bran, beeswing and composite particles from pure wheat semolina or white maize grits using oscillating sieve decks and controlled upward aspiration air currents before the reduction rolls.";
+pf.technicalSpecs = {
+  "Sieve Decks": "3 stacked decks (460 mm net width, 4 frames/deck)",
+  "Drive Unit": "Twin counter-rotating vibromotors at 7 deg (no lube)",
+  "Aspiration Control": "16 section air gates + 1 main throttle per half",
+  "Stratification": "6 fluidised layers (bran top, pure endosperm bottom)",
+  "Grain Type": "Wheat Semolina & White Maize Grits",
+};
+pf.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Hero_Img_gu3i67";
+pf.posterUrl = "/interactive-poster/purifier/index.html";
+pf.posterTitle = "Semolina Purifier (Buhler Puromat MQRF)";
+pf.avatarId = "nadia";
+pf.diagrams = PURIFIER_DIAGRAMS;
+pf.hotspots = [
+  { n: "01", name: "Product Inlet & Feed Gate", fn: "Head-end inlet chute, automatic retarding gate and vibrating spreader plate laying an even full-width curtain.", x: 24, y: 24 },
+  { n: "02", name: "Air Hood & 16 Aspiration Gates", fn: "Streamlined upper hood with plexiglass sight panels, 16 compartment air valves and central exhaust manifold.", x: 56, y: 22 },
+  { n: "03", name: "Three Oscillating Sieve Decks", fn: "Three stacked 460 mm aluminium sieve decks with progressively coarser nylon grit gauze and self-propelling brushes.", x: 52, y: 52 },
+  { n: "04", name: "7-Degree Twin Vibromotors & Springs", fn: "Head-mounted counter-rotating vibromotors angled at 7 degrees oscillating the sieve box on 4 hollow rubber springs.", x: 25, y: 70 },
+  { n: "05", name: "Throughs Hopper & Overtails Box", fn: "Sawtooth 16-flap reciprocating throughs channel (pure endosperm) and tail-end 3-deck overtails discharge box.", x: 78, y: 74 },
+];
+pf.instructorTip = "Check sieve covers daily for holes, patches, slack tension and correct fine-to-coarse head-to-tail order, and inspect brush guide rails and reversing knockers so apertures never blind.";
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];

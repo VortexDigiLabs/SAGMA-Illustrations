@@ -9,17 +9,17 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;450;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"}}
   </script>
   <script>if (new URLSearchParams(location.search).get('studio') === '1') document.documentElement.classList.add('studio');</script>
   <style>
-    :root { --paper:#F5F3EE; --green:#00382B; --gold:#FDB813; --ink:#212529; --steel:#CBD5E1; --slate:#64748B; --grain:#E9E2CC; --stone:#334155; --rule:rgba(33,37,41,.19); --mono:'IBM Plex Mono',monospace; }
+    :root { --paper:#F5F3EE; --green:#00382B; --gold:#FDB813; --ink:#212529; --steel:#CBD5E1; --slate:#334155; --grain:#E9E2CC; --stone:#334155; --rule:rgba(33,37,41,.19); --ui:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif; --mono:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif; }
     * { box-sizing:border-box; }
     [hidden] { display:none!important; }
     html { background:var(--paper); color:var(--ink); scroll-behavior:smooth; }
-    body { margin:0; font-family:'DM Sans','Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+    body { margin:0; font-family:'Plus Jakarta Sans','DM Sans','Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
     button,select,input { font:inherit; }
     button,a,select,input { -webkit-tap-highlight-color:transparent; }
     button { cursor:pointer; }
@@ -394,6 +394,58 @@
     html.poster-dark .pin-label span { color:#FFFFFF !important; }
     html.poster-dark .pin-label small { color:#E2E8F0 !important; }
     html.poster-dark .pin-leader { background:#FDB813 !important; }
+    /* High-legibility typography standard (Light & Dark mode) */
+    :root { --slate:#334155; --mono:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif; }
+    .topbar { font:700 13px/1.5 var(--mono); letter-spacing:.03em; color:var(--ink); }
+    .eyebrow { font:700 13px/1.45 var(--mono); letter-spacing:.05em; color:var(--ink); }
+    .section-kicker { color:var(--green); font-weight:700; }
+    .material-key { font:600 13px/1.5 var(--mono); color:var(--slate); gap:22px; }
+    .swatch { width:10px; height:10px; }
+    .brand-caption { font-size:11px; font-weight:600; letter-spacing:.01em; }
+    .intro-copy { font-size:15px; line-height:1.7; color:var(--ink); }
+    .view-label { color:var(--slate); font-weight:700; }
+    .speed-badge { font:700 13px/1 var(--mono); letter-spacing:.04em; color:var(--ink); }
+    .render-note { font:700 13px/1.45 var(--mono); letter-spacing:.03em; color:var(--ink); background:rgba(245,243,238,.90); padding:7px 11px; border-radius:4px; border:1px solid rgba(33,37,41,.14); }
+    .render-note span { font-size:12px; font-weight:600; color:var(--slate); opacity:1; margin-top:2px; }
+    .section-marker { font:700 13px/1.4 var(--mono); letter-spacing:.04em; color:var(--slate); background:rgba(245,243,238,.90); padding:6px 10px; border-radius:4px; border:1px solid rgba(33,37,41,.14); }
+    .section-marker b { color:var(--ink); font-weight:800; }
+    .scale-note { font:600 12px/1.4 var(--mono); letter-spacing:.03em; color:var(--slate); background:rgba(245,243,238,.90); padding:5px 10px; border-radius:4px; border:1px solid rgba(33,37,41,.12); }
+    .pin-label { font:700 13px/1.4 var(--mono); padding:8px 12px; letter-spacing:.01em; }
+    .pin-label small { font-size:12px; font-weight:600; color:#1E293B; margin-top:3px; }
+    .pin-label b { width:22px; height:22px; font-size:12px; font-weight:800; }
+    .stage-caption-index { font:800 15px var(--mono); }
+    .stage-caption h2 { font-size:17px; font-weight:700; }
+    .stage-caption p { font-size:14px; font-weight:500; color:var(--slate); }
+    .section-tag { font:700 12px var(--mono); letter-spacing:.04em; color:var(--slate); }
+    .control-button { height:38px; padding:0 15px; font-size:13px; font-weight:700; }
+    .stage-controls-label { font:700 12px var(--mono); color:var(--slate); letter-spacing:.05em; }
+    .stage-button { width:34px; height:34px; font:700 13px var(--mono); }
+    .timecode { font:700 13px var(--mono); color:var(--slate); font-variant-numeric:tabular-nums; }
+    .sim-label { font:700 12px var(--mono); letter-spacing:.04em; color:var(--slate); }
+    .feed-select { font:700 13px var(--mono); padding:6px 10px; }
+    .metric-label { font:700 12px/1.35 var(--mono); letter-spacing:.04em; color:var(--slate); }
+    .metric-value { font:800 26px/1.15 var(--mono); font-variant-numeric:tabular-nums; }
+    .metric-value .unit { font-size:13px; font-weight:600; color:var(--slate); }
+    .metric-note { font:600 12px/1.4 var(--mono); color:var(--slate); white-space:normal; }
+    .hint { font:700 12px var(--mono); color:var(--slate); }
+    .component-number { font:800 15px var(--mono); color:var(--slate); }
+    .component-name { font-size:13px; font-weight:700; line-height:1.35; }
+    .footer-notes { font-size:12px; font-weight:500; line-height:1.65; color:var(--slate); }
+    .footer-signature { font:700 13px/1.5 var(--mono); }
+    .footer-signature span { font-size:12px; font-weight:600; color:var(--slate); }
+    .orbit-hint { font:600 12px var(--mono); color:var(--ink); }
+    .loading-note { font:600 13px/1.5 var(--mono); color:var(--ink); }
+    html.poster-dark { --slate:#CBD5E1; --ink:#F8FAFC; }
+    html.poster-dark .topbar, html.poster-dark .speed-badge, html.poster-dark .section-kicker, html.poster-dark .eyebrow { color:#F8FAFC !important; }
+    html.poster-dark .material-key, html.poster-dark .view-label, html.poster-dark .stage-controls-label, html.poster-dark .sim-label, html.poster-dark .section-tag, html.poster-dark .timecode { color:#E2E8F0 !important; }
+    html.poster-dark .render-note, html.poster-dark .section-marker, html.poster-dark .scale-note { background:rgba(13,21,18,.90) !important; border-color:rgba(255,255,255,.18) !important; color:#F8FAFC !important; }
+    html.poster-dark .render-note span { color:#CBD5E1 !important; opacity:1 !important; }
+    html.poster-dark .section-marker b { color:#FDB813 !important; }
+    html.poster-dark .scale-line { border-color:#CBD5E1 !important; }
+    html.poster-dark .axis text { fill:#CBD5E1 !important; }
+    html.poster-dark .axis path { stroke:#94A3B8 !important; }
+    html.poster-dark .pin-label { color:#FFFFFF !important; }
+    html.poster-dark .pin-label small { color:#E2E8F0 !important; }
   </style>
 </head>
 <body>

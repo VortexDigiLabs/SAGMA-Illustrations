@@ -1,3 +1,9 @@
+export interface MachineDiagram {
+  id: string;
+  title: string;
+  url: string;
+}
+
 export interface SagmaAvatar {
   id: "nadia" | "aisha" | "caleb" | "thabo";
   name: string;
@@ -10,7 +16,7 @@ export interface SagmaAvatar {
 
 const CLOUD_BASE = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto";
 
-export const DESTONER_CLOUDINARY_DIAGRAMS = [
+export const DESTONER_CLOUDINARY_DIAGRAMS: MachineDiagram[] = [
   {
     id: "w3-pg12",
     title: "Vibro Dry-Destoner Cutaway & Zones (W3 PG12)",
@@ -43,36 +49,52 @@ export const DESTONER_CLOUDINARY_DIAGRAMS = [
   },
 ];
 
-export const BUCKET_ELEVATOR_DIAGRAMS = [
+export const BUCKET_ELEVATOR_DIAGRAMS: MachineDiagram[] = [
   {
     id: "be-photoreal-labelled",
     title: "Bucket Elevator Photorealistic Labelled View",
     url: `${CLOUD_BASE},e_trim:10/Bucket_Elevator_-_Photorealistic_with_labeling_yfr7px`,
   },
+];
+
+export const CHAIN_CONVEYOR_DIAGRAMS: MachineDiagram[] = [
   {
-    id: "be-blueprint",
-    title: "Bucket Elevator Technical Specification Blueprint",
-    url: `${CLOUD_BASE}/Gemini_Generated_Image_nt9n6fnt9n6fnt9n_ouw3ye`,
+    id: "cc-cutaway-photo",
+    title: "Horizontal Chain Conveyor Cutaway (Diagram 90)",
+    url: `${CLOUD_BASE}/Chain_Conveyor_lezw9x`,
+  },
+];
+
+export const PURIFIER_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "pf-diagram-56",
+    title: "Diagram 56: Purifier Stock Flow (Throughs, Overtails & Aspiration)",
+    url: `${CLOUD_BASE}/W4_-_DIAGRAM_56_STOCK_FLOW_vlokff`,
   },
   {
-    id: "canva-labelled",
-    title: "SAGMA Canva Labelled Bucket Elevator Diagram (1 to 8)",
-    url: "/assets/bucket-elevator-diagrams/canva-bucket-elevator-labelled.png",
+    id: "pf-diagram-58",
+    title: "Diagram 58: Feed Unit Arrangement (Robinson VHM 11)",
+    url: `${CLOUD_BASE}/W4_-_DIAGRAM_58_-_FEED_UNIT_ARRANGEMENT_laeao7`,
   },
   {
-    id: "boot-cutaway",
-    title: "Boot, Inlet Hopper & Tensioning Pulley Cutaway",
-    url: "/assets/bucket-elevator-diagrams/boot-inlet-cutaway.png",
+    id: "pf-diagram-59",
+    title: "Diagram 59: Air Adjustment on a Two-Deck Purifier",
+    url: `${CLOUD_BASE}/W4_-_DIAGRAM_59_-_TWO_DECK_PURIFIER_p4evuk`,
   },
   {
-    id: "cad-view-1",
-    title: "Industrial Bucket Elevator CAD Assembly (View 1)",
-    url: "/assets/bucket-elevator-diagrams/cad-assembly-view-1.png",
+    id: "pf-diagram-62",
+    title: "Diagram 62: Semolina Purifier Section & 22-Part Key",
+    url: `${CLOUD_BASE}/DIAGRAM_62_SEMOLINA_PURIFIER_LONGITUDINAL_SECTION_oa4p7h`,
   },
   {
-    id: "cad-view-2",
-    title: "Industrial Bucket Elevator CAD Assembly (View 2)",
-    url: "/assets/bucket-elevator-diagrams/cad-assembly-view-2.png",
+    id: "pf-diagram-63-ext",
+    title: "Diagram 63: Buhler Puromat MQRF High-Capacity Exterior",
+    url: `${CLOUD_BASE}/W4_-_DIAGRAM_63_B%C3%BChler_Puromat_Type_MQRF_dkaasw`,
+  },
+  {
+    id: "pf-diagram-63-drive",
+    title: "Diagram 63: Buhler Puromat MQRF Twin Vibromotor Drive",
+    url: `${CLOUD_BASE}/W4_-_DIAGRAM_63_B%C3%BChler_Puromat_Type_MQRF_3_jyblap`,
   },
 ];
 
@@ -118,6 +140,10 @@ export const SAGMA_AVATARS: SagmaAvatar[] = [
       "Welcome to the mill! I'm Thabo. I'll walk you through Maize degerming, Conditioning, and Milling from intake to packing.",
   },
 ];
+
+export function getAvatarById(id?: SagmaAvatar["id"]): SagmaAvatar {
+  return SAGMA_AVATARS.find((a) => a.id === id) ?? SAGMA_AVATARS[0];
+}
 
 export function getAvatarForCategory(category?: string): SagmaAvatar {
   if (!category) return SAGMA_AVATARS[0];

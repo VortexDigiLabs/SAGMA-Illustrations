@@ -22,11 +22,11 @@ const BRIEFS: Record<string, InstructorBrief> = {
     whiteMaize:
       "Raw white maize arrives with cobs, dust, stones and tramp metal. We scalp, aspirate light chaff and destone by density, then dampen briefly so the hull toughens cleanly before degermination without saturating the endosperm.",
     wheat:
-      "Wheat intake removes straw, weed seeds and stones via combi-separators, indented cylinders and scourers. Controlled dampening and 18–24 h tempering toughen the bran coat while mellowing the endosperm for clean break release.",
+      "Wheat intake removes straw, weed seeds and stones via combi-separators, indented cylinders and scourers. Controlled dampening and 18 to 24 h tempering toughen the bran coat while mellowing the endosperm for clean break release.",
     both:
       "Every clean mill starts at intake: remove ferrous metal, lift light dust with negative-pressure aspiration, and separate stones by density. Condition moisture accurately so kernels mill cleanly without excessive bran powder.",
     studentCheck: "Verify moisture before AND after dampening; check aspirator air velocity each shift so chaff lifts without losing sound kernels.",
-    specimen: { label: "Cleaned Cream-White Maize & Wheat", sub: "11.5–15.5% tempered moisture", swatch: "radial-gradient(circle at 30% 30%, #FFFDF5 0%, #EDE3C8 55%, #C9B993 100%)" },
+    specimen: { label: "Cleaned Cream-White Maize & Wheat", sub: "11.5 to 15.5% tempered moisture", swatch: "radial-gradient(circle at 30% 30%, #FFFDF5 0%, #EDE3C8 55%, #C9B993 100%)" },
   },
   "Caleb Millstone": {
     name: "Caleb Millstone",
@@ -50,7 +50,7 @@ const BRIEFS: Record<string, InstructorBrief> = {
     wheat:
       "Gyratory plansifters classify ground wheat into coarse bran, semolina, middlings and patent flour. Purifiers combine oscillating sieves with upward air currents to lift bran-attached particles off clean semolina.",
     both:
-      "Sieve mesh selection and purifier air balance determine yield. Every fraction must route into its intended stream—listen for rhythm changes that warn of blinded cloths or worn sieve cleaners.",
+      "Sieve mesh selection and purifier air balance determine yield. Every fraction must route into its intended stream; listen for rhythm changes that warn of blinded cloths or worn sieve cleaners.",
     studentCheck: "Inspect sieve cleaners and check tail-over streams for sound endosperm loss or bran specks crossing into clean flour.",
     specimen: { label: "Sifted Meal & Purified Middlings", sub: "Multi-aperture mesh grading", swatch: "radial-gradient(circle at 30% 30%, #FDFCF8 0%, #EFEAD8 65%, #D5C9A8 100%)" },
   },
@@ -112,22 +112,22 @@ export default function GrainFlowWorkbench({
   };
 
   return (
-    <section id="stages" className="border-b border-[#D8D2C5] bg-[#F6F3EC] py-7 text-[#1C342B]">
-      <div className="mx-auto max-w-7xl space-y-5 px-3 sm:px-5">
-        {/* ─── Top Bar: Title + Grain Focus Toggle + Flow Speed Controls ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <section id="stages" className="border-b border-[#DCD6C8] bg-[#F7F5F0] py-10 text-[#17231E]">
+      <div className="mx-auto max-w-7xl space-y-6 px-3 sm:px-5">
+        {/* Top Bar: Title + Grain Focus Toggle */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8A6820]">
-              SAGMA Interactive Grain-Flow Workbench
+            <p className="text-xs font-semibold text-[#43534C]">
+              Interactive grain-flow workbench
             </p>
-            <h2 className="text-base font-extrabold uppercase tracking-wide text-[#00382B] sm:text-lg">
-              Milling Process Stage Navigator
+            <h2 className="font-display text-2xl font-bold text-[#00382B] sm:text-3xl">
+              Milling process stage navigator
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {/* Grain Focus Toggle */}
-            <div className="inline-flex items-center rounded-full border border-[#D4C9B4] bg-[#ECE6D8] p-0.5 text-xs font-bold" role="group" aria-label="Grain focus">
+            <div className="inline-flex items-center rounded-full border border-[#DCD6C8] bg-[#EFECE4] p-0.5 text-xs font-bold" role="group" aria-label="Grain focus">
               {([
                 ["maize", "White Maize"],
                 ["wheat", "Wheat"],
@@ -139,8 +139,8 @@ export default function GrainFlowWorkbench({
                   onClick={() => onChangeGrainFocus(k)}
                   aria-pressed={grainFocus === k}
                   data-testid={`grain-${k}`}
-                  className={`rounded-full px-3 py-1 transition ${
-                    grainFocus === k ? "bg-[#00382B] text-[#FDFEFE] shadow-sm" : "text-[#1C342B]/80 hover:text-[#00382B]"
+                  className={`rounded-full px-3.5 py-1.5 transition ${
+                    grainFocus === k ? "bg-[#00382B] text-white shadow-sm" : "text-[#43534C] hover:text-[#00382B]"
                   }`}
                 >
                   {label}
@@ -152,15 +152,15 @@ export default function GrainFlowWorkbench({
               type="button"
               onClick={onResetAll}
               data-testid="reset-stages"
-              className="rounded-full border border-[#C8BEA8] bg-white px-3 py-1 text-xs font-bold text-[#00382B] hover:border-[#00382B]"
+              className="rounded-full border border-[#DCD6C8] bg-white px-4 py-1.5 text-xs font-bold text-[#00382B] hover:border-[#00382B]"
             >
               Show all {MACHINES.length}
             </button>
           </div>
         </div>
 
-        {/* ─── Tactile 5-Stage Glass-Hopper Matrix + Live Grain Conduit ─── */}
-        <div className="ticks rounded-lg border border-[#D4C9B4] bg-[#FDFBF7] p-3.5 shadow-sm">
+        {/* 5-Stage Navigator */}
+        <div className="rounded-xl border border-[#DCD6C8] bg-white p-4 shadow-xs">
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {STAGES.map((s, idx) => {
               const on = stage === s.id;
@@ -175,27 +175,27 @@ export default function GrainFlowWorkbench({
                     }}
                     aria-pressed={on}
                     data-testid={`stage-${s.id}`}
-                    className={`group flex w-full flex-col rounded-md border-2 p-3 text-left transition ${
+                    className={`group flex w-full flex-col rounded-lg border p-3.5 text-left transition ${
                       on
-                        ? "border-[#B88A2E] bg-[#00382B] text-[#FDFEFE] shadow-md"
-                        : "border-[#DDD6C7] bg-[#F7F4EC] text-[#1C342B] hover:border-[#B88A2E]/70 hover:bg-white"
+                        ? "border-[#00382B] bg-[#00382B] text-white shadow-sm"
+                        : "border-[#DCD6C8] bg-[#F7F5F0] text-[#17231E] hover:border-[#00382B]/50 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${on ? "text-[#FDB813]" : "text-[#8A6820]"}`}>
-                        0{idx + 1} · STAGE
+                      <span className={`text-xs font-bold tabular-nums ${on ? "text-[#FDB813]" : "text-[#43534C]"}`}>
+                        0{idx + 1} · Stage
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
-                          on ? "bg-[#FDB813] text-[#00382B]" : "bg-[#00382B] text-[#FDFEFE]"
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
+                          on ? "bg-[#FDB813] text-[#00382B]" : "bg-[#00382B] text-white"
                         }`}
                       >
                         {cnt}
                       </span>
                     </div>
-                    <span className="mt-1.5 text-[13px] font-extrabold leading-snug">{s.label}</span>
-                    {/* Mini glass-hopper grain level bar */}
-                    <div className={`mt-2.5 h-2 w-full overflow-hidden rounded-full border ${on ? "border-white/20 bg-black/25" : "border-[#D4C9B4] bg-[#E8E2D4]"}`}>
+                    <span className="font-display mt-2 text-[15px] font-bold leading-snug">{s.label}</span>
+                    {/* Mini grain level bar */}
+                    <div className={`mt-3 h-2 w-full overflow-hidden rounded-full border ${on ? "border-white/20 bg-black/25" : "border-[#DCD6C8] bg-[#EFECE4]"}`}>
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
@@ -215,29 +215,29 @@ export default function GrainFlowWorkbench({
             })}
           </ol>
 
-          <p className="mt-2.5 text-center font-mono text-[11px] font-bold uppercase tracking-wider text-[#00382B] tabular-nums" data-testid="stage-status">
-            Process Stage: {activeStageLabel}
+          <p className="mt-3 text-center text-xs font-semibold text-[#43534C] tabular-nums" data-testid="stage-status">
+            Process stage: <span className="font-bold text-[#00382B]">{activeStageLabel}</span>
           </p>
         </div>
 
-        {/* ─── Instructor Lab Guides & Student Explanation Morph Panel ─── */}
-        <div id="instructors" className="rounded-lg border border-[#D4C9B4] bg-[#FDFBF7] p-3.5 shadow-sm">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        {/* Instructor Lab Guides & Module Explainer */}
+        <div id="instructors" className="rounded-xl border border-[#DCD6C8] bg-white p-4 shadow-xs sm:p-5">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8A6820]">
-                Official SAGMA Curriculum Guides
+              <p className="text-xs font-semibold text-[#43534C]">
+                Official SAGMA curriculum guides
               </p>
-              <h2 className="text-base font-extrabold uppercase tracking-wide text-[#00382B]">
-                Instructor Lab Guides &amp; Module Explainer
+              <h2 className="font-display text-xl font-bold text-[#00382B] sm:text-2xl">
+                Instructor lab guides
               </h2>
             </div>
-            <span className="font-mono text-[11px] font-semibold text-[#5A6B63]">
-              Select an instructor to visualise their milling module
+            <span className="text-xs font-medium text-[#43534C]">
+              Select an instructor to view their milling module
             </span>
           </div>
 
           {/* 4 Official Avatar Selector Tabs */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {INSTRUCTORS.map((p) => {
               const selected = activeInst.name === p.name;
               const filtering = instructor === p.name;
@@ -248,24 +248,24 @@ export default function GrainFlowWorkbench({
                   data-testid={`instructor-${p.name.split(" ")[0].toLowerCase()}`}
                   aria-pressed={selected}
                   onClick={() => handleGuideClick(p.name)}
-                  className={`flex items-center gap-3 rounded-md border-2 p-2.5 text-left transition ${
+                  className={`flex items-center gap-3 rounded-lg border p-3 text-left transition ${
                     selected
-                      ? "border-[#B88A2E] bg-[#00382B] text-[#FDFEFE] shadow-md"
-                      : "border-[#DDD6C7] bg-[#F6F3EC] text-[#1C342B] hover:border-[#B88A2E]/60 hover:bg-white"
+                      ? "border-[#00382B] bg-[#00382B] text-white shadow-sm"
+                      : "border-[#DCD6C8] bg-[#F7F5F0] text-[#17231E] hover:border-[#00382B]/50 hover:bg-white"
                   }`}
                 >
                   <img
                     src={p.img}
                     alt={p.name}
                     className={`h-12 w-12 shrink-0 rounded-full border-2 bg-white object-cover object-top ${
-                      selected ? "border-[#FDB813]" : "border-[#C8BEA8]"
+                      selected ? "border-[#FDB813]" : "border-[#DCD6C8]"
                     }`}
                   />
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-extrabold">{p.name}</span>
-                    <span className={`block truncate text-[11px] ${selected ? "text-[#E2E8F0]" : "text-[#475569]"}`}>{p.role}</span>
-                    <span className={`block truncate font-mono text-[10px] font-bold ${selected ? "text-[#FDB813]" : "text-[#0b7a63]"}`}>
-                      {filtering ? "● Filtering Grid" : p.discipline}
+                    <span className="block truncate text-sm font-bold">{p.name}</span>
+                    <span className={`block truncate text-xs ${selected ? "text-white/80" : "text-[#43534C]"}`}>{p.role}</span>
+                    <span className={`block truncate text-xs font-semibold ${selected ? "text-[#FDB813]" : "text-[#00382B]"}`}>
+                      {filtering ? "Filtering grid" : p.discipline}
                     </span>
                   </span>
                 </button>
@@ -276,56 +276,53 @@ export default function GrainFlowWorkbench({
           {/* Morphing Explanation Panel */}
           <div
             key={`${activeInst.name}-${grainFocus}`}
-            className="animate-fade-in mt-3 grid gap-3 rounded-md border border-[#C8BEA8] bg-[#F7F4EC] p-3.5 md:grid-cols-[auto_1fr_auto]"
+            className="animate-fade-in mt-4 grid gap-4 rounded-lg border border-[#DCD6C8] bg-[#F7F5F0] p-4 md:grid-cols-[auto_1fr_auto]"
             data-testid="instructor-morph-panel"
           >
             <div className="flex items-center gap-3 md:flex-col md:items-start">
               <img
                 src={activeInst.img}
                 alt={activeInst.name}
-                className="h-20 w-20 rounded-md border-2 border-[#B88A2E] bg-white object-cover object-top shadow-sm"
+                className="h-20 w-20 rounded-lg border border-[#DCD6C8] bg-white object-cover object-top"
               />
               <div>
-                <span className="inline-block rounded bg-[#00382B] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#FDB813]">
-                  {brief.code}
-                </span>
-                <p className="mt-1 text-sm font-extrabold text-[#00382B]">{activeInst.name}</p>
-                <p className="text-[11px] font-semibold text-[#5A6B63]">{brief.focusLabel}</p>
+                <p className="text-sm font-bold text-[#00382B]">{activeInst.name}</p>
+                <p className="text-xs font-medium text-[#43534C]">{brief.focusLabel}</p>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-2.5">
+            <div className="flex flex-col justify-between gap-3">
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8A6820]">
-                  Module Brief · {grainFocus === "maize" ? "White Maize Focus" : grainFocus === "wheat" ? "Wheat Focus" : "White Maize & Wheat"}
+                <p className="text-xs font-bold text-[#00382B]">
+                  Module brief ({grainFocus === "maize" ? "White Maize" : grainFocus === "wheat" ? "Wheat" : "White Maize & Wheat"})
                 </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#1E293B]">{explanationText}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#17231E]">{explanationText}</p>
               </div>
-              <div className="rounded border-l-3 border-[#B88A2E] bg-white px-3 py-2 text-[12px] text-[#1C342B] shadow-2xs">
-                <span className="font-bold text-[#00382B]">Student Check: </span>
+              <div className="rounded-md border-l-4 border-[#FDB813] bg-white px-3.5 py-2.5 text-[13px] text-[#17231E]">
+                <span className="font-bold text-[#00382B]">Student check: </span>
                 {brief.studentCheck}
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-2.5 border-t border-[#D8D2C5] pt-2.5 md:w-52 md:border-l md:border-t-0 md:pl-3 md:pt-0">
-              <div className="flex items-center gap-2.5 rounded border border-[#D4C9B4] bg-white p-2">
+            <div className="flex flex-col justify-between gap-3 border-t border-[#DCD6C8] pt-3 md:w-56 md:border-l md:border-t-0 md:pl-4 md:pt-0">
+              <div className="flex items-center gap-3 rounded-md border border-[#DCD6C8] bg-white p-2.5">
                 <span
-                  className="h-10 w-10 shrink-0 rounded-full border border-[#B88A2E]/60 shadow-inner"
+                  className="h-10 w-10 shrink-0 rounded-full border border-[#DCD6C8] shadow-inner"
                   style={{ background: brief.specimen.swatch }}
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-extrabold leading-tight text-[#00382B]">{brief.specimen.label}</p>
-                  <p className="font-mono text-[10px] text-[#5A6B63]">{brief.specimen.sub}</p>
+                  <p className="text-xs font-bold leading-tight text-[#00382B]">{brief.specimen.label}</p>
+                  <p className="mt-0.5 text-xs text-[#43534C]">{brief.specimen.sub}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onViewRelatedUnits(activeInst.name)}
                 data-testid="view-related-units"
-                className="w-full rounded-full bg-[#00382B] px-3 py-2 text-xs font-bold text-[#FDB813] transition hover:bg-[#014a39] tabular-nums"
+                className="w-full rounded-full bg-[#00382B] px-4 py-2.5 text-xs font-bold text-[#FDB813] transition hover:bg-[#00241B] tabular-nums"
               >
-                View Related Units ({relatedCount}) →
+                View {relatedCount} units
               </button>
             </div>
           </div>
