@@ -187,11 +187,11 @@ export const MACHINES: PortalMachine[] = (Object.keys(ROWS) as StageId[]).flatMa
   })
 );
 
-// Dry Destoner keeps its full interactive technical illustration + Canva labelled diagram
+// Dry Destoner keeps its full interactive technical illustration + Cloudinary blueprint & studio render
 const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
 ds.name = "Buhler Dry Destoner DS-300";
-ds.image = "/assets/destoner-mill-hero.jpg";
-ds.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Canva_W3_PG12_Vibro_Dry_Destoner_s8rvd0";
+ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_b1jjewb1jjewb1jj_i6ub24";
+ds.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_yx91jlyx91jlyx91_xu3hxl";
 ds.interactive = "destoner";
 ds.hotspots = [
   { n: "01", name: "Product Inlet & Airlock Gate", fn: "Balanced feed gate builds a grain seal to prevent pirate air.", x: 46, y: 18 },
@@ -201,11 +201,11 @@ ds.hotspots = [
   { n: "05", name: "Pinch-Tube Outlets (Grain B / Stones C)", fn: "Flexible rubber pinch tubes discharge clean grain downhill and stones uphill.", x: 24, y: 76 },
 ];
 
-// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Canva labelled diagram
+// Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Cloudinary labelled image & blueprint
 const be = MACHINES.find((m) => m.code === "SAGMA-BE-150")!;
 be.name = "Industrial Bucket Elevator BE-150";
-be.image = "/assets/bucket-elevator-diagrams/cad-assembly-view-1.png";
-be.blueprintImage = "/assets/bucket-elevator-diagrams/canva-bucket-elevator-labelled.png";
+be.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/e_trim:10,f_auto,q_auto/Bucket_Elevator_-_Photorealistic_with_labeling_yfr7px";
+be.blueprintImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_nt9n6fnt9n6fnt9n_ouw3ye";
 be.interactive = "bucket-elevator";
 be.hotspots = [
   { n: "01", name: "Elevator Head & Drive Pulley", fn: "3-section split head with cambered drive pulley and 6.0 kW geared motor.", x: 28, y: 20 },

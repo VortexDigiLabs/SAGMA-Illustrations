@@ -383,17 +383,18 @@ function MachineInspectorModal({
             </div>
             <div className="relative mx-auto aspect-[200/140] w-full max-w-[520px] p-3 pt-12">
               {mode === "illustration" && machine.image ? (
-                <img src={machine.image} alt={machine.name} className="h-full w-full rounded object-cover" />
+                <img src={machine.image} alt={machine.name} className="h-full w-full rounded bg-[#F5F3EE] object-contain" />
               ) : mode === "blueprint" && machine.blueprintImage ? (
                 <img
                   src={machine.blueprintImage}
-                  alt={`${machine.name} labelled Canva technical diagram`}
-                  className="h-full w-full rounded bg-[#F5F3EE] object-contain p-1"
+                  alt={`${machine.name} technical blueprint`}
+                  className="h-full w-full rounded bg-[#00241b] object-contain p-1"
                 />
               ) : (
                 <MachineArt kind={machine.art} mode={mode} className="h-full w-full" />
               )}
-              {!(mode === "blueprint" && machine.blueprintImage) &&
+              {!(mode === "illustration" && machine.image) &&
+                !(mode === "blueprint" && machine.blueprintImage) &&
                 machine.hotspots.map((h) => (
                   <button key={h.n} onMouseEnter={() => setHot(h.n)} onFocus={() => setHot(h.n)} onClick={() => setHot(h.n)} data-testid={`pin-${h.n}`}
                     style={{ left: `${h.x}%`, top: `${h.y}%` }} aria-label={`${h.n} ${h.name}`}
