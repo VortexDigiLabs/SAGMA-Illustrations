@@ -98,6 +98,24 @@ export const PURIFIER_DIAGRAMS: MachineDiagram[] = [
   },
 ];
 
+export const SCREW_CONVEYOR_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "wc-diagram-71-annotated",
+    title: "Diagram 71: Trough Screw Conveyor Cutaway & 5 Construction Units",
+    url: `${CLOUD_BASE},e_trim:10/DIAGRAM_71_oy6ic7`,
+  },
+  {
+    id: "wc-diagram-71a-hand",
+    title: "Diagram 71(a): Right-Hand vs Left-Hand Screw Configuration",
+    url: `${CLOUD_BASE},e_trim:10/DIAGRAM_71_a_fbyhka`,
+  },
+  {
+    id: "wc-diagram-71a-blades",
+    title: "Diagram 71(a): Full Flight, Crescent Segment & Paddle Element Screws",
+    url: `${CLOUD_BASE},e_trim:10/DIAGRAM_71_a_3_bxreaq`,
+  },
+];
+
 export const SAGMA_AVATARS: SagmaAvatar[] = [
   {
     id: "nadia",

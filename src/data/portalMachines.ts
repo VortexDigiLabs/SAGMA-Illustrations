@@ -3,6 +3,7 @@ import {
   CHAIN_CONVEYOR_DIAGRAMS,
   DESTONER_CLOUDINARY_DIAGRAMS,
   PURIFIER_DIAGRAMS,
+  SCREW_CONVEYOR_DIAGRAMS,
   type MachineDiagram,
   type SagmaAvatar,
 } from "./avatars";
@@ -69,6 +70,7 @@ const ROWS: Record<StageId, Row[]> = {
     ["IP", "100", "Intake Pit Grid", "hopper", "Both", false, "60 t/h | Grated Receiving Pit", "receiving grain from road and rail tippers"],
     ["BE", "150", "Bucket Elevator", "box", "Both", true, "80 t/h | 32 m Lift", "lifting grain vertically between floors"],
     ["CC", "200", "Chain Conveyor", "conveyor", "Both", true, "100 t/h | Enclosed Trough", "horizontal transport of bulk grain"],
+    ["WC", "210", "Worm / Screw Conveyor", "conveyor", "Both", true, "Horizontal & Incline | Mixing & Conveying", "conveying and mixing bulk grain horizontally with a rotating helical screw", true],
     ["MS", "120", "Magnetic Separator", "cylinder", "Both", false, "Rare-earth Drum | 40 t/h", "removing tramp iron and ferrous metal"],
     ["AS", "210", "Aspirator", "cyclone", "Both", true, "Light Impurity Extraction", "lifting dust, chaff and light impurities with air", true],
     ["DS", "300", "Dry Destoner", "sifter", "Both", true, "Vibro Deck | 12 t/h", "separating stones from grain by density"],
@@ -286,6 +288,32 @@ pf.hotspots = [
   { n: "05", name: "Throughs Hopper & Overtails Box", fn: "Sawtooth 16-flap reciprocating throughs channel (pure endosperm) and tail-end 3-deck overtails discharge box.", x: 78, y: 74 },
 ];
 pf.instructorTip = "Check sieve covers daily for holes, patches, slack tension and correct fine-to-coarse head-to-tail order, and inspect brush guide rails and reversing knockers so apertures never blind.";
+
+// Worm / Screw Conveyor (EP-05) interactive 3D technical poster + Diagram 71
+const wc = MACHINES.find((m) => m.code === "SAGMA-WC-210")!;
+wc.name = "Worm / Screw Conveyor WC-210 (Auger)";
+wc.shortSpec = "Full Flight, Crescent & Paddle | Diagram 71";
+wc.description = "Transports bulk wheat, white maize, meal, and conditioning stock horizontally or on an incline while turning over and mixing material inside a bolted sheet-steel trough.";
+wc.technicalSpecs = {
+  "Construction Units": "Trough, screw shaft/flights, bearings, drive, safety devices",
+  "Blade Types": "Full flight (convey), crescent & paddle (mix + convey)",
+  "Conveying Direction": "Set by shaft rotation and left/right-hand flight config",
+  "Damping Worm Spec": "Min. 6 m stainless trough; Simon-Technovator 20 deg, 22 paddles",
+  "Safety Rule": "Local isolator switch; never step on lids; timber cane for chokes",
+};
+wc.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto,e_trim:10/DIAGRAM_71_2_lgdsz1";
+wc.posterUrl = "/interactive-poster/screw-conveyor/index.html";
+wc.posterTitle = "Worm / Screw Conveyor (Diagram 71)";
+wc.avatarId = "caleb";
+wc.diagrams = SCREW_CONVEYOR_DIAGRAMS;
+wc.hotspots = [
+  { n: "01", name: "Bolted Sheet-Steel Trough & Cover", fn: "Sectional half-round steel trough with sealed removable cover, top inlet, and bottom slide-valve outlet.", x: 24, y: 66 },
+  { n: "02", name: "Tubular Shaft, Crescent & Full Flights", fn: "Central tubular shaft combining crescent mixing blades (with screwed stems and lock nuts) and full conveying flights.", x: 54, y: 52 },
+  { n: "03", name: "End & Intermediate Hanger Bearings", fn: "Flanged end-plate bearings with grease nipples plus an intermediate hanger bearing between trough sections.", x: 42, y: 34 },
+  { n: "04", name: "Drive Shaft & Geared Motor", fn: "Discharge-end drive shaft and geared transmission turning the screw at controlled speed.", x: 88, y: 50 },
+  { n: "05", name: "Safety End Switches & Local Isolator", fn: "Overflow end switches on the trough cover/outlet plus a local isolator switch beside the drive.", x: 74, y: 26 },
+];
+wc.instructorTip = "Always lock out the local isolator switch before opening the trough, never walk on covers, clear chokes only with a timber cane, and watch for razor-sharp worn blade edges.";
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];
