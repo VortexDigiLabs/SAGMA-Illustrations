@@ -19,6 +19,7 @@ export default function MachinePosterModal({
   const [theme, setTheme] = useState<"light" | "dark">(() =>
     localStorage.getItem("sagma-poster-theme") === "dark" ? "dark" : "light"
   );
+  const [posterExpanded, setPosterExpanded] = useState(false);
   const ref = useRef<HTMLIFrameElement | null>(null);
   const avatar = getAvatarById(machine.avatarId);
   const title = machine.posterTitle ?? machine.name;
@@ -29,10 +30,17 @@ export default function MachinePosterModal({
   }, [theme]);
 
   useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === "sagma-poster-expanded") {
+        setPosterExpanded(Boolean(event.data.expanded));
+      }
+    };
+    window.addEventListener("message", onMessage);
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", k);
     document.body.style.overflow = "hidden";
     return () => {
+      window.removeEventListener("message", onMessage);
       window.removeEventListener("keydown", k);
       document.body.style.overflow = "";
     };
@@ -104,7 +112,7 @@ export default function MachinePosterModal({
             onLoad={() =>
               ref.current?.contentWindow?.postMessage({ type: "sagma-poster-theme", theme }, "*")
             }
-            className={`h-[80vh] w-full border-0 ${theme === "dark" ? "bg-[#0d1512]" : "bg-[#f5f3ee]"}`}
+            className={`w-full border-0 transition-[height] duration-300 ease-out ${posterExpanded ? "h-[90vh] min-h-[660px]" : "h-[84vh] min-h-[600px]"} ${theme === "dark" ? "bg-[#0d1512]" : "bg-[#f5f3ee]"}`}
           />
         ) : (
           <div className={`grid gap-4 bg-[#F7F5F0] p-4 ${diagrams.length === 1 ? "mx-auto max-w-3xl grid-cols-1" : diagrams.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
