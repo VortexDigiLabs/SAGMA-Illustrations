@@ -207,6 +207,14 @@ export const MACHINES: PortalMachine[] = (Object.keys(ROWS) as StageId[]).flatMa
 // Dry Destoner keeps its full interactive technical illustration + Cloudinary photoreal
 const ds = MACHINES.find((m) => m.code === "SAGMA-DS-300")!;
 ds.name = "Buhler Dry Destoner DS-300";
+ds.shortSpec = "MTSD-120/120 | 12 to 22 t/h Wheat | 9 to 16.5 t/h Maize";
+ds.technicalSpecs = {
+  "Capacity (Soft Wheat)": "12 to 22 t/h (Durum: 8 to 14.5 t/h)",
+  "Capacity (White Maize)": "9 to 16.5 t/h (MTSD-120/120)",
+  "Aspiration & Pressure": "130 m³/min at 12 mbar negative pressure",
+  "Vibromotor Drive": "2 × 0.3 kW counter-rotating (600 kg net)",
+  "Dimensions": "1600 × 1540 × 1805 mm (120 × 120 cm deck)",
+};
 ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_j49rfqj49rfqj49r_uomvap";
 ds.posterUrl = "/interactive-poster/index.html";
 ds.posterTitle = "Buhler Dry Destoner / Vibrostoner";
@@ -223,6 +231,14 @@ ds.hotspots = [
 // Industrial Bucket Elevator (EP-02) interactive 3D technical poster + Cloudinary photoreal image
 const be = MACHINES.find((m) => m.code === "SAGMA-BE-150")!;
 be.name = "Industrial Bucket Elevator BE-150";
+be.shortSpec = "LBEB 400/225 | 80 t/h at 2.4 m/s | 55 m Max Lift";
+be.technicalSpecs = {
+  "Throughput (LBEB 400/225)": "80 t/h at 2.4 m/s (67 to 100 t/h range)",
+  "Belt & Pulley": "200 mm DIN 22104 (400/630 N/mm) / 500 mm pulley",
+  "Buckets & Spacing": "8.5 buckets/m (EU deep buckets)",
+  "Max Lift & Drive": "Up to 55 m height / 15 kW max geared motor",
+  "Safety Suite": "Speed guard, XY 81 misalignment, explosion relief",
+};
 be.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_4omhm04omhm04omh_krgxmr";
 be.posterUrl = "/interactive-poster/bucket-elevator/index.html";
 be.posterTitle = "Industrial Bucket Elevator";
@@ -239,14 +255,14 @@ be.hotspots = [
 // Horizontal Chain Conveyor (EP-03) interactive 3D technical poster + Diagram 90
 const cc = MACHINES.find((m) => m.code === "SAGMA-CC-200")!;
 cc.name = "Horizontal Chain Conveyor CC-200";
-cc.shortSpec = "En Masse | Minimum Breakage";
+cc.shortSpec = "En Masse | RFKG up to 1 200 t/h | 150 m Max";
 cc.description = "Transports bulk wheat and white maize horizontally as a solid en-masse bed with minimum breakage. Stock falls through the top slack chain onto the trough floor and slides to the discharge outlet.";
 cc.technicalSpecs = {
-  "Conveying Principle": "En-masse solid bed (bottom tight side)",
-  "Chain Profile": "Hardened horizontal T-flights (Diagram 90a)",
-  "Series Margin": "+5% extra capacity per downstream unit",
-  "Grain Type": "White Maize & Wheat",
-  "Safety Rule": "Isolate before work; clear chokes with timber cane",
+  "Conveying Principle": "En-masse solid bed (bottom tight side, +5% series margin)",
+  "RFKG Industrial Range": "Up to 1 200 t/h | Up to 150 m | Max 15 deg incline",
+  "Chain & Casing": "Drop-forged 90(a) T-flights / up to 1 000 mm trough",
+  "Maintenance & Wear": "Bolted-segment sprockets + replaceable bottom liner",
+  "Safety & Sensors": "Zero-speed detector, backup sensor, timber cane for chokes",
 };
 cc.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Chain_Conveyor_Hero_img_zyu6i6";
 cc.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/W4_DIAGRAM_90_-_Horizontal_chain_conveyors_6_pqakkz";
@@ -266,13 +282,13 @@ cc.instructorTip = "Never walk on the conveyor casing or place a hand inside a r
 // Semolina Purifier (EP-04) interactive 3D technical poster + 6 Cloudinary diagrams
 const pf = MACHINES.find((m) => m.code === "SAGMA-PF-305")!;
 pf.name = "Semolina Purifier PF-305 (Puromat MQRF)";
-pf.shortSpec = "3 Decks | 460 mm Width | 16 Air Gates";
+pf.shortSpec = "MQRF-46/200 | 3 Decks | 2 × 0.18 kW | 970 kg";
 pf.description = "Separates loose bran, beeswing and composite particles from pure wheat semolina or white maize grits using oscillating sieve decks and controlled upward aspiration air currents before the reduction rolls.";
 pf.technicalSpecs = {
-  "Sieve Decks": "3 stacked decks (460 mm net width, 4 frames/deck)",
-  "Drive Unit": "Twin counter-rotating vibromotors at 7 deg (no lube)",
+  "Sieve Decks (MQRF-46/200)": "3 stacked decks (2 × 460 mm net width, slide-out drawers)",
+  "Drive & Stroke": "2 × 0.18 kW vibromotors at 590 rpm, 7 deg, 0 to 9 mm stroke",
   "Aspiration Control": "16 section air gates + 1 main throttle per half",
-  "Stratification": "6 fluidised layers (bran top, pure endosperm bottom)",
+  "Dimensions & Weight": "2750 × 1290 × 1290 mm / 970 kg net",
   "Grain Type": "Wheat Semolina & White Maize Grits",
 };
 pf.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Hero_Img_gu3i67";
@@ -292,14 +308,14 @@ pf.instructorTip = "Check sieve covers daily for holes, patches, slack tension a
 // Worm / Screw Conveyor (EP-05) interactive 3D technical poster + Diagram 71
 const wc = MACHINES.find((m) => m.code === "SAGMA-WC-210")!;
 wc.name = "Worm / Screw Conveyor WC-210 (Auger)";
-wc.shortSpec = "Full Flight, Crescent & Paddle | Diagram 71";
+wc.shortSpec = "NFAT up to 60 t/h | 200 to 400 mm | Diagram 71";
 wc.description = "Transports bulk wheat, white maize, meal, and conditioning stock horizontally or on an incline while turning over and mixing material inside a bolted sheet-steel trough.";
 wc.technicalSpecs = {
-  "Construction Units": "Trough, screw shaft/flights, bearings, drive, safety devices",
+  "NFAT Industrial Range": "Up to 60 t/h (wheat) | 200 to 400 mm screw | Up to 40 m / 15 deg",
   "Blade Types": "Full flight (convey), crescent & paddle (mix + convey)",
-  "Conveying Direction": "Set by shaft rotation and left/right-hand flight config",
   "Damping Worm Spec": "Min. 6 m stainless trough; Simon-Technovator 20 deg, 22 paddles",
-  "Safety Rule": "Local isolator switch; never step on lids; timber cane for chokes",
+  "Trough & Access": "Removable sealed cover + optional hinged bottom cleanout gate",
+  "Safety & Sensors": "Speed detector, overflow gate, level probe, local isolator",
 };
 wc.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto,e_trim:10/DIAGRAM_71_2_lgdsz1";
 wc.posterUrl = "/interactive-poster/screw-conveyor/index.html";

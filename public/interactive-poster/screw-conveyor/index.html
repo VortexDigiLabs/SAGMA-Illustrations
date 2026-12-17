@@ -271,12 +271,12 @@
         </div>
       </div>
       <div class="metrics">
-        <div class="metric active-feed" id="feed-metric"><span class="metric-label">Active stock</span><div class="metric-value" id="feed-value">Soft Wheat</div><span class="metric-note" id="feed-note">Conveying &amp; turnover mixing</span></div>
-        <div class="metric"><span class="metric-label">Construction</span><div class="metric-value">5<span class="unit">units</span></div><span class="metric-note">Trough, screw, bearings, drive, safety</span></div>
+        <div class="metric active-feed" id="feed-metric"><span class="metric-label">Active stock</span><div class="metric-value" id="feed-value">Soft Wheat</div><span class="metric-note" id="feed-note">Up to 60 t/h NFAT capacity</span></div>
+        <div class="metric"><span class="metric-label">Screw diameter</span><div class="metric-value">200-400<span class="unit">mm</span></div><span class="metric-note">Up to 40 m / max 15 deg incline</span></div>
         <div class="metric"><span class="metric-label">Blade types</span><div class="metric-value">3<span class="unit">profiles</span></div><span class="metric-note">Full flight, crescent, paddle</span></div>
         <div class="metric"><span class="metric-label">Damping worm</span><div class="metric-value">6+<span class="unit">m</span></div><span class="metric-note">Stainless / slight upward incline</span></div>
         <div class="metric"><span class="metric-label">Tempering mixer</span><div class="metric-value">20<span class="unit">deg</span></div><span class="metric-note">22 paddles / 7% moisture pick-up</span></div>
-        <div class="metric"><span class="metric-label">Safety protocol</span><div class="metric-value">Isolate</div><span class="metric-note">Local switch / timber cane only</span></div>
+        <div class="metric"><span class="metric-label">Safety &amp; sensors</span><div class="metric-value">Isolate</div><span class="metric-note">Speed guard, overflow, level probe</span></div>
       </div>
     </section>
 
@@ -292,7 +292,7 @@
     </section>
 
     <footer class="footer">
-      <p class="footer-notes m-0">Educational 3D cutaway modelled from SAGMA Mze 4 Diagram 71 (p. 180), Mze 2 Diagram 14, and Wht 4 Diagram 91. Module texts specify 6 m+ stainless damping worms and 20-deg Simon-Technovator mixers without fixed general t/h or kW ratings. Lock out the local isolator before opening; never walk on lids; use a timber cane for chokes.</p>
+      <p class="footer-notes m-0">Educational 3D cutaway modelled from Buhler NFAT Trough Screw Conveyor (up to 60 t/h wheat, 200 to 400 mm screw, up to 40 m, max 15 deg incline, speed detector, overflow gate, level probe), SAGMA Mze 4 Diagram 71, Mze 2 Diagram 14, and Wht 4 Diagram 91. Lock out the local isolator before opening; never walk on lids; use a timber cane for chokes.</p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 005</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -545,11 +545,13 @@
       // Top-left feed inlet hopper
       box(.68, .48, .68, mat.steel, troughAssembly, -2.85, 2.08, 0);
       box(.80, .06, .80, mat.frame, troughAssembly, -2.85, 2.34, 0);
-      // Bottom-right discharge outlet chute + sliding slide valve gate
+      // Bottom-right discharge outlet chute + sliding slide valve gate + hinged bottom cleanout gate
       const outChute = addMesh(new THREE.CylinderGeometry(.32, .22, .58, 4), mat.steel, troughAssembly, 2.45, .52, 0);
       outChute.rotation.y = Math.PI / 4;
       box(.66, .04, .66, mat.gold, troughAssembly, 2.45, .74, .06); // Slide valve plate
       box(.06, .04, .28, mat.frame, troughAssembly, 2.45, .74, .46); // Slide valve pull handle
+      box(.84, .06, .66, mat.steel, troughAssembly, 0.55, .69, 0); // Hinged bottom cleanout gate
+      for (const lx of [0.22, 0.88]) box(.06, .05, .12, mat.gold, troughAssembly, lx, .68, .35);
 
       // 2. SCREW (CENTRAL TUBULAR SHAFT + CRESCENT MIXING BLADES + FULL HELICAL FLIGHTS)
       const mainShaft = cyl(.11, .11, 7.65, mat.steel, screwRotor, 0, 0, 0, 24);
@@ -608,6 +610,9 @@
         eb.rotation.z = Math.PI / 2;
         cyl(.03, .03, .08, mat.gold, bearingAssembly, ex + (ex < 0 ? -.14 : .14), 1.50, 0, 10);
       }
+      // Tail-end inductive speed detector probe on left non-drive bearing shaft (-X)
+      const tailSpd = cyl(.042, .042, .16, mat.gold, bearingAssembly, -3.76, 1.25, 0, 16); tailSpd.rotation.z = Math.PI / 2;
+      box(.12, .14, .14, mat.frame, bearingAssembly, -3.72, 1.38, 0);
       // Intermediate hanger bearing between crescent & full-flight sections (x = -0.42)
       box(.18, .08, 1.06, mat.frame, bearingAssembly, -0.42, 1.78, 0);
       box(.09, .54, .10, mat.frame, bearingAssembly, -0.42, 1.50, 0);
@@ -628,9 +633,11 @@
       }
 
       // 5. SAFETY END SWITCHES & LOCAL DRIVE ISOLATOR
-      // Cover end switch + angled discharge overflow relief switch (matching Diagram 71)
+      // Cover end switch + capacitive material level probe + angled discharge overflow relief switch
       box(.22, .16, .22, mat.gold, safetyAssembly, 1.25, 1.92, .18);
       cyl(.035, .035, .06, mat.alert, safetyAssembly, 1.25, 2.02, .18, 12);
+      cyl(.026, .026, .34, mat.steel, safetyAssembly, 2.05, 1.82, -.12, 12);
+      cyl(.055, .055, .09, mat.gold, safetyAssembly, 2.05, 1.98, -.12, 12);
       const reliefLid = box(.48, .06, .58, mat.steel, safetyAssembly, 2.65, 1.90, 0);
       reliefLid.rotation.z = 0.22;
       box(.20, .15, .20, mat.gold, safetyAssembly, 2.55, 2.04, .18);

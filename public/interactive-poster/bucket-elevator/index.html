@@ -307,12 +307,12 @@
         </div>
       </div>
       <div class="metrics">
-        <div class="metric"><span class="metric-label">Linear belt speed</span><div class="metric-value">110<span class="unit">m/min</span></div><span class="metric-note">1.83 m/s centrifugal</span></div>
-        <div class="metric"><span class="metric-label">Bucket pitch</span><div class="metric-value">300<span class="unit">mm</span></div><span class="metric-note">Deep buckets / 2 bolts</span></div>
-        <div class="metric"><span class="metric-label">Discharge rate</span><div class="metric-value">367<span class="unit">/min</span></div><span class="metric-note">3.5 kg per bucket</span></div>
-        <div class="metric active-feed" id="cap-metric"><span class="metric-label">Throughput capacity</span><div class="metric-value">77.1<span class="unit">t/h</span></div><span class="metric-note" id="cap-note">Soft wheat (1 285 kg/min)</span></div>
-        <div class="metric"><span class="metric-label">Height of lift</span><div class="metric-value">20<span class="unit">m</span></div><span class="metric-note">Up to 32 m industrial</span></div>
-        <div class="metric"><span class="metric-label">Drive power</span><div class="metric-value">6.0<span class="unit">kW</span></div><span class="metric-note">4.2 kW lift / 70% eff.</span></div>
+        <div class="metric"><span class="metric-label">Belt speed</span><div class="metric-value">2.4<span class="unit">m/s</span></div><span class="metric-note">LBEB 400/225 (2.0 to 3.1 m/s)</span></div>
+        <div class="metric"><span class="metric-label">Buckets / metre</span><div class="metric-value">8.5<span class="unit">/m</span></div><span class="metric-note">EU deep buckets / 200 mm belt</span></div>
+        <div class="metric"><span class="metric-label">Pulley diameter</span><div class="metric-value">500<span class="unit">mm</span></div><span class="metric-note">400/630 N/mm DIN 22104 belt</span></div>
+        <div class="metric active-feed" id="cap-metric"><span class="metric-label">Throughput</span><div class="metric-value">80<span class="unit">t/h</span></div><span class="metric-note" id="cap-note">67 to 100 t/h (0.75 t/m&sup3;)</span></div>
+        <div class="metric"><span class="metric-label">Max lift / power</span><div class="metric-value">55<span class="unit">m</span></div><span class="metric-note">Up to 15 kW geared drive</span></div>
+        <div class="metric"><span class="metric-label">Safety suite</span><div class="metric-value">3<span class="unit">guards</span></div><span class="metric-note">Speed guard, XY 81, relief vent</span></div>
       </div>
     </section>
 
@@ -328,7 +328,7 @@
     </section>
 
     <footer class="footer">
-      <p class="footer-notes">Educational cutaway based on SAGMA Mze 2, Mze 4 (Diagram 69a), Wht 4 (Diagram 89), and the Mze &amp; Wht 8 worked calculation. Geometry and vertical scale are condensed for legibility. Safety: never clear a choked boot by hand; withdraw the choke slide and use a timber rod or cane.</p>
+      <p class="footer-notes">Educational cutaway based on Buhler LBEB 400/225 (80 t/h at 2.4 m/s, 8.5 buckets/m, 500 mm pulley, 15 kW max, 55 m max lift), Cimbria safety datasheets (Speed Guard, XY 81 misalignment, explosion relief), and SAGMA Diagram 69a / 89. Safety: never clear a choked boot by hand; withdraw the choke slide and use a timber cane.</p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 002</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -634,6 +634,10 @@
         cyl(.036, .036, .82, mat.steel, bootGroup, 0, Y_BOOT + .5, z, 14);
         cyl(.08, .08, .07, mat.gold, bootGroup, 0, Y_BOOT + .86, z, 6);
       }
+      // Electronic Speed Guard inductive sensor on front boot shaft + XY 81 Misalignment Detectors on boot flanks
+      const spdProbe = cyl(.042, .042, .16, mat.gold, bootGroup, 0, Y_BOOT, .66, 16); spdProbe.rotation.x = Math.PI/2;
+      box(.14, .14, .10, mat.frame, bootGroup, 0, Y_BOOT + .12, .64);
+      for (const mx of [-.89, .89]) box(.06, .14, .12, mat.gold, bootGroup, mx, 1.18, .22);
       const bootBolts = [];
       for (let i = -3; i <= 3; i++) { bootBolts.push([i * .26, 1.54, .48]); bootBolts.push([i * .26, .24, .48]); }
       for (const fx of [-.86, .86]) for (const fz of [-.42, .42]) bootBolts.push([fx - .11, .065, fz + .1], [fx + .11, .065, fz + .1]);
@@ -693,6 +697,11 @@
       for (let f = -3; f <= 3; f++) { const fin = cyl(.27, .27, .024, mat.gold, driveGroup, -.8 + f * .09, Y_HEAD, -.9, 28); fin.rotation.z = Math.PI/2; }
       box(.18, .18, .18, mat.frame, driveGroup, -.78, Y_HEAD + .28, -.9);
       const coupling = cyl(.16, .16, .24, mat.steel, driveGroup, .02, Y_HEAD, -.76, 24); coupling.rotation.x = Math.PI/2;
+      // Explosion Relief Vent Panel on upper rear crown of split head + XY 81 Misalignment Detectors on head flanks
+      box(.74, .08, .58, mat.frame, headGroup, -.24, 6.24, -.12);
+      box(.62, .04, .46, mat.steel, headGroup, -.24, 6.29, -.12);
+      for (const lx of [-.50, .02]) box(.05, .06, .08, mat.gold, headGroup, lx, 6.29, .14);
+      for (const mx of [-.95, .95]) box(.06, .14, .12, mat.gold, headGroup, mx, 4.95, .20);
 
       // 4. OPEN-CUTAWAY ANGLED FEED SPOUT (BOOT) & SADDLE / FLOUR BOX DISCHARGE SPOUT (HEAD)
       const inletGroup = new THREE.Group(); inletGroup.position.set(1.2, 1.2, 0); inletGroup.rotation.z = .55; chutesGroup.add(inletGroup);

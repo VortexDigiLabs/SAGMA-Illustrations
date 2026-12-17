@@ -710,7 +710,7 @@
       </div>
     </section>
     <footer class="footer">
-      <p class="footer-notes m-0">Educational cutaway; geometry, particle scale and vibration are illustrative. Live values are simulated; capacity figures are manufacturer maxima. Idealised separation is not a performance guarantee.</p>
+      <p class="footer-notes m-0">Educational cutaway; Buhler MTSD-120/120 reference (1600 &times; 1540 &times; 1805 mm, 600 kg net, 120 &times; 120 cm deck, 2 &times; 0.3 kW, 12 mbar, 130 m&sup3;/min). Soft wheat 12 to 22 t/h, durum 8 to 14.5 t/h, white maize 9 to 16.5 t/h.</p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 001</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -1289,7 +1289,8 @@
       // Aspiration throttle gate shaft and handwheel on plenum box
       rod([.87,4.38,-1.64],[.87,4.38,-.02],.028,mat.brushed,inletsGroup);
       cylinder(.095,.095,.05,mat.gold,inletsGroup,.88,4.38,.01,20).rotation.x=Math.PI/2;
-      // Signature vertical floor-mounted support stanchion pipe from top plenum box
+      // Signature vertical floor-mounted support stanchion pipe from top plenum box + collar clamp
+      box(.18,.14,.18,mat.frame,inletsGroup,2.32,4.38,-1.55);
       rod([1.44,4.38,-1.55],[2.32,4.38,-1.55],.055,mat.steel,inletsGroup);
       rod([2.32,4.38,-1.55],[2.32,.08,-1.55],.055,mat.steel,inletsGroup);
       box(.36,.06,.36,mat.steel,inletsGroup,2.32,.03,-1.55);

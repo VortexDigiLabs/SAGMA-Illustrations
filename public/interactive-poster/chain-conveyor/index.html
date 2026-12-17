@@ -319,11 +319,11 @@
       </div>
       <div class="metrics">
         <div class="metric active-feed" id="feed-metric"><span class="metric-label">Conveying mode</span><div class="metric-value">En Masse</div><span class="metric-note" id="feed-note">Soft wheat / solid bed</span></div>
-        <div class="metric"><span class="metric-label">Chain profile</span><div class="metric-value">90(a)</div><span class="metric-note">Hardened T-flight links</span></div>
+        <div class="metric"><span class="metric-label">RFKG capacity</span><div class="metric-value">1 200<span class="unit">t/h</span></div><span class="metric-note">Up to 150 m / 15 deg max</span></div>
+        <div class="metric"><span class="metric-label">Chain profile</span><div class="metric-value">90(a)</div><span class="metric-note">Drop-forged hardened links</span></div>
         <div class="metric"><span class="metric-label">Series margin</span><div class="metric-value">+5<span class="unit">%</span></div><span class="metric-note">Extra cap. per downstream unit</span></div>
-        <div class="metric"><span class="metric-label">Travel speed</span><div class="metric-value">Slow</div><span class="metric-note">Minimum kernel breakage</span></div>
-        <div class="metric"><span class="metric-label">Trough section</span><div class="metric-value">Rect.</div><span class="metric-note">Steel rectangular casing</span></div>
-        <div class="metric"><span class="metric-label">Safety protocol</span><div class="metric-value">Isolate</div><span class="metric-note">Timber cane for chokes</span></div>
+        <div class="metric"><span class="metric-label">Trough &amp; liner</span><div class="metric-value">1 000<span class="unit">mm</span></div><span class="metric-note">Max width / replaceable liner</span></div>
+        <div class="metric"><span class="metric-label">Safety suite</span><div class="metric-value">Isolate</div><span class="metric-note">Zero-speed, backup, timber cane</span></div>
       </div>
     </section>
 
@@ -339,7 +339,7 @@
     </section>
 
     <footer class="footer">
-      <p class="footer-notes m-0">Educational 3D cutaway modelled from SAGMA Wht 4 Diagram 90 (p. 193) and Mze 2 Diagram 13. Module texts specify slow-running en-masse transport and +5% downstream series capacity without fixed t/h or kW ratings. Never walk on lids or adjust tension while running; isolate first and clear chokes only with a light timber cane.</p>
+      <p class="footer-notes m-0">Educational 3D cutaway modelled from SAGMA Wht 4 Diagram 90 (p. 193), Mze 2 Diagram 13, and Buhler RFKG industrial specs (up to 1 200 t/h, 150 m length, 15 deg max incline, bolted-segment sprockets, zero-speed &amp; backup sensors). Never walk on lids or adjust tension while running; isolate first and clear chokes only with a light timber cane.</p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 003</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -580,8 +580,9 @@
         }
         box(.12, .08, .96, mat.frame, troughGroup, lx, .66, 0);
       }
-      // Trough floor & rear wall (continuous rectangular box)
+      // Trough floor, replaceable bottom wear liner & rear wall (continuous rectangular box)
       box(7.35, .07, 1.06, mat.enamel, troughGroup, 0, .70, 0);
+      box(7.15, .025, .88, mat.frame, troughGroup, 0, .748, 0);
       box(7.35, 1.24, .06, mat.enamelInside, troughGroup, 0, 1.34, -.50);
       // Top cover sections leaving two large cutaway viewing bays (left bay & right bay)
       box(.95, .06, 1.06, mat.enamel, troughGroup, -3.20, 1.98, 0);
@@ -622,6 +623,9 @@
         const screw = cyl(.028, .028, .72, mat.steel, tensionGroup, X_TENSION + .48, Y_MID, tz, 12); screw.rotation.z = Math.PI/2;
         const nut = cyl(.065, .065, .07, mat.gold, tensionGroup, X_TENSION + .74, Y_MID, tz, 6); nut.rotation.z = Math.PI/2;
       }
+      // Zero-speed inductive detector probe on tail return shaft end
+      const zsProbe = cyl(.042, .042, .16, mat.gold, tensionGroup, X_TENSION, Y_MID, .72, 16); zsProbe.rotation.x = Math.PI/2;
+      box(.14, .14, .10, mat.frame, tensionGroup, X_TENSION, Y_MID + .14, .70);
 
       // 5. DRIVE STATION, SPROCKET & BOTTOM OUTLET (-X end)
       box(1.12, 1.32, 1.12, mat.enamel, driveGroup, -3.72, 1.34, 0);
@@ -629,6 +633,14 @@
       const driveSprocket = new THREE.Group(); driveSprocket.position.set(X_DRIVE, Y_MID, 0); driveGroup.add(driveSprocket);
       const dsHub = cyl(.24, .24, .22, mat.frame, driveSprocket, 0, 0, 0, 24); dsHub.rotation.x = Math.PI/2;
       const dsPlate = cyl(R_LOOP - .02, R_LOOP - .02, .08, mat.steel, driveSprocket, 0, 0, 0, 24); dsPlate.rotation.x = Math.PI/2;
+      for (let bi = 0; bi < 6; bi++) {
+        const ba = (bi / 6) * Math.PI * 2;
+        const segBolt = cyl(.024, .024, .12, mat.gold, driveSprocket, Math.cos(ba) * .28, Math.sin(ba) * .28, 0, 6);
+        segBolt.rotation.x = Math.PI/2;
+      }
+      // Material backup / overfill sensor box on drive station cover
+      box(.24, .16, .20, mat.steel, driveGroup, -3.72, 2.11, .28);
+      box(.08, .08, .08, mat.gold, driveGroup, -3.72, 2.21, .28);
       for (let ti = 0; ti < 12; ti++) {
         const a = (ti / 12) * Math.PI * 2;
         const tooth = box(.09, .14, .07, mat.gold, driveSprocket, Math.cos(a) * (R_LOOP - .01), Math.sin(a) * (R_LOOP - .01), 0);

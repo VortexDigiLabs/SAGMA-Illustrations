@@ -319,10 +319,10 @@
         </div>
       </div>
       <div class="metrics">
-        <div class="metric"><span class="metric-label">Sieve decks</span><div class="metric-value">3<span class="unit">decks</span></div><span class="metric-note">460 mm net width / MQRF</span></div>
-        <div class="metric"><span class="metric-label">Vibromotor angle</span><div class="metric-value">7<span class="unit">deg</span></div><span class="metric-note">Twin counter-rotating / no lube</span></div>
+        <div class="metric"><span class="metric-label">Drive unit</span><div class="metric-value">2&times;0.18<span class="unit">kW</span></div><span class="metric-note">590 rpm / 7 deg / no lube</span></div>
+        <div class="metric"><span class="metric-label">Variable stroke</span><div class="metric-value">0-9<span class="unit">mm</span></div><span class="metric-note">3 decks / 2 &times; 460 mm width</span></div>
         <div class="metric"><span class="metric-label">Air compartments</span><div class="metric-value">16<span class="unit">gates</span></div><span class="metric-note">Per half + 1 main throttle</span></div>
-        <div class="metric"><span class="metric-label">Fluidised layers</span><div class="metric-value">6<span class="unit">zones</span></div><span class="metric-note">Bran top / endosperm bottom</span></div>
+        <div class="metric"><span class="metric-label">Footprint &amp; mass</span><div class="metric-value">970<span class="unit">kg</span></div><span class="metric-note">2750 &times; 1290 &times; 1290 mm</span></div>
         <div class="metric active-feed" id="wheat-metric"><span class="metric-label">Wheat semolina</span><div class="metric-value">24-18<span class="unit">GG</span></div><span class="metric-note">P1: 850 to 1180 um / C1A-C3</span></div>
         <div class="metric" id="maize-metric"><span class="metric-label">White maize grits</span><div class="metric-value">8-2-7<span class="unit">turns</span></div><span class="metric-note">Mze 4 valves / low-fat grits</span></div>
       </div>
@@ -340,7 +340,7 @@
     </section>
 
     <footer class="footer">
-      <p class="footer-notes m-0">Educational 3D cutaway modelled from SAGMA Wht 4 Ch. 3 (Diagrams 56 to 64) and Mze 4 Ch. 4 (Diagram 54). Check sieve covers daily for holes, patches, slack tension and fine-to-coarse head-to-tail order, and inspect brush guide rails and reversing knockers.</p>
+      <p class="footer-notes m-0">Educational 3D cutaway modelled from Buhler Puromat MQRF-46/200 (2 &times; 0.18 kW at 590 rpm, 0 to 9 mm stroke, 2 &times; 460 mm sieve width, 970 kg net), SAGMA Wht 4 Ch. 3 (Diagrams 56 to 64), and Mze 4 Ch. 4 (Diagram 54). Check sieve covers daily for holes, patches, slack tension and fine-to-coarse head-to-tail order.</p>
       <div class="footer-signature">UNDERSTAND THE INSIDE.<br><span>SAGMA &nbsp; / &nbsp; TECHNICAL STUDY 004</span></div>
     </footer>
     <p class="sr-only" id="animation-announcement" role="status"></p>
@@ -672,9 +672,11 @@
         // Gold cutaway trim on front deck rail
         box(4.32, .016, .02, mat.cut, sieveOscGroup, .24, dy + .028, .515);
       }
-      // Tail-end stepped cascade chutes for 3-deck overtails
+      // Tail-end stepped cascade chutes + 3 slide-out sieve change drawer fronts at overs end
       for (let dIdx = 0; dIdx < 3; dIdx++) {
         box(.04, .42 + dIdx * .34, .96, mat.steel, sieveOscGroup, 2.38 + dIdx * .09, 1.84 - dIdx * .17, 0);
+        box(.10, .18, .92, mat.steel, sieveOscGroup, 2.58, deckYs[dIdx], 0);
+        box(.05, .04, .24, mat.gold, sieveOscGroup, 2.64, deckYs[dIdx], 0);
       }
 
       // 4. 7-DEGREE TWIN COUNTER-ROTATING VIBROMOTORS, CROSS-BEAM & 4 RUBBER SPRINGS
@@ -719,10 +721,11 @@
         const p2 = box(.20, .03, .96, mat.steel, hopperAssembly, sx + .06, 1.24, 0); p2.rotation.z = -0.62;
         box(.04, .12, .04, mat.gold, hopperAssembly, sx, 1.10, .55); // External flap lever
       }
-      // Twin bottom throughs discharge spouts (Outlet B)
+      // Twin bottom throughs discharge spouts + pleated flexible canvas sleeves (3 Clean & 4 Composite)
       for (const bx of [-0.95, 1.15]) {
         cyl(.22, .16, .32, mat.steel, hopperAssembly, bx, .70, 0, 20);
         cyl(.20, .20, .05, mat.frame, hopperAssembly, bx, .54, 0, 20);
+        for (const sy of [.46, .38, .30]) cyl(.17, .17, .06, mat.steel, hopperAssembly, bx, sy, 0, 18);
       }
       // Tail-end Overtails Outlet Box (Outlet C)
       box(.48, .92, 1.06, mat.steel, hopperAssembly, 2.66, 1.08, 0);
