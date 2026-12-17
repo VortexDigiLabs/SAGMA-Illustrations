@@ -216,7 +216,7 @@ ds.technicalSpecs = {
   "Dimensions": "1600 × 1540 × 1805 mm (120 × 120 cm deck)",
 };
 ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_j49rfqj49rfqj49r_uomvap";
-ds.posterUrl = "/interactive-poster/index.html";
+ds.posterUrl = "/interactive-poster/dry-destoner/index.html";
 ds.posterTitle = "Buhler Dry Destoner / Vibrostoner";
 ds.avatarId = "nadia";
 ds.diagrams = DESTONER_CLOUDINARY_DIAGRAMS;
