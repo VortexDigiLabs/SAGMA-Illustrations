@@ -1,6 +1,6 @@
 # SAGMA Machine Illustrations: Master Handover (5-Machine Factory Edition)
 
-Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v14` | Completed: 17 / 71 (54 queued in `BATCH_QUEUE.json`)
+Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v15` | Completed: 22 / 71 (49 queued in `BATCH_QUEUE.json`)
 
 ## 1. Verified Paths on Disk
 - **Main PWA Repo:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-illustration-library-pwa`
@@ -13,7 +13,7 @@ Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v14` | Completed: 17 / 
 - **Audit Script:** `C:\Users\PC 1\.gemini\config\skills\sagma-inside-things\scripts\audit-poster.mjs`
 - **Arena Generator Script:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-arena-sandbox\scripts\generate-machine.mjs` (reads `provider.arena.options.apiKey` at runtime from `C:\Users\PC 1\.config\opencode\opencode.json`; never hardcode or commit API keys)
 
-## 2. Completed & Verified Machines (17 Complete)
+## 2. Completed & Verified Machines (22 Complete)
 Full catalogue status lives in [machines-manifest.json](./machines-manifest.json).
 
 | Ep | Code | Machine (OEM Reference) | Arena Component | Poster Path | Local Reference Folder |
@@ -35,6 +35,11 @@ Full catalogue status lives in [machines-manifest.json](./machines-manifest.json
 | EP-15 | `SAGMA-RM-430` | Roller Mill 3rd Break (9 to 11 flutes/cm, 0.16 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/roller-mill-3rd-break/index.html` | `Roller Mill\` |
 | EP-16 | `SAGMA-RM-440` | Roller Mill 4th Break (11 to 13 flutes/cm, 0.09 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/roller-mill-4th-break/index.html` | `Roller Mill\` |
 | EP-17 | `SAGMA-RM-450` | Reduction Mill C1 (Smooth Matte, 1.25:1, 0.06 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/reduction-mill-c1/index.html` | `Roller Mill\` |
+| EP-18 | `SAGMA-RM-460` | Reduction Mill C2 (Smooth Matte, 1.25:1, 0.05 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/reduction-mill-c2/index.html` | `Roller Mill\` |
+| EP-19 | `SAGMA-RM-470` | Reduction Mill C3 (Smooth Matte, 1.25:1, 0.04 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/reduction-mill-c3/index.html` | `Roller Mill\` |
+| EP-20 | `SAGMA-RM-480` | Sizing Roll (10 to 12 flutes/cm, 1.5:1, 0.14 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/sizing-roll/index.html` | `Roller Mill\` |
+| EP-21 | `SAGMA-MD-200` | Maize Break Mill (Coarse 3 to 4 flutes/cm, 0.65 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/maize-break-mill/index.html` | `Roller Mill\` |
+| EP-22 | `SAGMA-MD-220` | Maize Reduction Mill (7 to 9 flutes/cm, 2.0:1, 0.18 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/maize-reduction-mill/index.html` | `Roller Mill\` |
 
 ## 3. Dark Industrial Studio Stage & Colab T4 Hero Cutouts
 - All 71 unit modals in `src/components/Portal.tsx` render over `.machine-hero-stage` (`#163d31` to `#0b1f18` radial gradient, subtle 32px/128px blueprint grid, faint `+` corner crosshairs, and soft floor glow).

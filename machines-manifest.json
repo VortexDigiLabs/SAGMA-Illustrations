@@ -3,11 +3,11 @@
   "lastUpdated": "2026-12-21",
   "liveUrl": "https://sagma-illustrations.vercel.app/",
   "githubRemote": "https://github.com/VortexDigiLabs/SAGMA-Illustrations.git",
-  "shellCache": "sagma-shell-v14",
+  "shellCache": "sagma-shell-v15",
   "headCommitBeforeHandover": "76d5c4f",
   "totalMachines": 71,
-  "completedCount": 17,
-  "remainingCount": 54,
+  "completedCount": 22,
+  "remainingCount": 49,
   "paths": {
     "pwaRepo": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-illustration-library-pwa",
     "arenaSandbox": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-arena-sandbox",
@@ -400,7 +400,12 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-18",
+      "arenaSlug": "reduction-mill-c2",
+      "posterUrl": "/interactive-poster/reduction-mill-c2/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill Reduction C2 Variant (Smooth Matte Rolls, 1.25:1 Diff., 0.05 mm)",
       "localReferenceFolder": null
     },
     {
@@ -410,7 +415,12 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-19",
+      "arenaSlug": "reduction-mill-c3",
+      "posterUrl": "/interactive-poster/reduction-mill-c3/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill Reduction C3 Variant (Smooth Matte Rolls, 1.25:1 Diff., 0.04 mm)",
       "localReferenceFolder": null
     },
     {
@@ -420,7 +430,12 @@
       "stage": "roller",
       "grainType": "Wheat",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-20",
+      "arenaSlug": "sizing-roll",
+      "posterUrl": "/interactive-poster/sizing-roll/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill Sizing Roll Variant (10 to 12 flutes/cm, 1.5:1 Diff., 0.14 mm)",
       "localReferenceFolder": null
     },
     {
@@ -430,7 +445,12 @@
       "stage": "roller",
       "grainType": "White Maize",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-21",
+      "arenaSlug": "maize-break-mill",
+      "posterUrl": "/interactive-poster/maize-break-mill/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill Maize Break Variant (Coarse 3 to 4 flutes/cm, 2.5:1 Diff., 0.65 mm)",
       "localReferenceFolder": null
     },
     {
@@ -440,7 +460,12 @@
       "stage": "roller",
       "grainType": "White Maize",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-22",
+      "arenaSlug": "maize-reduction-mill",
+      "posterUrl": "/interactive-poster/maize-reduction-mill/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill Maize Reduction Variant (7 to 9 flutes/cm, 2.0:1 Diff., 0.18 mm)",
       "localReferenceFolder": null
     },
     {

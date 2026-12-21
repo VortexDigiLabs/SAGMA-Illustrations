@@ -33,7 +33,7 @@
     {
       "batch": "4b",
       "title": "Roller Mill Family Variants Part B (Zero-Cost Parameterised)",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 0.0,
       "machines": [
         { "episode": "EP-18", "code": "SAGMA-RM-460", "slug": "reduction-mill-c2", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },

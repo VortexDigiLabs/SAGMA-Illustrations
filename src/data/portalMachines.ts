@@ -684,6 +684,147 @@ rm450.hotspots = [
 ];
 rm450.instructorTip = "Rub C1 stock lightly between thumb and forefinger. You want silky flour and crisp breakable flakes, not hard glassy discs that overload the detacher.";
 
+// Batch 4b Roller Mill Family Variants (EP-18 to EP-22, parameterised $0 variants of RollerMill.jsx)
+const rm460 = MACHINES.find((m) => m.code === "SAGMA-RM-460")!;
+rm460.name = "Reduction Mill C2 RM-460";
+rm460.hasCutaway = true;
+rm460.shortSpec = "1000 x 250 mm | Smooth Matte Rolls | 1.25:1 | 0.05 mm Gap";
+rm460.description = "Secondary reduction passage grinding purified wheat middlings and C1 overtails between smooth frosted matte chilled-iron rolls at 1.25:1 differential for high-quality patent and bakers flour.";
+rm460.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (smooth chilled iron)",
+  "Surface Finish": "Frosted matte-blasted smooth finish (zero flutes)",
+  "Differential Ratio": "1.25:1 fast-to-slow gentle compression",
+  "Nominal Nip Gap": "0.05 mm (fine middlings reduction)",
+  "Target Release": "Secondary patent & bakers flour",
+};
+rm460.cardImage = ROLLER_MILL_CARD_IMG;
+rm460.image = ROLLER_MILL_HERO_IMG;
+rm460.heroCutout = true;
+rm460.posterUrl = "/interactive-poster/reduction-mill-c2/index.html";
+rm460.posterTitle = "Reduction Mill C2 (RM-460)";
+rm460.avatarId = "caleb";
+rm460.diagrams = ROLLER_MILL_DIAGRAMS;
+rm460.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Level-sensed feed rolls metering C1 middlings evenly across the smooth matte rolls.", x: 26, y: 18 },
+  { n: "02", name: "Smooth Matte Reduction Rolls (1.25:1)", fn: "Frosted matte smooth rolls reducing secondary middlings cleanly with minimal heat.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.05 mm)", fn: "Precision dial handwheel setting fine C2 clearance for balanced starch damage.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Positive timing belt maintaining the gentle 1.25:1 speed differential.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Roll scrapers clearing pressed flakes into the aspirated hopper ahead of detaching.", x: 56, y: 78 },
+];
+rm460.instructorTip = "Keep C2 rolls running cool by checking roll exhaust air flow. Tighter gaps only work cleanly when the scraper blades sit evenly across the full roll length.";
+
+const rm470 = MACHINES.find((m) => m.code === "SAGMA-RM-470")!;
+rm470.name = "Reduction Mill C3 RM-470";
+rm470.hasCutaway = true;
+rm470.shortSpec = "1000 x 250 mm | Smooth Matte Rolls | 1.25:1 | 0.04 mm Gap";
+rm470.description = "Tail-end reduction passage extracting remaining fine flour from secondary middlings between close-set frosted matte smooth rolls at a gentle 1.25:1 differential.";
+rm470.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (smooth chilled iron)",
+  "Surface Finish": "Frosted matte-blasted smooth finish (zero flutes)",
+  "Differential Ratio": "1.25:1 fast-to-slow gentle compression",
+  "Nominal Nip Gap": "0.04 mm (tail-end extraction)",
+  "Target Release": "Tail-end flour & clean pollard / offal",
+};
+rm470.cardImage = ROLLER_MILL_CARD_IMG;
+rm470.image = ROLLER_MILL_HERO_IMG;
+rm470.heroCutout = true;
+rm470.posterUrl = "/interactive-poster/reduction-mill-c3/index.html";
+rm470.posterTitle = "Reduction Mill C3 (RM-470)";
+rm470.avatarId = "caleb";
+rm470.diagrams = ROLLER_MILL_DIAGRAMS;
+rm470.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Precision feed rolls spreading fine tail-end middlings uniformly into the nip.", x: 26, y: 18 },
+  { n: "02", name: "Smooth Matte Reduction Rolls (1.25:1)", fn: "Matte chilled-iron smooth rolls recovering remaining fine flour from tail streams.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.04 mm)", fn: "Close micrometer dial setting balanced carefully against heat and bran flaking.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Timing-belt drive holding quiet, steady 1.25:1 compression across both pairs.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Full-width scrapers discharging pressed tail-end flakes into the aspirated hopper.", x: 56, y: 78 },
+];
+rm470.instructorTip = "Check C3 for hard glossy flakes after every gap adjustment. Excessive nip pressure spikes power draw, raises temperature and hurts starch quality.";
+
+const rm480 = MACHINES.find((m) => m.code === "SAGMA-RM-480")!;
+rm480.name = "Sizing Roll RM-480";
+rm480.hasCutaway = true;
+rm480.shortSpec = "1000 x 250 mm | 10 to 12 Flutes/cm | 1.5:1 | 0.14 mm Gap";
+rm480.description = "Sizing passage gently opening large composite semolina particles with attached bran specks between fine-fluted rolls at a mild 1.5:1 differential so pure endosperm separates cleanly on the purifier.";
+rm480.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (fine sizing flutes)",
+  "Flute Specification": "10 to 12 flutes/cm, mild spiral cut",
+  "Differential Ratio": "1.5:1 fast-to-slow gentle release",
+  "Nominal Nip Gap": "0.14 mm (speck liberation)",
+  "Target Release": "Clean graded semolina & flattened bran specks",
+};
+rm480.cardImage = ROLLER_MILL_CARD_IMG;
+rm480.image = ROLLER_MILL_HERO_IMG;
+rm480.heroCutout = true;
+rm480.posterUrl = "/interactive-poster/sizing-roll/index.html";
+rm480.posterTitle = "Sizing Roll (RM-480)";
+rm480.avatarId = "caleb";
+rm480.diagrams = ROLLER_MILL_DIAGRAMS;
+rm480.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Level-sensed feed module laying coarse semolina with bran specks evenly into the nip.", x: 26, y: 18 },
+  { n: "02", name: "Fine Fluted Sizing Rolls (1.5:1)", fn: "Fine spiral flutes releasing attached bran specks without pulverising the endosperm.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.14 mm)", fn: "Micrometer dial keeping light controlled pressure so bran flattens for sifting.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Ribbed timing belt sustaining the mild 1.5:1 fast-to-slow sizing differential.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Adjustable scrapers and V-sloped hopper routing freed semolina back to purification.", x: 56, y: 78 },
+];
+rm480.instructorTip = "On sizing rolls, aim to flatten the bran speck and free the bright semolina chunk cleanly. Over-grinding turns sizing into a dusty break pass.";
+
+const md200 = MACHINES.find((m) => m.code === "SAGMA-MD-200")!;
+md200.name = "Maize Break Mill MD-200";
+md200.hasCutaway = true;
+md200.shortSpec = "White Maize | Coarse 3 to 4 Flutes/cm | 2.5:1 | 0.65 mm";
+md200.description = "Primary white maize break roller mill shearing degermed white maize kernels into samp, large low-fat grits and hominy feed using deep coarse spiral flutes and high-torque 2.5:1 differential action.";
+md200.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (coarse maize break flutes)",
+  "Flute Specification": "3 to 4 flutes/cm, 1 in 7 (14%) spiral angle",
+  "Differential Ratio": "2.5:1 fast-to-slow shearing action",
+  "Nominal Nip Gap": "0.65 mm (degermed white maize break)",
+  "Target Release": "Samp, large bright grits & low-fat stock",
+};
+md200.cardImage = ROLLER_MILL_CARD_IMG;
+md200.image = ROLLER_MILL_HERO_IMG;
+md200.heroCutout = true;
+md200.posterUrl = "/interactive-poster/maize-break-mill/index.html";
+md200.posterTitle = "Maize Break Mill (MD-200)";
+md200.avatarId = "caleb";
+md200.diagrams = ROLLER_MILL_DIAGRAMS;
+md200.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Fluted feed rolls delivering degermed white maize kernels uniformly into the break nip.", x: 26, y: 18 },
+  { n: "02", name: "Coarse Fluted Maize Break Rolls (2.5:1)", fn: "Deep coarse spiral flutes shearing white maize into samp and large low-fat grits.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.65 mm)", fn: "Open break-gap setting preserving bright grits while detaching residual hull pieces.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Heavy timing belt carrying torque across the 2.5:1 differential maize break rolls.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Stainless discharge hopper sending broken white maize grits and light hulls to sifting.", x: 56, y: 78 },
+];
+md200.instructorTip = "Verify degermed white maize moisture before 1st Maize Break. Dry brittle kernels shatter into fines and depress your bright grits yield.";
+
+const md220 = MACHINES.find((m) => m.code === "SAGMA-MD-220")!;
+md220.name = "Maize Reduction Mill MD-220";
+md220.hasCutaway = true;
+md220.shortSpec = "White Maize | 7 to 9 Flutes/cm | 2.0:1 | 0.18 mm Gap";
+md220.description = "Secondary white maize reduction mill grinding purified white maize grits into bright super and special maize meal between medium-fluted chilled-iron rolls running at a 2.0:1 speed differential.";
+md220.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (medium maize flutes)",
+  "Flute Specification": "7 to 9 flutes/cm, 1 in 7 (14%) spiral angle",
+  "Differential Ratio": "2.0:1 fast-to-slow maize reduction",
+  "Nominal Nip Gap": "0.18 mm (super maize meal granulation)",
+  "Target Release": "Bright white super & special maize meal",
+};
+md220.cardImage = ROLLER_MILL_CARD_IMG;
+md220.image = ROLLER_MILL_HERO_IMG;
+md220.heroCutout = true;
+md220.posterUrl = "/interactive-poster/maize-reduction-mill/index.html";
+md220.posterTitle = "Maize Reduction Mill (MD-220)";
+md220.avatarId = "caleb";
+md220.diagrams = ROLLER_MILL_DIAGRAMS;
+md220.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Uniform feed curtain supplying purified white maize grits to the reduction rolls.", x: 26, y: 18 },
+  { n: "02", name: "Medium Fluted Maize Reduction Rolls (2.0:1)", fn: "Medium spiral flutes grinding white maize grits cleanly into bright super maize meal.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.18 mm)", fn: "Dial-controlled clearance balancing meal granulation against power draw and heat.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Multi-ribbed timing belt sustaining the 2.0:1 differential for maize meal texture.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "V-sloped hopper with exhaust pick-up moving warm super maize meal to sifting.", x: 56, y: 78 },
+];
+md220.instructorTip = "Sample MD-220 meal on your hand sieve every two hours to confirm granulation matches super maize meal specs without overheating the flutes.";
+
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];
 const rank = (m: PortalMachine) => { const i = FLAG_ORDER.findIndex((c) => m.code.endsWith(c)); return i < 0 ? 99 : i; };
