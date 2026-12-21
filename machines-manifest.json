@@ -3,11 +3,11 @@
   "lastUpdated": "2026-12-21",
   "liveUrl": "https://sagma-illustrations.vercel.app/",
   "githubRemote": "https://github.com/VortexDigiLabs/SAGMA-Illustrations.git",
-  "shellCache": "sagma-shell-v13",
+  "shellCache": "sagma-shell-v14",
   "headCommitBeforeHandover": "76d5c4f",
   "totalMachines": 71,
-  "completedCount": 7,
-  "remainingCount": 64,
+  "completedCount": 17,
+  "remainingCount": 54,
   "paths": {
     "pwaRepo": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-illustration-library-pwa",
     "arenaSandbox": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-arena-sandbox",
@@ -90,7 +90,12 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "cyclone",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-09",
+      "arenaSlug": "aspirator",
+      "posterUrl": "/interactive-poster/aspirator/index.html",
+      "arenaComponent": "src/components/machines/Aspirator.jsx",
+      "referenceModel": "Closed-Circuit Air-Recycling Aspirator (Buhler MVST / Cimbria CR163)",
       "localReferenceFolder": "Aspirator"
     },
     {
@@ -125,7 +130,12 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "sifter",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-11",
+      "arenaSlug": "combi-separator",
+      "posterUrl": "/interactive-poster/combi-separator/index.html",
+      "arenaComponent": "src/components/machines/CombiSeparator.jsx",
+      "referenceModel": "Combi Separator / Screen Cleaner (Buhler MTRD / Cimbria DELTA 146)",
       "localReferenceFolder": "Combi Separator (Screen Cleaner)"
     },
     {
@@ -135,7 +145,12 @@
       "stage": "intake",
       "grainType": "Wheat",
       "art": "cylinder",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-12",
+      "arenaSlug": "indented-cylinder",
+      "posterUrl": "/interactive-poster/indented-cylinder/index.html",
+      "arenaComponent": "src/components/machines/IndentedCylinder.jsx",
+      "referenceModel": "Indented Cylinder Length Grader (Buhler LADB Ultratrieur / Cimbria HSR)",
       "localReferenceFolder": "Indented Cylinder"
     },
     {
@@ -195,7 +210,12 @@
       "stage": "conditioning",
       "grainType": "White Maize",
       "art": "hammer",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-08",
+      "arenaSlug": "degerminator",
+      "posterUrl": "/interactive-poster/degerminator/index.html",
+      "arenaComponent": "src/components/machines/Degerminator.jsx",
+      "referenceModel": "Horizontal Maize Degerminator (Buhler MHXL / MHXK)",
       "localReferenceFolder": "Degerminator"
     },
     {
@@ -290,7 +310,12 @@
       "stage": "roller",
       "grainType": "White Maize",
       "art": "hammer",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-10",
+      "arenaSlug": "hammer-mill",
+      "posterUrl": "/interactive-poster/hammer-mill/index.html",
+      "arenaComponent": "src/components/machines/HammerMill.jsx",
+      "referenceModel": "Industrial Hammer Mill (Buhler Granulex / Pulverex 5 AHBX)",
       "localReferenceFolder": "Hammer Mill"
     },
     {
@@ -300,7 +325,12 @@
       "stage": "roller",
       "grainType": "Wheat",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-13",
+      "arenaSlug": "roller-mill-1st-break",
+      "posterUrl": "/interactive-poster/roller-mill-1st-break/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill 1st Break Variant (Coarse Flutes, 2.5:1 Diff., 0.55 mm)",
       "localReferenceFolder": null
     },
     {
@@ -310,7 +340,12 @@
       "stage": "roller",
       "grainType": "Wheat",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-14",
+      "arenaSlug": "roller-mill-2nd-break",
+      "posterUrl": "/interactive-poster/roller-mill-2nd-break/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill 2nd Break Variant (7 to 10 flutes/cm, 2.5:1 Diff., 0.32 mm)",
       "localReferenceFolder": null
     },
     {
@@ -320,7 +355,12 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-15",
+      "arenaSlug": "roller-mill-3rd-break",
+      "posterUrl": "/interactive-poster/roller-mill-3rd-break/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill 3rd Break Variant (9 to 11 flutes/cm, 2.5:1 Diff., 0.16 mm)",
       "localReferenceFolder": null
     },
     {
@@ -330,7 +370,12 @@
       "stage": "roller",
       "grainType": "Wheat",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-16",
+      "arenaSlug": "roller-mill-4th-break",
+      "posterUrl": "/interactive-poster/roller-mill-4th-break/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill 4th Break Variant (11 to 13 flutes/cm, 2.5:1 Diff., 0.09 mm)",
       "localReferenceFolder": null
     },
     {
@@ -340,7 +385,12 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-17",
+      "arenaSlug": "reduction-mill-c1",
+      "posterUrl": "/interactive-poster/reduction-mill-c1/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill Reduction C1 Variant (Smooth Matte Rolls, 1.25:1 Diff., 0.06 mm)",
       "localReferenceFolder": null
     },
     {

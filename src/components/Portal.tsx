@@ -13,6 +13,8 @@ const HERO_VIDEO_URL = "/assets/hero-hq.mp4";
 const count = (s: StageId) => MACHINES.filter((m) => m.stage === s).length;
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 const stageLabel = (s: StageId) => STAGES.find((x) => x.id === s)!.label;
+const cardRibbonLabel = (name: string) =>
+  name.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+[A-Z]{2}-\d{3}$/, "").trim();
 
 /* ─────────────── small icons ─────────────── */
 const I = {
@@ -262,7 +264,10 @@ export default function Portal() {
                   } ${selected.id === m.id && inspectorOpen ? "border-[#00382B] ring-2 ring-[#FDB813]/40" : "border-[#DCD6C8]"}`}
                   data-testid="card"
                 >
-                  <div className={`mb-3.5 flex h-48 items-center justify-center overflow-hidden rounded-lg border border-[#DCD6C8]/60 ${(m.cardImage ?? m.image) ? "bg-white" : "bg-[#F3EFE7]"}`}>
+                  <div className={`relative mb-3.5 flex h-48 items-center justify-center overflow-hidden rounded-lg border border-[#DCD6C8]/60 ${(m.cardImage ?? m.image) ? "bg-white" : "bg-[#F3EFE7]"}`}>
+                    <div className="machine-card-ribbon pointer-events-none" aria-hidden="true">
+                      <span className="font-display">{cardRibbonLabel(m.name)}</span>
+                    </div>
                     {(m.cardImage ?? m.image) ? <img src={m.cardImage ?? m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover" /> : <MachineArt kind={m.art} className="h-full w-auto p-2" />}
                   </div>
                   <div className="mb-1.5 flex items-center justify-between gap-2">

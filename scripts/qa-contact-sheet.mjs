@@ -103,6 +103,9 @@ try {
 
     // 1. Unit Inspector Modal
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+    const searchInput = page.locator('[data-testid="search"]');
+    await searchInput.waitFor({ timeout: 10000 });
+    await searchInput.fill(code);
     const card = page.locator('[data-testid="card"]', { hasText: code }).first();
     await card.waitFor({ timeout: 10000 });
     await card.click();

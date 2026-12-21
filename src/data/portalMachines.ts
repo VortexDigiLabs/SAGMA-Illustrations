@@ -1,7 +1,12 @@
 import {
+  ASPIRATOR_DIAGRAMS,
   BUCKET_ELEVATOR_DIAGRAMS,
   CHAIN_CONVEYOR_DIAGRAMS,
+  COMBI_SEPARATOR_DIAGRAMS,
+  DEGERMINATOR_DIAGRAMS,
   DESTONER_CLOUDINARY_DIAGRAMS,
+  HAMMER_MILL_DIAGRAMS,
+  INDENTED_CYLINDER_DIAGRAMS,
   PLANSIFTER_DIAGRAMS,
   PURIFIER_DIAGRAMS,
   ROLLER_MILL_DIAGRAMS,
@@ -396,6 +401,288 @@ ps.hotspots = [
   { n: "05", name: "Nova Sieve Cleaners & Discharge Socks", fn: "Y-shaped three-legged Nova sieve cleaners keeping mesh apertures open above flexible floor discharge socks.", x: 64, y: 82 },
 ];
 ps.instructorTip = "Listen carefully to your plansifter during start-up and production. Any knock or change in gyratory rhythm points to a broken suspension cane, blinded sieve, loose clamping door, or worn Nova cleaner.";
+
+// Horizontal Maize Degerminator (EP-08) interactive 3D technical poster + SAGMA curriculum diagrams
+const dg = MACHINES.find((m) => m.code === "SAGMA-DG-110")!;
+dg.name = "Maize Degerminator DG-110 (MHXL / MHXK)";
+dg.shortSpec = "White Maize | Screw Feed + Spiked Rotor | Strainer Basket";
+dg.description = "Removes germ, tip cap and fibrous hull from conditioned white maize by combining high-shear mechanical rubbing inside a perforated steel strainer basket with controlled discharge pressure. Produces clean maize grits for samp and super maize meal production.";
+dg.technicalSpecs = {
+  "Primary Grain": "Conditioned White Maize (short tempering window)",
+  "Degerming Action": "Helical screw feed + spiked horizontal cast-iron rotor",
+  "Separation Screen": "Perforated wrap-around strainer basket + impact bars",
+  "Discharge Control": "Counterweighted hinged retarding flap + spring adjuster",
+  "Drive & Aspiration": "Multi-groove V-belt motor + accessory bran fan",
+};
+dg.cardImage = "/assets/degerminator-diagrams/buhler-mhxl-card.webp";
+dg.image = "/assets/degerminator-diagrams/buhler-mhxl-degermer.png";
+dg.posterUrl = "/interactive-poster/degerminator/index.html";
+dg.posterTitle = "Maize Degerminator (Buhler MHXL / MHXK)";
+dg.avatarId = "thabo";
+dg.diagrams = DEGERMINATOR_DIAGRAMS;
+dg.hotspots = [
+  { n: "01", name: "Inlet Housing & Feed Scroll", fn: "Top maize inlet feeding a heavy bearing-supported helical screw scroll that charges the chamber evenly.", x: 28, y: 30 },
+  { n: "02", name: "Fluted / Spiked Degerming Rotor", fn: "Horizontal cast-iron drum studded with hardened spikes and axial ribs stripping germ and bran from kernels.", x: 52, y: 44 },
+  { n: "03", name: "Perforated Strainer Basket & Bars", fn: "Wrap-around perforated steel screen with external adjustable impact bars allowing bran and germ fines to exit.", x: 58, y: 58 },
+  { n: "04", name: "Discharge Housing & Retarding Flap", fn: "Right-hand cast housing with counterweighted hinged gate regulating chamber pressure and residence time.", x: 76, y: 36 },
+  { n: "05", name: "Steel Stand, V-Belt Drive & Hopper", fn: "Rigid structural frame, left-side multi-groove V-belt motor drive, accessory fan and underside bran hopper.", x: 34, y: 74 },
+];
+dg.instructorTip = "Check strainer basket wear and impact bar clearance before every run, and balance the retarding flap weight so you release the germ cleanly without crushing white maize endosperm.";
+
+// Closed-Circuit Air-Recycling Aspirator (EP-09) interactive 3D technical poster + RGBA studio cutout
+const as = MACHINES.find((m) => m.code === "SAGMA-AS-210")!;
+as.name = "Air-Recycling Aspirator AS-210 (MVST / CR163)";
+as.shortSpec = "Closed-Circuit Air | Light Impurity Extraction | Damper Control";
+as.description = "Separates dust, glumes, chaff and shrivelled kernels from wheat and white maize using a calibrated upward air current inside a vertical channel. Recirculates air continuously through an expansion settling chamber and integrated blower to minimise dust emissions and energy loss.";
+as.technicalSpecs = {
+  "Air Circuit": "Closed-circuit air recycling (MVST / CR163 class)",
+  "Separation Principle": "Uniform falling grain curtain vs upward air velocity",
+  "Velocity Control": "Calibrated external throttle damper lever & quadrant",
+  "Dust Discharge": "Expansion settling chamber + horizontal auger + airlock",
+  "Inspection": "Bolted front sight-glass window on rising aspiration leg",
+};
+as.cardImage = "/assets/aspirator-diagrams/aspirator-card.jpg";
+as.image = "/assets/hero-cutouts/aspirator.webp";
+as.heroCutout = true;
+as.posterUrl = "/interactive-poster/aspirator/index.html";
+as.posterTitle = "Air-Recycling Aspirator (Buhler MVST / Cimbria CR163)";
+as.avatarId = "nadia";
+as.diagrams = ASPIRATOR_DIAGRAMS;
+as.hotspots = [
+  { n: "01", name: "Feed Hopper & Counterweighted Gate", fn: "Top inlet with balanced retarding gate spreading stock into a thin, even curtain across the channel.", x: 30, y: 20 },
+  { n: "02", name: "Rising Aspiration Channel & Sight Glass", fn: "Vertical separation leg with illuminated inspection window showing sound kernels falling past rising chaff.", x: 32, y: 46 },
+  { n: "03", name: "Air-Velocity Throttle Damper & Hood", fn: "Curved top hood fitted with an external calibrated quadrant lever setting exact upward air speed.", x: 52, y: 18 },
+  { n: "04", name: "Expansion Chamber & Discharge Auger", fn: "Wide settling chamber slowing air so light impurities drop into a bottom auger screw and rotary airlock.", x: 70, y: 50 },
+  { n: "05", name: "Recirculating Blower & Clean Outlet", fn: "Integrated centrifugal fan and return duct driving air back beneath the curtain above the clean-grain spout.", x: 48, y: 78 },
+];
+as.instructorTip = "Inspect the grain curtain through the sight glass every shift. If sound kernels start lifting over the hood, close the throttle damper one notch until only chaff and dust rise.";
+
+// Industrial Hammer Mill (EP-10) interactive 3D technical poster + SAGMA W3 PG44 diagram
+const hm = MACHINES.find((m) => m.code === "SAGMA-HM-500")!;
+hm.name = "Industrial Hammer Mill HM-500 (Pulverex / Granulex)";
+hm.shortSpec = "Free-Swinging Hammers | Quick-Change Screen | White Maize";
+hm.description = "Reduces whole white maize kernels, screenings and coarse milling fractions by high-velocity mechanical impact inside a teardrop grinding chamber. Hardened free-swinging hammers shatter incoming stock against serrated breaker plates until particles pass cleanly through the perforated screen.";
+hm.technicalSpecs = {
+  "OEM Reference Class": "Buhler Granulex / Pulverex 5 (AHBX series)",
+  "Grinding Mechanism": "Multi-disc horizontal rotor with free-swinging hammers",
+  "Screen & Liners": "270 deg quick-change perforated screen + breaker plates",
+  "Drive Arrangement": "Direct-coupled TEFC motor + twin pillow-block bearings",
+  "Safety & Prep": "Gravity feed diverter flap + magnetic tramp-iron trap",
+};
+hm.cardImage = "/assets/hammer-mill-diagrams/single-stage-hammer-grinder.png";
+hm.image = "/assets/hammer-mill-diagrams/single-stage-hammer-grinder.png";
+hm.posterUrl = "/interactive-poster/hammer-mill/index.html";
+hm.posterTitle = "Industrial Hammer Mill (Buhler Pulverex / Granulex)";
+hm.avatarId = "caleb";
+hm.diagrams = HAMMER_MILL_DIAGRAMS;
+hm.hotspots = [
+  { n: "01", name: "Gravity Feed Chute & Magnet Trap", fn: "Top inlet chute with reversible diverter flap and permanent magnet trap removing tramp iron before impact.", x: 30, y: 18 },
+  { n: "02", name: "Multi-Disc Rotor & Swinging Hammers", fn: "Balanced high-speed rotor discs carrying rows of hardened reversible steel hammers on outer pin rods.", x: 32, y: 48 },
+  { n: "03", name: "Perforated Screen & Breaker Plates", fn: "Curved quick-change grinding screen defining particle size below serrated upper impact breaker plates.", x: 38, y: 66 },
+  { n: "04", name: "Direct-Coupled Motor & Bearings", fn: "Heavy finned slate-blue drive motor connected through an elastomeric coupling and twin roller bearings.", x: 74, y: 46 },
+  { n: "05", name: "Teardrop Housing, Door & Skid Base", fn: "Sealed grinding casing with clamped inspection door, bottom aspirated hopper and anti-vibration skid base.", x: 48, y: 80 },
+];
+hm.instructorTip = "Clean the magnetic tramp-iron trap on every shift handover and never open the front service door until the rotor has come to a complete stop and the isolator is locked out.";
+
+// Combi Separator / Screen Cleaner (EP-11) interactive 3D technical poster + RGBA studio cutout
+const sp = MACHINES.find((m) => m.code === "SAGMA-SP-400")!;
+sp.name = "Combi Separator SP-400 (MTRD / DELTA 146)";
+sp.shortSpec = "Twin-Deck Screen + Air | Up to 100 t/h DELTA Class | Ball Cleaners";
+sp.description = "Performs high-capacity pre-cleaning, fine cleaning and grading of raw wheat and white maize by combining oscillating upper coarse scalping and lower fine sand decks with an integrated discharge-end air aspiration channel.";
+sp.technicalSpecs = {
+  "OEM Reference Class": "Buhler MTRD / MTKC & Cimbria DELTA 146 (up to 100 t/h)",
+  "Screen Decks": "Inclined upper scalping deck + lower fine sand deck",
+  "Sieve Cleaning": "Captive bouncing rubber ball-cleaner trays beneath deck",
+  "Oscillation Drive": "Twin counter-rotating vibromotors on rubber springs",
+  "Integrated Air Leg": "Discharge-end vertical aspiration + top exhaust hood",
+};
+sp.cardImage = "/assets/combi-separator-diagrams/delta-cleaner-card.jpg";
+sp.image = "/assets/hero-cutouts/combi-separator.webp";
+sp.heroCutout = true;
+sp.posterUrl = "/interactive-poster/combi-separator/index.html";
+sp.posterTitle = "Combi Separator (Buhler MTRD / Cimbria DELTA 146)";
+sp.avatarId = "nadia";
+sp.diagrams = COMBI_SEPARATOR_DIAGRAMS;
+sp.hotspots = [
+  { n: "01", name: "Inlet Hopper & Shaker Feeder", fn: "Top feed hopper feeding an oscillating shaker feeder that distributes stock across the full screen width.", x: 24, y: 20 },
+  { n: "02", name: "Upper Coarse Scalping Deck", fn: "Inclined perforated upper screen carrying straw, cobs and oversize debris off to the coarse reject chute.", x: 46, y: 40 },
+  { n: "03", name: "Lower Fine Deck & Ball Cleaners", fn: "Fine-mesh lower screen kept open by bouncing rubber balls separating sand and broken fines underneath.", x: 48, y: 58 },
+  { n: "04", name: "Twin Vibromotors & Rubber Springs", fn: "Counter-rotating eccentric motors oscillating the entire sieve shoe smoothly on four corner rubber springs.", x: 56, y: 48 },
+  { n: "05", name: "Aspiration Channel & Outlets", fn: "Discharge-end air leg lifting light chaff to the top exhaust manifold above separate clean, coarse and fine spouts.", x: 78, y: 42 },
+];
+sp.instructorTip = "Check rubber cleaner ball bounce and screen clamping wedges weekly. An uneven feed curtain from the shaker feeder cuts capacity and lets coarse impurities sneak into clean grain.";
+
+// Indented Cylinder Length Grader (EP-12) interactive 3D technical poster + RGBA studio cutout
+const ic = MACHINES.find((m) => m.code === "SAGMA-IC-250")!;
+ic.name = "Indented Cylinder IC-250 (LADB / HSR)";
+ic.shortSpec = "Ø600 mm Drum | Length Grading | 1.0 to 24 mm Grains";
+ic.description = "Grades wheat, oats and granular stock precisely by kernel length. Short or round weed seeds and broken kernels lodge inside deep-drawn teardrop pockets in the rotating cylinder wall, are lifted into an internal tilted catch trough, and are augered out separately from sound long grain.";
+ic.technicalSpecs = {
+  "OEM Reference Class": "Buhler LADB Ultratrieur & Cimbria HSR 1010 / 16010",
+  "Separation Basis": "Length and roundness grading (1.0 to 24 mm particles)",
+  "Cylinder Shell": "Rotating horizontal drum with deep-drawn teardrop pockets",
+  "Internal Rejects": "Eccentric U-shaped catch trough + full-length auger screw",
+  "Operator Tuning": "External trough-angle handwheel & degree quadrant scale",
+};
+ic.cardImage = "/assets/indented-cylinder-diagrams/indented-cylinder-card.jpg";
+ic.image = "/assets/hero-cutouts/indented-cylinder.webp";
+ic.heroCutout = true;
+ic.posterUrl = "/interactive-poster/indented-cylinder/index.html";
+ic.posterTitle = "Indented Cylinder (Buhler LADB Ultratrieur / Cimbria HSR)";
+ic.avatarId = "nadia";
+ic.diagrams = INDENTED_CYLINDER_DIAGRAMS;
+ic.hotspots = [
+  { n: "01", name: "Inlet Pedestal & Feed Spout", fn: "Left-hand pedestal housing receiving raw grain through a top chute and guiding it into the cylinder belly.", x: 16, y: 34 },
+  { n: "02", name: "Rotating Indented Cylinder Shell", fn: "Horizontal drum pressed with deep-drawn teardrop pockets lifting short broken kernels and round seeds upward.", x: 50, y: 42 },
+  { n: "03", name: "Internal Catch Trough & Auger", fn: "Tilted U-shaped trough catching lifted rejects and conveying them axially via a rotating spiral auger screw.", x: 52, y: 54 },
+  { n: "04", name: "Trough-Angle Handwheel & Quadrant", fn: "External handwheel and calibrated degree scale adjusting the catch-trough lip angle for clean cut-off.", x: 18, y: 54 },
+  { n: "05", name: "Drive Motor & Dual Outlets", fn: "Right-hand geared motor turning the cylinder and auger above twin discharge spouts for clean and reject streams.", x: 84, y: 56 },
+];
+ic.instructorTip = "Adjust the catch-trough handwheel slowly while sampling both spouts. Too high loses round weed seeds into clean wheat; too low carries good whole kernels into the reject auger.";
+
+// Batch 4a Roller Mill Family Variants (EP-13 to EP-17, parameterised $0 variants of RollerMill.jsx)
+const ROLLER_MILL_HERO_IMG = "/assets/hero-cutouts/roller-mill.webp";
+const ROLLER_MILL_CARD_IMG = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/RollerMill_oqbot3";
+
+const rm410 = MACHINES.find((m) => m.code === "SAGMA-RM-410")!;
+rm410.name = "Roller Mill 1st Break RM-410";
+rm410.hasCutaway = true;
+rm410.shortSpec = "1000 x 250 mm | Coarse Flutes | 2.5:1 Diff. | 0.55 mm Gap";
+rm410.description = "First break passage opening tempered wheat kernels gently between coarse spiral-fluted chilled-iron rolls to release large intact bran flakes and coarse semolina with minimal starch damage.";
+rm410.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (coarse break flutes)",
+  "Flute Specification": "4 to 5 flutes/cm, 1 in 7 (14%) spiral angle",
+  "Differential Ratio": "2.5:1 fast-to-slow shearing action",
+  "Nominal Nip Gap": "0.55 mm (micrometer dial + feeler gauge check)",
+  "Target Release": "Opened wheat halves, intact bran & coarse semolina",
+};
+rm410.cardImage = ROLLER_MILL_CARD_IMG;
+rm410.image = ROLLER_MILL_HERO_IMG;
+rm410.heroCutout = true;
+rm410.posterUrl = "/interactive-poster/roller-mill-1st-break/index.html";
+rm410.posterTitle = "Roller Mill 1st Break (RM-410)";
+rm410.avatarId = "caleb";
+rm410.diagrams = ROLLER_MILL_DIAGRAMS;
+rm410.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Level-sensed feed rolls spreading tempered wheat evenly across the 1000 mm roll width.", x: 26, y: 18 },
+  { n: "02", name: "Coarse Fluted 1st Break Rolls (2.5:1)", fn: "Coarse spiral flutes opening the wheat kernel cleanly while keeping bran flakes intact.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.55 mm)", fn: "Handwheel dial and pneumatic disengagement setting the open 1st Break clearance.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Multi-ribbed timing belt maintaining the 2.5:1 fast-to-slow shearing differential.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "V-sloped stainless hopper transferring opened stock to the plansifter pneumatic lift.", x: 56, y: 78 },
+];
+rm410.instructorTip = "Check parallelism across both ends of 1st Break with feeler gauges at start-up. Going too tight shreds bran early and pushes ash up through the rest of the mill.";
+
+const rm420 = MACHINES.find((m) => m.code === "SAGMA-RM-420")!;
+rm420.name = "Roller Mill 2nd Break RM-420";
+rm420.hasCutaway = true;
+rm420.shortSpec = "1000 x 250 mm | 7 to 10 Flutes/cm | 2.5:1 | 0.32 mm Gap";
+rm420.description = "Second break passage processing coarse overtails from 1st Break sifting to release prime coarse and medium semolina from opened wheat bran halves.";
+rm420.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (medium break flutes)",
+  "Flute Specification": "7 to 10 flutes/cm, 1 in 7 (14%) spiral angle",
+  "Differential Ratio": "2.5:1 fast-to-slow shearing action",
+  "Nominal Nip Gap": "0.32 mm (prime semolina release)",
+  "Target Release": "Prime coarse & medium semolina for purifiers",
+};
+rm420.cardImage = ROLLER_MILL_CARD_IMG;
+rm420.image = ROLLER_MILL_HERO_IMG;
+rm420.heroCutout = true;
+rm420.posterUrl = "/interactive-poster/roller-mill-2nd-break/index.html";
+rm420.posterTitle = "Roller Mill 2nd Break (RM-420)";
+rm420.avatarId = "caleb";
+rm420.diagrams = ROLLER_MILL_DIAGRAMS;
+rm420.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Sight-glass feeder distributing 1st Break sifter overtails across the full roll length.", x: 26, y: 18 },
+  { n: "02", name: "Medium Fluted 2nd Break Rolls (2.5:1)", fn: "Medium-density spiral flutes releasing prime semolina cleanly from bran halves.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.32 mm)", fn: "Micrometer handwheels and clamps holding tighter clearance for consistent release.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Positive timing belt driving the 2.5:1 shearing differential under full load.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Sanitary discharge hopper feeding 2nd Break stock and aspirated fines to sifting.", x: 56, y: 78 },
+];
+rm420.instructorTip = "Balance 1st and 2nd Break release tests every shift. Healthy 2nd Break stock feels granular and bright, not dusty or dark with chopped bran.";
+
+const rm430 = MACHINES.find((m) => m.code === "SAGMA-RM-430")!;
+rm430.name = "Roller Mill 3rd Break RM-430";
+rm430.hasCutaway = true;
+rm430.shortSpec = "1000 x 250 mm | 9 to 11 Flutes/cm | 2.5:1 | 0.16 mm Gap";
+rm430.description = "Third break scraping passage lifting residual endosperm cleanly from wheat bran flakes and secondary maize stock using fine spiral flutes and tight parallel gap control.";
+rm430.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (fine break flutes)",
+  "Flute Specification": "9 to 11 flutes/cm, 1 in 7 (14%) spiral angle",
+  "Differential Ratio": "2.5:1 fast-to-slow scraping action",
+  "Nominal Nip Gap": "0.16 mm (fine endosperm scraping)",
+  "Target Release": "Fine middlings & cleaner broad bran flakes",
+};
+rm430.cardImage = ROLLER_MILL_CARD_IMG;
+rm430.image = ROLLER_MILL_HERO_IMG;
+rm430.heroCutout = true;
+rm430.posterUrl = "/interactive-poster/roller-mill-3rd-break/index.html";
+rm430.posterTitle = "Roller Mill 3rd Break (RM-430)";
+rm430.avatarId = "caleb";
+rm430.diagrams = ROLLER_MILL_DIAGRAMS;
+rm430.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Swing-out feeder metering lighter 2nd Break bran stock uniformly into the nip.", x: 26, y: 18 },
+  { n: "02", name: "Fine Fluted 3rd Break Rolls (2.5:1)", fn: "Fine spiral flutes scraping remaining endosperm from bran flakes without shredding.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.16 mm)", fn: "Clock-face dial control maintaining close parallel pressure across both roll ends.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Ribbed timing belt delivering steady 2.5:1 scraping speed with low heat buildup.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Discharge hopper and aspiration pick-up routing scraped stock to the plansifter.", x: 56, y: 78 },
+];
+rm430.instructorTip = "Watch roll temperature closely on 3rd Break. Uneven nip pressure heats one end of the roll quickly and accelerates flute wear.";
+
+const rm440 = MACHINES.find((m) => m.code === "SAGMA-RM-440")!;
+rm440.name = "Roller Mill 4th Break RM-440";
+rm440.hasCutaway = true;
+rm440.shortSpec = "1000 x 250 mm | 11 to 13 Flutes/cm | 2.5:1 | 0.09 mm Gap";
+rm440.description = "Final break cleaning passage using high-density shallow spiral flutes to strip the last adhering endosperm off broad bran flakes prior to the bran finisher.";
+rm440.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (very fine break flutes)",
+  "Flute Specification": "11 to 13 flutes/cm, shallow spiral cut",
+  "Differential Ratio": "2.5:1 fast-to-slow scraping action",
+  "Nominal Nip Gap": "0.09 mm (final bran cleaning)",
+  "Target Release": "Cleaned bran flakes & low-ash fine dunst",
+};
+rm440.cardImage = ROLLER_MILL_CARD_IMG;
+rm440.image = ROLLER_MILL_HERO_IMG;
+rm440.heroCutout = true;
+rm440.posterUrl = "/interactive-poster/roller-mill-4th-break/index.html";
+rm440.posterTitle = "Roller Mill 4th Break (RM-440)";
+rm440.avatarId = "caleb";
+rm440.diagrams = ROLLER_MILL_DIAGRAMS;
+rm440.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Level-controlled feed rolls spreading flaky final-break bran gently across the nip.", x: 26, y: 18 },
+  { n: "02", name: "Very Fine Fluted 4th Break Rolls (2.5:1)", fn: "High-density shallow flutes performing final bran cleaning before the finisher.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.09 mm)", fn: "Micrometer dial setting close clearance without cutting dark bran specks into flour.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Enclosed timing belt sustaining consistent 2.5:1 scraping differential.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Low-ash discharge hopper routing cleaned bran flakes and fine dunst to sifting.", x: 56, y: 78 },
+];
+rm440.instructorTip = "On 4th Break, stop chasing the last percent of extraction if the stock turns grey. Protect flour colour and leave final dusting to the bran finisher.";
+
+const rm450 = MACHINES.find((m) => m.code === "SAGMA-RM-450")!;
+rm450.name = "Reduction Mill C1 RM-450";
+rm450.hasCutaway = true;
+rm450.shortSpec = "1000 x 250 mm | Smooth Matte Rolls | 1.25:1 | 0.06 mm Gap";
+rm450.description = "Primary reduction passage grinding clean purified wheat semolina and maize grits between frosted matte smooth chilled-iron rolls at a gentle 1.25:1 speed differential to produce bright patent flour.";
+rm450.technicalSpecs = {
+  "Roll Pack": "4 rolls, 1000 x 250 mm class (smooth chilled iron)",
+  "Surface Finish": "Frosted matte-blasted smooth finish (zero flutes)",
+  "Differential Ratio": "1.25:1 fast-to-slow gentle compression",
+  "Nominal Nip Gap": "0.06 mm (controlled starch damage)",
+  "Target Release": "Prime patent flour & soft breakable flakes",
+};
+rm450.cardImage = ROLLER_MILL_CARD_IMG;
+rm450.image = ROLLER_MILL_HERO_IMG;
+rm450.heroCutout = true;
+rm450.posterUrl = "/interactive-poster/reduction-mill-c1/index.html";
+rm450.posterTitle = "Reduction Mill C1 (RM-450)";
+rm450.avatarId = "caleb";
+rm450.diagrams = ROLLER_MILL_DIAGRAMS;
+rm450.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Level-sensed feed rolls presenting pure semolina uniformly into the smooth nip.", x: 26, y: 18 },
+  { n: "02", name: "Smooth Matte Reduction Rolls (1.25:1)", fn: "Frosted matte chilled-iron rolls compressing pure semolina into bright fine flour.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap (0.06 mm)", fn: "Fine pressure handwheels controlling starch damage and soft flake formation.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Timing belt and matched pulleys setting the gentle 1.25:1 reduction differential.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Full-width roll scrapers clearing pressed flakes above the stainless discharge hopper.", x: 56, y: 78 },
+];
+rm450.instructorTip = "Rub C1 stock lightly between thumb and forefinger. You want silky flour and crisp breakable flakes, not hard glassy discs that overload the detacher.";
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];

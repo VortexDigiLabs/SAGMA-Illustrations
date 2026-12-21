@@ -1,6 +1,6 @@
 # SAGMA Machine Illustrations: Master Handover (5-Machine Factory Edition)
 
-Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v13` | Completed: 7 / 71 (64 queued in `BATCH_QUEUE.json`)
+Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v14` | Completed: 17 / 71 (54 queued in `BATCH_QUEUE.json`)
 
 ## 1. Verified Paths on Disk
 - **Main PWA Repo:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-illustration-library-pwa`
@@ -13,7 +13,7 @@ Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v13` | Completed: 7 / 7
 - **Audit Script:** `C:\Users\PC 1\.gemini\config\skills\sagma-inside-things\scripts\audit-poster.mjs`
 - **Arena Generator Script:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-arena-sandbox\scripts\generate-machine.mjs` (reads `provider.arena.options.apiKey` at runtime from `C:\Users\PC 1\.config\opencode\opencode.json`; never hardcode or commit API keys)
 
-## 2. Completed & Verified Machines (7 Complete)
+## 2. Completed & Verified Machines (17 Complete)
 Full catalogue status lives in [machines-manifest.json](./machines-manifest.json).
 
 | Ep | Code | Machine (OEM Reference) | Arena Component | Poster Path | Local Reference Folder |
@@ -25,6 +25,16 @@ Full catalogue status lives in [machines-manifest.json](./machines-manifest.json
 | EP-05 | `SAGMA-WC-210` | Worm / Screw Conveyor (`NFAT / Cimbria CU300 / Dia 71`) | `ScrewConveyor.jsx` | `/interactive-poster/screw-conveyor/index.html` | `Screw Conveyor (Auger)\` |
 | EP-06 | `SAGMA-RM-400` | Four-Roller Mill (`Buhler Dolomit MDDP / Diorit MDDY`) | `RollerMill.jsx` | `/interactive-poster/roller-mill/index.html` | `Roller Mill\` |
 | EP-07 | `SAGMA-PS-820` | 8-Section Square Plansifter (`Buhler MPAJ / MPAV`) | `Plansifter.jsx` | `/interactive-poster/plansifter/index.html` | `Plansifter\` |
+| EP-08 | `SAGMA-DG-110` | Horizontal Maize Degerminator (`Buhler MHXL / MHXK`) | `Degerminator.jsx` | `/interactive-poster/degerminator/index.html` | `Degerminator\` |
+| EP-09 | `SAGMA-AS-210` | Air-Recycling Aspirator (`Buhler MVST / Cimbria CR163`) | `Aspirator.jsx` | `/interactive-poster/aspirator/index.html` | `Aspirator\` |
+| EP-10 | `SAGMA-HM-500` | Industrial Hammer Mill (`Buhler Granulex / Pulverex 5`) | `HammerMill.jsx` | `/interactive-poster/hammer-mill/index.html` | `Hammer Mill\` |
+| EP-11 | `SAGMA-SP-400` | Combi Separator (`Buhler MTRD / Cimbria DELTA 146`) | `CombiSeparator.jsx` | `/interactive-poster/combi-separator/index.html` | `Combi Separator (Screen Cleaner)\` |
+| EP-12 | `SAGMA-IC-250` | Indented Cylinder (`Buhler LADB / Cimbria HSR`) | `IndentedCylinder.jsx` | `/interactive-poster/indented-cylinder/index.html` | `Indented Cylinder\` |
+| EP-13 | `SAGMA-RM-410` | Roller Mill 1st Break (Coarse Flutes, 0.55 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/roller-mill-1st-break/index.html` | `Roller Mill\` |
+| EP-14 | `SAGMA-RM-420` | Roller Mill 2nd Break (7 to 10 flutes/cm, 0.32 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/roller-mill-2nd-break/index.html` | `Roller Mill\` |
+| EP-15 | `SAGMA-RM-430` | Roller Mill 3rd Break (9 to 11 flutes/cm, 0.16 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/roller-mill-3rd-break/index.html` | `Roller Mill\` |
+| EP-16 | `SAGMA-RM-440` | Roller Mill 4th Break (11 to 13 flutes/cm, 0.09 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/roller-mill-4th-break/index.html` | `Roller Mill\` |
+| EP-17 | `SAGMA-RM-450` | Reduction Mill C1 (Smooth Matte, 1.25:1, 0.06 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/reduction-mill-c1/index.html` | `Roller Mill\` |
 
 ## 3. Dark Industrial Studio Stage & Colab T4 Hero Cutouts
 - All 71 unit modals in `src/components/Portal.tsx` render over `.machine-hero-stage` (`#163d31` to `#0b1f18` radial gradient, subtle 32px/128px blueprint grid, faint `+` corner crosshairs, and soft floor glow).

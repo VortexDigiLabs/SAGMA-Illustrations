@@ -5,7 +5,7 @@
  *    which writes to the `sagma-offline-videos` cache from the page itself.
  * 3. Saved videos / posters are served from that cache when requested (cross-origin Cloudinary URLs).
  */
-const SHELL_CACHE = 'sagma-shell-v13';
+const SHELL_CACHE = 'sagma-shell-v14';
 const OFFLINE_CACHE = 'sagma-offline-videos';
 
 const SHELL_ASSETS = [

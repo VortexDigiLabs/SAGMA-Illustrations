@@ -218,3 +218,29 @@ body {
   height: auto;
   object-fit: contain;
 }
+
+/* ═════════ Directory Card Emerald Nameplate Ribbon ═════════ */
+.machine-card-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  max-width: 86%;
+  padding: 0.45rem 1.85rem 0.48rem 0.78rem;
+  background: linear-gradient(135deg, rgba(0, 56, 43, 0.94) 0%, rgba(19, 98, 63, 0.88) 100%);
+  backdrop-filter: blur(2px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+  filter: drop-shadow(0 3px 8px rgba(0, 36, 27, 0.25));
+}
+.machine-card-ribbon span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}

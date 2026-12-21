@@ -152,6 +152,11 @@ export const ROLLER_MILL_DIAGRAMS: MachineDiagram[] = [
     title: "Diagram 19: Break Roll Flute Size and Shape Geometry",
     url: "/assets/roller-mill-diagrams/diagram-19-flute-profile.png",
   },
+  {
+    id: "rm-diagram-20a",
+    title: "Diagram 20(a): Break Roll Spiral Flutes (1 in 7 / 14% Angle)",
+    url: "/assets/roller-mill-diagrams/diagram-20a-break-roll-spiral.png",
+  },
 ];
 
 export const PLANSIFTER_DIAGRAMS: MachineDiagram[] = [
@@ -194,6 +199,96 @@ export const PLANSIFTER_DIAGRAMS: MachineDiagram[] = [
     id: "ps-diagram-54",
     title: "Diagram 54: Nova System Y-Shaped Sieve Cleaners",
     url: "/assets/plansifter-diagrams/diagram-54-nova-sieve-cleaners.png",
+  },
+];
+
+export const DEGERMINATOR_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "dg-mhxl-degermer",
+    title: "Buhler MHXL Maize Debranner / Degermer Cutaway",
+    url: "/assets/degerminator-diagrams/buhler-mhxl-degermer.png",
+  },
+  {
+    id: "dg-mhxk-section",
+    title: "Buhler MHXK Type Maize Degerminator Section",
+    url: "/assets/degerminator-diagrams/buhler-mhxk-section.png",
+  },
+  {
+    id: "dg-beall-degerminator",
+    title: "Beall Cone-Type Maize Degerminator Reference",
+    url: "/assets/degerminator-diagrams/beall-degerminator.png",
+  },
+  {
+    id: "dg-mhxl-schematic",
+    title: "Buhler MHXL Degerminator Flow Schematic",
+    url: "/assets/degerminator-diagrams/buhler-mhxl-schematic.png",
+  },
+];
+
+export const ASPIRATOR_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "as-diagram-61",
+    title: "Diagram 61: Closed-Circuit Air-Recycling Aspirator",
+    url: "/assets/aspirator-diagrams/diagram-61-closed-circuit.png",
+  },
+  {
+    id: "as-modern-section",
+    title: "Modern Air-Recycling Aspirator Cross-Section",
+    url: "/assets/aspirator-diagrams/modern-aspirator-section.png",
+  },
+  {
+    id: "as-single-leg",
+    title: "Single-Leg Aspirator Principle (W3 PG16)",
+    url: "/assets/aspirator-diagrams/single-leg-aspirator.png",
+  },
+  {
+    id: "as-open-circuit",
+    title: "Open-Circuit Free-Standing Aspirator (W3 PG18)",
+    url: "/assets/aspirator-diagrams/open-circuit-aspirator.png",
+  },
+];
+
+export const HAMMER_MILL_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "hm-single-stage",
+    title: "Single-Stage Grinder with Free-Swinging Hammers (W3 PG44)",
+    url: "/assets/hammer-mill-diagrams/single-stage-hammer-grinder.png",
+  },
+  {
+    id: "hm-multi-stage",
+    title: "Multi-Stage Impact Grinder Cutaway (W3 PG45)",
+    url: "/assets/hammer-mill-diagrams/multi-stage-impact-grinder.jpg",
+  },
+];
+
+export const COMBI_SEPARATOR_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "sp-granostar-wheat",
+    title: "Granostar Grain Separator Cutaway (Wheat 3 PG5)",
+    url: "/assets/combi-separator-diagrams/granostar-wheat-separator.png",
+  },
+  {
+    id: "sp-granostar-maize",
+    title: "Granostar Grain Separator Cutaway (Maize 3 PG6)",
+    url: "/assets/combi-separator-diagrams/granostar-maize-separator.png",
+  },
+  {
+    id: "sp-diagram-78",
+    title: "Diagram 78: High-Efficiency Separator Flow",
+    url: "/assets/combi-separator-diagrams/diagram-78-high-efficiency.png",
+  },
+];
+
+export const INDENTED_CYLINDER_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "ic-principle",
+    title: "Indented Cylinder Separator Operating Principle (W3 PG10)",
+    url: "/assets/indented-cylinder-diagrams/indented-cylinder-principle.png",
+  },
+  {
+    id: "ic-ultra",
+    title: "Ultra Indented Cylinder Length Grader (W3 PG11)",
+    url: "/assets/indented-cylinder-diagrams/ultra-indented-cylinder.png",
   },
 ];
 

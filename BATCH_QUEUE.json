@@ -7,7 +7,7 @@
     {
       "batch": 3,
       "title": "Remaining Flagships and Top Cleaning Heroes",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 4.25,
       "machines": [
         { "episode": "EP-08", "code": "SAGMA-DG-110", "slug": "degerminator", "component": "Degerminator.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -19,15 +19,23 @@
     },
     {
       "batch": 4,
-      "title": "Roller Mill Family Variants (Zero-Cost Parameterised)",
-      "status": "pending",
+      "title": "Roller Mill Family Variants Part A (Zero-Cost Parameterised)",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 0.0,
       "machines": [
         { "episode": "EP-13", "code": "SAGMA-RM-410", "slug": "roller-mill-1st-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
         { "episode": "EP-14", "code": "SAGMA-RM-420", "slug": "roller-mill-2nd-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
         { "episode": "EP-15", "code": "SAGMA-RM-430", "slug": "roller-mill-3rd-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
         { "episode": "EP-16", "code": "SAGMA-RM-440", "slug": "roller-mill-4th-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
-        { "episode": "EP-17", "code": "SAGMA-RM-450", "slug": "reduction-mill-c1", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-17", "code": "SAGMA-RM-450", "slug": "reduction-mill-c1", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 }
+      ]
+    },
+    {
+      "batch": "4b",
+      "title": "Roller Mill Family Variants Part B (Zero-Cost Parameterised)",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 0.0,
+      "machines": [
         { "episode": "EP-18", "code": "SAGMA-RM-460", "slug": "reduction-mill-c2", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
         { "episode": "EP-19", "code": "SAGMA-RM-470", "slug": "reduction-mill-c3", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
         { "episode": "EP-20", "code": "SAGMA-RM-480", "slug": "sizing-roll", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
