@@ -46,7 +46,7 @@
     {
       "batch": 5,
       "title": "Sifter and Purifier Variants plus Dampener and Optical Sorter",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 1.7,
       "machines": [
         { "episode": "EP-23", "code": "SAGMA-PS-620", "slug": "plansifter-6-section", "component": "Plansifter.jsx", "mode": "variant", "baseComponent": "Plansifter.jsx", "estimatedArenaCostUsd": 0.0 },

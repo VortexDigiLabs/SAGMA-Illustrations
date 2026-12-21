@@ -3,11 +3,11 @@
   "lastUpdated": "2026-12-21",
   "liveUrl": "https://sagma-illustrations.vercel.app/",
   "githubRemote": "https://github.com/VortexDigiLabs/SAGMA-Illustrations.git",
-  "shellCache": "sagma-shell-v15",
+  "shellCache": "sagma-shell-v16",
   "headCommitBeforeHandover": "76d5c4f",
   "totalMachines": 71,
-  "completedCount": 22,
-  "remainingCount": 49,
+  "completedCount": 27,
+  "remainingCount": 44,
   "paths": {
     "pwaRepo": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-illustration-library-pwa",
     "arenaSandbox": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-arena-sandbox",
@@ -160,7 +160,12 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-27",
+      "arenaSlug": "optical-sorter",
+      "posterUrl": "/interactive-poster/optical-sorter/index.html",
+      "arenaComponent": "src/components/machines/OpticalSorter.jsx",
+      "referenceModel": "4-Chute RGB + SWIR Optical Sorter (Buhler SORTEX A / Cimbria SEA.IQ PLUS)",
       "localReferenceFolder": "Optical Sorter"
     },
     {
@@ -225,7 +230,12 @@
       "stage": "conditioning",
       "grainType": "Both",
       "art": "conveyor",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-26",
+      "arenaSlug": "intensive-dampener",
+      "posterUrl": "/interactive-poster/intensive-dampener/index.html",
+      "arenaComponent": "src/components/machines/IntensiveDampener.jsx",
+      "referenceModel": "Intensive Dampener (Buhler Turbolizer MOZL)",
       "localReferenceFolder": "Intensive Dampener & Moisture"
     },
     {
@@ -565,7 +575,12 @@
       "stage": "sifting",
       "grainType": "Wheat",
       "art": "sifter",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-23",
+      "arenaSlug": "plansifter-6-section",
+      "posterUrl": "/interactive-poster/plansifter-6-section/index.html",
+      "arenaComponent": "src/components/machines/Plansifter.jsx",
+      "referenceModel": "6-Section Square Plansifter Variant (MPAJ / MPAV-6)",
       "localReferenceFolder": null
     },
     {
@@ -575,7 +590,12 @@
       "stage": "sifting",
       "grainType": "White Maize",
       "art": "sifter",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-24",
+      "arenaSlug": "plansifter-4-section",
+      "posterUrl": "/interactive-poster/plansifter-4-section/index.html",
+      "arenaComponent": "src/components/machines/Plansifter.jsx",
+      "referenceModel": "4-Section Square Plansifter Variant (MPAJ / MPAV-4)",
       "localReferenceFolder": null
     },
     {
@@ -585,7 +605,12 @@
       "stage": "sifting",
       "grainType": "Wheat",
       "art": "sifter",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-25",
+      "arenaSlug": "purifier-twin-deck",
+      "posterUrl": "/interactive-poster/purifier-twin-deck/index.html",
+      "arenaComponent": "src/components/machines/SemolinaPurifier.jsx",
+      "referenceModel": "Twin-Deck Semolina Purifier Variant (W4 Diagram 59)",
       "localReferenceFolder": null
     },
     {

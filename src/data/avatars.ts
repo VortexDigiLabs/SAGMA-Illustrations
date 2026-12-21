@@ -292,6 +292,37 @@ export const INDENTED_CYLINDER_DIAGRAMS: MachineDiagram[] = [
   },
 ];
 
+export const INTENSIVE_DAMPENER_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "dm-buhler-intensive",
+    title: "Buhler Intensive Dampener & Water Dosing Circuit (W3 PG39)",
+    url: "/assets/intensive-dampener-diagrams/buhler-intensive-damper.png",
+  },
+  {
+    id: "dm-tri-rotor",
+    title: "Buhler Tri-Rotor Dampener Reference (W3 PG40)",
+    url: "/assets/intensive-dampener-diagrams/tri-rotor-damper.png",
+  },
+  {
+    id: "dm-simon-technovator",
+    title: "Simon Technovator Conditioning Reference (W3 PG38)",
+    url: "/assets/intensive-dampener-diagrams/simon-technovator.png",
+  },
+  {
+    id: "dm-water-wheel",
+    title: "Buhler Water-Wheel Damper Reference (W3 PG36)",
+    url: "/assets/intensive-dampener-diagrams/water-wheel-damper.jpg",
+  },
+];
+
+export const OPTICAL_SORTER_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "os-sea-iq-plus",
+    title: "Cimbria SEA.IQ PLUS Multi-Chute Optical Sorter Reference",
+    url: "/assets/optical-sorter-diagrams/sea-iq-plus-ref.jpg",
+  },
+];
+
 export const SAGMA_AVATARS: SagmaAvatar[] = [
   {
     id: "nadia",

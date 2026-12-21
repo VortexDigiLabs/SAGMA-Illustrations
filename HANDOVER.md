@@ -1,6 +1,6 @@
 # SAGMA Machine Illustrations: Master Handover (5-Machine Factory Edition)
 
-Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v15` | Completed: 22 / 71 (49 queued in `BATCH_QUEUE.json`)
+Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v16` | Completed: 27 / 71 (44 queued in `BATCH_QUEUE.json`)
 
 ## 1. Verified Paths on Disk
 - **Main PWA Repo:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-illustration-library-pwa`
@@ -13,7 +13,7 @@ Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v15` | Completed: 22 / 
 - **Audit Script:** `C:\Users\PC 1\.gemini\config\skills\sagma-inside-things\scripts\audit-poster.mjs`
 - **Arena Generator Script:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-arena-sandbox\scripts\generate-machine.mjs` (reads `provider.arena.options.apiKey` at runtime from `C:\Users\PC 1\.config\opencode\opencode.json`; never hardcode or commit API keys)
 
-## 2. Completed & Verified Machines (22 Complete)
+## 2. Completed & Verified Machines (27 Complete)
 Full catalogue status lives in [machines-manifest.json](./machines-manifest.json).
 
 | Ep | Code | Machine (OEM Reference) | Arena Component | Poster Path | Local Reference Folder |
@@ -40,6 +40,11 @@ Full catalogue status lives in [machines-manifest.json](./machines-manifest.json
 | EP-20 | `SAGMA-RM-480` | Sizing Roll (10 to 12 flutes/cm, 1.5:1, 0.14 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/sizing-roll/index.html` | `Roller Mill\` |
 | EP-21 | `SAGMA-MD-200` | Maize Break Mill (Coarse 3 to 4 flutes/cm, 0.65 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/maize-break-mill/index.html` | `Roller Mill\` |
 | EP-22 | `SAGMA-MD-220` | Maize Reduction Mill (7 to 9 flutes/cm, 2.0:1, 0.18 mm) | `RollerMill.jsx` (variant) | `/interactive-poster/maize-reduction-mill/index.html` | `Roller Mill\` |
+| EP-23 | `SAGMA-PS-620` | 6-Section Square Plansifter (`MPAJ / MPAV-6`) | `Plansifter.jsx` (variant) | `/interactive-poster/plansifter-6-section/index.html` | `Plansifter\` |
+| EP-24 | `SAGMA-PS-420` | 4-Section Square Plansifter (`MPAJ / MPAV-4`) | `Plansifter.jsx` (variant) | `/interactive-poster/plansifter-4-section/index.html` | `Plansifter\` |
+| EP-25 | `SAGMA-PF-205` | Purifier Twin Deck (`W4 Diagram 59`) | `SemolinaPurifier.jsx` (variant) | `/interactive-poster/purifier-twin-deck/index.html` | `Grain Purifier\` |
+| EP-26 | `SAGMA-DM-140` | Intensive Dampener (`Buhler Turbolizer MOZL`) | `IntensiveDampener.jsx` | `/interactive-poster/intensive-dampener/index.html` | `Intensive Dampener & Moisture\` |
+| EP-27 | `SAGMA-OS-500` | Optical Sorter (`SORTEX A / SEA.IQ PLUS`) | `OpticalSorter.jsx` | `/interactive-poster/optical-sorter/index.html` | `Optical Sorter\` |
 
 ## 3. Dark Industrial Studio Stage & Colab T4 Hero Cutouts
 - All 71 unit modals in `src/components/Portal.tsx` render over `.machine-hero-stage` (`#163d31` to `#0b1f18` radial gradient, subtle 32px/128px blueprint grid, faint `+` corner crosshairs, and soft floor glow).

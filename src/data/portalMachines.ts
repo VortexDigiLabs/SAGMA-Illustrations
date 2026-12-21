@@ -7,6 +7,8 @@ import {
   DESTONER_CLOUDINARY_DIAGRAMS,
   HAMMER_MILL_DIAGRAMS,
   INDENTED_CYLINDER_DIAGRAMS,
+  INTENSIVE_DAMPENER_DIAGRAMS,
+  OPTICAL_SORTER_DIAGRAMS,
   PLANSIFTER_DIAGRAMS,
   PURIFIER_DIAGRAMS,
   ROLLER_MILL_DIAGRAMS,
@@ -824,6 +826,146 @@ md220.hotspots = [
   { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "V-sloped hopper with exhaust pick-up moving warm super maize meal to sifting.", x: 56, y: 78 },
 ];
 md220.instructorTip = "Sample MD-220 meal on your hand sieve every two hours to confirm granulation matches super maize meal specs without overheating the flutes.";
+
+// Batch 5: Plansifter & Purifier Variants (EP-23 to EP-25, $0) + Intensive Dampener (EP-26) + Optical Sorter (EP-27)
+const ps620 = MACHINES.find((m) => m.code === "SAGMA-PS-620")!;
+ps620.name = "Plansifter 6-Section PS-620";
+ps620.hasCutaway = true;
+ps620.shortSpec = "6 Sections | 28 Frames | 51 to 63 m² | 5.5 to 7.5 kW";
+ps620.description = "Six-section square plansifter classifying wheat break and reduction stocks into flour, semolina, middlings and bran using horizontal gyratory motion across three compartments per side of the central drive bay.";
+ps620.technicalSpecs = {
+  "Sections & Sieves": "6 compartments (3 front + 3 rear), 28 frames class",
+  "Net Sifting Area": "51 to 63 m² (MPAJ / MPAV-6 class)",
+  "Gyratory Drive": "5.5 to 7.5 kW vertical motor + swing counterweight",
+  "Suspension & Hygiene": "4 corner fibreglass cane clusters + Nova Y-cleaners",
+  "Flow Role": "Medium-capacity wheat break & reduction sifting",
+};
+ps620.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Plansifter_wbpfix";
+ps620.image = "/assets/hero-cutouts/plansifter.webp";
+ps620.heroCutout = true;
+ps620.posterUrl = "/interactive-poster/plansifter-6-section/index.html";
+ps620.posterTitle = "6-Section Square Plansifter (PS-620)";
+ps620.avatarId = "nadia";
+ps620.diagrams = PLANSIFTER_DIAGRAMS;
+ps620.hotspots = [
+  { n: "01", name: "Overhead Hanger Beams & Fibreglass Canes", fn: "Four corner cane clusters suspending the gyrating 6-section cabinet from steel beams.", x: 22, y: 18 },
+  { n: "02", name: "Flexible Inlet Sleeves & Feed Deck", fn: "Six overhead feed spouts joined by flexible ribbed inlet socks to the gyrating roof.", x: 56, y: 20 },
+  { n: "03", name: "6-Section NovaTec Sieve Stacks", fn: "Six insulated compartments stacked with synthetic sieve frames and bypass channels.", x: 34, y: 50 },
+  { n: "04", name: "Central Vertical Motor & Eccentric Drive", fn: "Cast centre drive bay housing the vertical motor, shaft and eccentric counterweight.", x: 52, y: 48 },
+  { n: "05", name: "Nova Sieve Cleaners & Discharge Socks", fn: "Y-shaped Nova sieve cleaners preventing blinding above flexible floor discharge socks.", x: 64, y: 82 },
+];
+ps620.instructorTip = "Balance feed load evenly across all six compartments so the counterweight keeps a smooth circular throw without knocking the suspension canes.";
+
+const ps420 = MACHINES.find((m) => m.code === "SAGMA-PS-420")!;
+ps420.name = "Plansifter 4-Section PS-420";
+ps420.hasCutaway = true;
+ps420.shortSpec = "4 Sections | White Maize Line | 34 to 42 m² | 4.0 to 5.5 kW";
+ps420.description = "Compact four-section square plansifter tailored for white maize lines, separating ground stock into bright super maize meal, special meal, grits, samp fines and bran fractions.";
+ps420.technicalSpecs = {
+  "Sections & Sieves": "4 compartments (2 front + 2 rear), compact square",
+  "Net Sifting Area": "34 to 42 m² (MPAJ / MPAV-4 class)",
+  "Gyratory Drive": "4.0 to 5.5 kW vertical motor + swing counterweight",
+  "Suspension & Hygiene": "4 corner fibreglass cane clusters + Nova Y-cleaners",
+  "Flow Role": "Dedicated white maize meal grading sifter",
+};
+ps420.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Plansifter_wbpfix";
+ps420.image = "/assets/hero-cutouts/plansifter.webp";
+ps420.heroCutout = true;
+ps420.posterUrl = "/interactive-poster/plansifter-4-section/index.html";
+ps420.posterTitle = "4-Section Square Plansifter (PS-420)";
+ps420.avatarId = "nadia";
+ps420.diagrams = PLANSIFTER_DIAGRAMS;
+ps420.hotspots = [
+  { n: "01", name: "Overhead Hanger Beams & Fibreglass Canes", fn: "Flexible fibreglass cane clusters suspending the compact 4-section maize cabinet.", x: 22, y: 18 },
+  { n: "02", name: "Flexible Inlet Sleeves & Feed Deck", fn: "Overhead white maize spouts coupled via flexible inlet socks to the gyrating roof.", x: 56, y: 20 },
+  { n: "03", name: "4-Section NovaTec Sieve Stacks", fn: "Four compartments grading white maize meal, grits, samp fines and bran fractions.", x: 34, y: 50 },
+  { n: "04", name: "Central Vertical Motor & Eccentric Drive", fn: "Rigid centre bay holding the vertical motor, shaft and eccentric counterweight.", x: 52, y: 48 },
+  { n: "05", name: "Nova Sieve Cleaners & Discharge Socks", fn: "Y-shaped Nova sieve cleaners keeping maize meal meshes open above discharge socks.", x: 64, y: 82 },
+];
+ps420.instructorTip = "Inspect white maize meal tailing sieves for condensation buildup after warm reduction passes, and replace worn Nova cleaner pads promptly.";
+
+const pf205 = MACHINES.find((m) => m.code === "SAGMA-PF-205")!;
+pf205.name = "Purifier Twin Deck PF-205";
+pf205.hasCutaway = true;
+pf205.shortSpec = "Twin Deck | 2 Oscillating Sieves | 16 Air Gates | Wheat";
+pf205.description = "Two-deck semolina purifier separating loose bran and beeswing from pure wheat semolina using two stacked oscillating sieve decks combined with controlled upward aspiration air (SAGMA W4 Diagram 59).";
+pf205.technicalSpecs = {
+  "Deck Configuration": "2 stacked oscillating sieve decks (twin-deck class)",
+  "Drive & Stroke": "2 x 0.18 kW vibromotors at 590 rpm, 7 deg, 0 to 9 mm",
+  "Aspiration Control": "16 compartment air gates + main exhaust throttle",
+  "Curriculum Reference": "SAGMA Wheat 4 Diagram 59 (Two-Deck Purifier)",
+  "Grain Type": "Wheat Semolina Purification",
+};
+pf205.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Hero_Img_gu3i67";
+pf205.image = "/assets/hero-cutouts/purifier.webp";
+pf205.heroCutout = true;
+pf205.posterUrl = "/interactive-poster/purifier-twin-deck/index.html";
+pf205.posterTitle = "Purifier Twin Deck (PF-205)";
+pf205.avatarId = "nadia";
+pf205.diagrams = PURIFIER_DIAGRAMS;
+pf205.hotspots = [
+  { n: "01", name: "Product Inlet & Feed Gate", fn: "Head-end inlet chute and spreader plate laying an even curtain across the upper deck.", x: 24, y: 24 },
+  { n: "02", name: "Air Hood & 16 Aspiration Gates", fn: "Streamlined hood with 16 compartment air valves balancing upward air velocity.", x: 56, y: 22 },
+  { n: "03", name: "Twin Oscillating Sieve Decks", fn: "Two stacked sieve decks grading wheat semolina by purity with brush cleaners.", x: 52, y: 52 },
+  { n: "04", name: "7-Degree Twin Vibromotors & Springs", fn: "Counter-rotating vibromotors oscillating the twin-deck box on four hollow rubber springs.", x: 25, y: 70 },
+  { n: "05", name: "Throughs Hopper & Overtails Box", fn: "Reciprocating throughs channel for clean semolina and tail-end overtails box.", x: 78, y: 74 },
+];
+pf205.instructorTip = "On a twin-deck purifier, keep the upper deck lightly loaded so upward air fluidises the bed cleanly and lifts beeswing without starving the lower grading deck.";
+
+const dm140 = MACHINES.find((m) => m.code === "SAGMA-DM-140")!;
+dm140.name = "Intensive Dampener DM-140 (MOZL)";
+dm140.hasCutaway = true;
+dm140.shortSpec = "Turbolizer MOZL | +/-0.2% H2O | High-Speed Paddle Rotor";
+dm140.description = "Applies precise metered conditioning water to wheat and white maize inside a high-speed horizontal cylindrical paddle mixer so kernels absorb moisture uniformly before tempering rest.";
+dm140.technicalSpecs = {
+  "OEM Reference Class": "Buhler Turbolizer MOZL (Wheat 3 PG39)",
+  "Moisture Accuracy": "+/-0.2% H2O with metered water dosing manifold",
+  "Mixing Trough": "1560 x 440 mm brushed stainless cylindrical barrel",
+  "Rotor Design": "Helical infeed scroll + 24 pitched mixing paddles",
+  "Dosing Controls": "Vertical rotameter, solenoid valve & brass nozzles",
+};
+dm140.cardImage = "/assets/intensive-dampener-diagrams/buhler-intensive-damper-card.jpg";
+dm140.image = "/assets/intensive-dampener-diagrams/buhler-intensive-damper.png";
+dm140.posterUrl = "/interactive-poster/intensive-dampener/index.html";
+dm140.posterTitle = "Intensive Dampener (Buhler MOZL)";
+dm140.avatarId = "thabo";
+dm140.diagrams = INTENSIVE_DAMPENER_DIAGRAMS;
+dm140.hotspots = [
+  { n: "01", name: "Gravity Inlet & Water Dosing Manifold", fn: "Top-left chute with rotameter sight glass, solenoid valve and brass injection nozzles.", x: 26, y: 24 },
+  { n: "02", name: "Stainless Cylindrical Mixing Trough", fn: "Sealed 1.56 m horizontal stainless barrel with removable front-upper inspection shell.", x: 48, y: 42 },
+  { n: "03", name: "High-Speed Paddle & Flight Rotor", fn: "Heavy twin-bearing shaft with helical infeed scroll and pitched mixing paddles.", x: 48, y: 56 },
+  { n: "04", name: "Finned V-Belt Drive Motor & Guard", fn: "Slate-blue TEFC motor on tensioning slide base driving enclosed multi-groove V-belts.", x: 78, y: 48 },
+  { n: "05", name: "Structural Stand & Grain Outlet", fn: "Bolted steel pedestal stand and bottom-right flanged conditioned-grain chute.", x: 64, y: 76 },
+];
+dm140.instructorTip = "Flush the brass water nozzles and check rotameter flow linearity weekly. For white maize, keep conditioning rest short so moisture softens the hull without toughening the germ.";
+
+const os500 = MACHINES.find((m) => m.code === "SAGMA-OS-500")!;
+os500.name = "Optical Sorter OS-500 (SORTEX / SEA.IQ+)";
+os500.hasCutaway = true;
+os500.shortSpec = "RGB + SWIR | 4 Chutes | Air-Ejector Defect Rejection";
+os500.description = "Inspects every falling wheat and white maize kernel across four inclined gravity chutes using dual-sided RGB and SWIR cameras, firing high-speed compressed-air jets to eject discoloured and mycotoxin-suspect defects.";
+os500.technicalSpecs = {
+  "OEM Reference Class": "Buhler SORTEX A / Cimbria SEA.IQ PLUS",
+  "Sorting Chutes": "4 inclined grooved stainless chutes (monolayer feed)",
+  "Optical Sensing": "Dual-sided RGB + multi-frequency SWIR line-scan",
+  "Rejection Mechanism": "High-speed pneumatic air-ejector bank + splitter",
+  "Safety Impact": "Ejects discoloured, broken & mycotoxin-suspect grain",
+};
+os500.cardImage = "/assets/optical-sorter-diagrams/optical-sorter-card.jpg";
+os500.image = "/assets/hero-cutouts/optical-sorter.webp";
+os500.heroCutout = true;
+os500.posterUrl = "/interactive-poster/optical-sorter/index.html";
+os500.posterTitle = "Optical Sorter (SORTEX A / SEA.IQ PLUS)";
+os500.avatarId = "nadia";
+os500.diagrams = OPTICAL_SORTER_DIAGRAMS;
+os500.hotspots = [
+  { n: "01", name: "Top Feed Hoppers & 4 Vibratory Feeders", fn: "Four upper product hoppers and oscillating feeder trays spreading an even monolayer.", x: 46, y: 18 },
+  { n: "02", name: "Four Inclined Gravity Sorting Chutes", fn: "Steep grooved stainless chutes accelerating kernels cleanly into the free-fall scan zone.", x: 44, y: 38 },
+  { n: "03", name: "Dual-Sided RGB + NIR Inspection Box", fn: "LED lighting bars and line-scan cameras checking colour and mycotoxin defects.", x: 56, y: 50 },
+  { n: "04", name: "Pneumatic Air-Ejector Bank & Splitter", fn: "Solenoid air jets kicking defective kernels cleanly over the accept/reject splitter.", x: 60, y: 66 },
+  { n: "05", name: "HMI Console, Cabinet & Dual Outlets", fn: "Touchscreen operator console and separate front Accept / rear Reject discharge hoppers.", x: 76, y: 58 },
+];
+os500.instructorTip = "Keep the optical viewing glass spotless and inspect reject stream samples every shift. Too many good kernels in rejects means ejector timing or air pressure needs tuning.";
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];
