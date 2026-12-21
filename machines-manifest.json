@@ -3,11 +3,11 @@
   "lastUpdated": "2026-12-21",
   "liveUrl": "https://sagma-illustrations.vercel.app/",
   "githubRemote": "https://github.com/VortexDigiLabs/SAGMA-Illustrations.git",
-  "shellCache": "sagma-shell-v12",
+  "shellCache": "sagma-shell-v13",
   "headCommitBeforeHandover": "76d5c4f",
   "totalMachines": 71,
-  "completedCount": 5,
-  "remainingCount": 66,
+  "completedCount": 7,
+  "remainingCount": 64,
   "paths": {
     "pwaRepo": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-illustration-library-pwa",
     "arenaSandbox": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-arena-sandbox",
@@ -275,7 +275,12 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "roller",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-06",
+      "arenaSlug": "roller-mill",
+      "posterUrl": "/interactive-poster/roller-mill/index.html",
+      "arenaComponent": "src/components/machines/RollerMill.jsx",
+      "referenceModel": "Four-Roller Mill (Buhler Dolomit MDDP / Diorit MDDY)",
       "localReferenceFolder": "Roller Mill"
     },
     {
@@ -455,7 +460,12 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "sifter",
-      "status": "pending",
+      "status": "completed",
+      "episode": "EP-07",
+      "arenaSlug": "plansifter",
+      "posterUrl": "/interactive-poster/plansifter/index.html",
+      "arenaComponent": "src/components/machines/Plansifter.jsx",
+      "referenceModel": "8-Section Square Plansifter (Buhler MPAJ / MPAV)",
       "localReferenceFolder": "Plansifter"
     },
     {

@@ -1,0 +1,168 @@
+{
+  "description": "Pre-scheduled 5-machine batch queue covering all 64 remaining SAGMA machines (EP-08 to EP-71).",
+  "totalQueued": 64,
+  "arenaHeroCount": 43,
+  "variantCount": 21,
+  "batches": [
+    {
+      "batch": 3,
+      "title": "Remaining Flagships and Top Cleaning Heroes",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 4.25,
+      "machines": [
+        { "episode": "EP-08", "code": "SAGMA-DG-110", "slug": "degerminator", "component": "Degerminator.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-09", "code": "SAGMA-AS-210", "slug": "aspirator", "component": "Aspirator.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-10", "code": "SAGMA-HM-500", "slug": "hammer-mill", "component": "HammerMill.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-11", "code": "SAGMA-SP-400", "slug": "combi-separator", "component": "CombiSeparator.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-12", "code": "SAGMA-IC-250", "slug": "indented-cylinder", "component": "IndentedCylinder.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 4,
+      "title": "Roller Mill Family Variants (Zero-Cost Parameterised)",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 0.0,
+      "machines": [
+        { "episode": "EP-13", "code": "SAGMA-RM-410", "slug": "roller-mill-1st-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-14", "code": "SAGMA-RM-420", "slug": "roller-mill-2nd-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-15", "code": "SAGMA-RM-430", "slug": "roller-mill-3rd-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-16", "code": "SAGMA-RM-440", "slug": "roller-mill-4th-break", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-17", "code": "SAGMA-RM-450", "slug": "reduction-mill-c1", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-18", "code": "SAGMA-RM-460", "slug": "reduction-mill-c2", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-19", "code": "SAGMA-RM-470", "slug": "reduction-mill-c3", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-20", "code": "SAGMA-RM-480", "slug": "sizing-roll", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-21", "code": "SAGMA-MD-200", "slug": "maize-break-mill", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-22", "code": "SAGMA-MD-220", "slug": "maize-reduction-mill", "component": "RollerMill.jsx", "mode": "variant", "baseComponent": "RollerMill.jsx", "estimatedArenaCostUsd": 0.0 }
+      ]
+    },
+    {
+      "batch": 5,
+      "title": "Sifter and Purifier Variants plus Dampener and Optical Sorter",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 1.7,
+      "machines": [
+        { "episode": "EP-23", "code": "SAGMA-PS-620", "slug": "plansifter-6-section", "component": "Plansifter.jsx", "mode": "variant", "baseComponent": "Plansifter.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-24", "code": "SAGMA-PS-420", "slug": "plansifter-4-section", "component": "Plansifter.jsx", "mode": "variant", "baseComponent": "Plansifter.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-25", "code": "SAGMA-PF-205", "slug": "purifier-twin-deck", "component": "SemolinaPurifier.jsx", "mode": "variant", "baseComponent": "SemolinaPurifier.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-26", "code": "SAGMA-DM-140", "slug": "intensive-dampener", "component": "IntensiveDampener.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-27", "code": "SAGMA-OS-500", "slug": "optical-sorter", "component": "OpticalSorter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 6,
+      "title": "Intake and Cleaning Core Heroes",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 4.25,
+      "machines": [
+        { "episode": "EP-28", "code": "SAGMA-SC-160", "slug": "drum-pre-cleaner", "component": "DrumPreCleaner.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-29", "code": "SAGMA-SR-180", "slug": "scourer", "component": "Scourer.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-30", "code": "SAGMA-MS-120", "slug": "magnetic-separator", "component": "MagneticSeparator.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-31", "code": "SAGMA-IP-100", "slug": "intake-pit-grid", "component": "IntakePitGrid.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-32", "code": "SAGMA-DC-320", "slug": "dust-cyclone", "component": "DustCyclone.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 7,
+      "title": "Roller Milling and Pneumatic Auxiliaries",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 4.25,
+      "machines": [
+        { "episode": "EP-33", "code": "SAGMA-DT-100", "slug": "impact-detacher", "component": "ImpactDetacher.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-34", "code": "SAGMA-ET-120", "slug": "entoleter", "component": "Entoleter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-35", "code": "SAGMA-BB-150", "slug": "bran-finisher", "component": "BranFinisher.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-36", "code": "SAGMA-AL-310", "slug": "airlock-valve", "component": "AirlockValve.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-37", "code": "SAGMA-BF-700", "slug": "bag-filter", "component": "BagFilter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 8,
+      "title": "Storage Silos and Flow Scales",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 1.7,
+      "machines": [
+        { "episode": "EP-38", "code": "SAGMA-RS-900", "slug": "raw-grain-silo", "component": "GrainSilo.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-39", "code": "SAGMA-TB-600", "slug": "tempering-bin", "component": "GrainSilo.jsx", "mode": "variant", "baseComponent": "GrainSilo.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-40", "code": "SAGMA-BS-500", "slug": "blending-bin", "component": "GrainSilo.jsx", "mode": "variant", "baseComponent": "GrainSilo.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-41", "code": "SAGMA-FS-240", "slug": "flow-balancer", "component": "FlowScale.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-42", "code": "SAGMA-FW-200", "slug": "flow-scale", "component": "FlowScale.jsx", "mode": "variant", "baseComponent": "FlowScale.jsx", "estimatedArenaCostUsd": 0.0 }
+      ]
+    },
+    {
+      "batch": 9,
+      "title": "QA, Dosing and Bagging Heroes",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 4.25,
+      "machines": [
+        { "episode": "EP-43", "code": "SAGMA-BG-400", "slug": "open-mouth-bagger", "component": "OpenMouthBagger.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-44", "code": "SAGMA-BG-250", "slug": "valve-bagger", "component": "ValveBagger.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-45", "code": "SAGMA-PK-100", "slug": "retail-packer", "component": "RetailPacker.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-46", "code": "SAGMA-FD-100", "slug": "micro-ingredient-feeder", "component": "MicroFeeder.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-47", "code": "SAGMA-MD-300", "slug": "metal-detector", "component": "MetalDetector.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 10,
+      "title": "Sifting, Classification and Blending Heroes",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 4.25,
+      "machines": [
+        { "episode": "EP-48", "code": "SAGMA-CS-110", "slug": "check-sifter", "component": "CheckSifter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-49", "code": "SAGMA-CS-210", "slug": "centrifugal-sifter", "component": "CentrifugalSifter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-50", "code": "SAGMA-VS-240", "slug": "vibro-separator", "component": "VibroSeparator.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-51", "code": "SAGMA-AS-260", "slug": "air-classifier", "component": "AirClassifier.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-52", "code": "SAGMA-MX-250", "slug": "batch-blender", "component": "BatchBlender.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 11,
+      "title": "Conditioning Controls and Check-Weighing",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 3.4,
+      "machines": [
+        { "episode": "EP-53", "code": "SAGMA-TS-260", "slug": "tempered-grain-scale", "component": "FlowScale.jsx", "mode": "variant", "baseComponent": "FlowScale.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-54", "code": "SAGMA-CW-150", "slug": "check-weigher", "component": "CheckWeigher.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-55", "code": "SAGMA-MC-220", "slug": "moisture-controller", "component": "MoistureController.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-56", "code": "SAGMA-WS-130", "slug": "water-flow-meter", "component": "WaterFlowMeter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-57", "code": "SAGMA-SM-330", "slug": "steam-conditioner", "component": "SteamConditioner.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 12,
+      "title": "Pneumatics, Roll Gap Control and Sifting Variants",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 1.7,
+      "machines": [
+        { "episode": "EP-58", "code": "SAGMA-PN-300", "slug": "pneumatic-fan", "component": "PneumaticFan.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-59", "code": "SAGMA-RG-100", "slug": "roll-gap-controller", "component": "RollGapController.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-60", "code": "SAGMA-BD-130", "slug": "bran-duster", "component": "BranFinisher.jsx", "mode": "variant", "baseComponent": "BranFinisher.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-61", "code": "SAGMA-SG-180", "slug": "semolina-grader", "component": "SemolinaPurifier.jsx", "mode": "variant", "baseComponent": "SemolinaPurifier.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-62", "code": "SAGMA-GR-140", "slug": "grits-aspirator", "component": "Aspirator.jsx", "mode": "variant", "baseComponent": "Aspirator.jsx", "estimatedArenaCostUsd": 0.0 }
+      ]
+    },
+    {
+      "batch": 13,
+      "title": "End-of-Line Packing, Cleaners and Flour Collector",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 2.55,
+      "machines": [
+        { "episode": "EP-63", "code": "SAGMA-FC-200", "slug": "flour-collector", "component": "DustCyclone.jsx", "mode": "variant", "baseComponent": "DustCyclone.jsx", "estimatedArenaCostUsd": 0.0 },
+        { "episode": "EP-64", "code": "SAGMA-SV-300", "slug": "sieve-cleaner-set", "component": "SieveCleanerSet.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-65", "code": "SAGMA-SW-220", "slug": "bag-sewing-unit", "component": "BagSewingUnit.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-66", "code": "SAGMA-PL-500", "slug": "robotic-palletiser", "component": "RoboticPalletiser.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    },
+    {
+      "batch": 14,
+      "title": "Quality Assurance Laboratory Suite",
+      "status": "pending",
+      "estimatedTotalArenaCostUsd": 4.25,
+      "machines": [
+        { "episode": "EP-67", "code": "SAGMA-NI-100", "slug": "nir-analyser", "component": "NirAnalyser.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-68", "code": "SAGMA-FN-110", "slug": "falling-number-tester", "component": "FallingNumberTester.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-69", "code": "SAGMA-GL-120", "slug": "gluten-washer", "component": "GlutenWasher.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-70", "code": "SAGMA-MY-130", "slug": "mycotoxin-reader", "component": "MycotoxinReader.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
+        { "episode": "EP-71", "code": "SAGMA-FS-140", "slug": "farinograph", "component": "Farinograph.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 }
+      ]
+    }
+  ]
+}

@@ -116,6 +116,87 @@ export const SCREW_CONVEYOR_DIAGRAMS: MachineDiagram[] = [
   },
 ];
 
+export const ROLLER_MILL_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "rm-m4-dia11",
+    title: "Diagram 11: Modern Four-Roller Mill Cross-Section",
+    url: `${CLOUD_BASE}/M4_DIAGRAM_11_-_Modern_Rollermill_uxkcyu`,
+  },
+  {
+    id: "rm-m4-dia09",
+    title: "Diagram 9: Buhler MDDB Diagonal Roller Mill",
+    url: `${CLOUD_BASE}/M4_DIAGRAM_9_-_B%C3%BChler_MDDB_Rollermill_hotpa2`,
+  },
+  {
+    id: "rm-m4-dia10",
+    title: "Diagram 10: Simon Type H Diagonal Roller Mill",
+    url: `${CLOUD_BASE}/M4_DIAGRAM_10_-_SIMON_TYPE_H_DIAGONAL_ROLLERMILL_zpw4ue`,
+  },
+  {
+    id: "rm-diagram-08a",
+    title: "Diagram 8(a): Buhler Airtronic MDDK Nip Adjustment Dial",
+    url: "/assets/roller-mill-diagrams/diagram-08a-nip-adjustment.png",
+  },
+  {
+    id: "rm-diagram-10",
+    title: "Diagram 10 (W4): Buhler MDDK Feed Mechanism & Level Sensor",
+    url: "/assets/roller-mill-diagrams/diagram-10-feed-mechanism.png",
+  },
+  {
+    id: "rm-diagram-17",
+    title: "Diagram 17: Quick-Change Buhler Roll Pack Assembly",
+    url: "/assets/roller-mill-diagrams/diagram-17-roll-pack.png",
+  },
+  {
+    id: "rm-diagram-19",
+    title: "Diagram 19: Break Roll Flute Size and Shape Geometry",
+    url: "/assets/roller-mill-diagrams/diagram-19-flute-profile.png",
+  },
+];
+
+export const PLANSIFTER_DIAGRAMS: MachineDiagram[] = [
+  {
+    id: "ps-cutaway",
+    title: "Plansifter Technical Cutaway & Compartment View",
+    url: `${CLOUD_BASE}/Plansifter_yrvman`,
+  },
+  {
+    id: "ps-w4-dia43",
+    title: "Diagram 43: Sifter Flow Scheme of a Drawer-Type Plansifter",
+    url: `${CLOUD_BASE}/W4_-_Diagram_43_-_SIFTER_FLOW_SCHEME_OF_A_DRAWER_TYPE_PLANSIFTER_sqyyss`,
+  },
+  {
+    id: "ps-w4-dia37",
+    title: "Diagram 37: Plansifter Drive & Suspension Reference",
+    url: `${CLOUD_BASE}/W4_-_Diagram_37_uiprb2`,
+  },
+  {
+    id: "ps-w4-dia42",
+    title: "Diagram 42: Plansifter Sieve Stack Flow Reference",
+    url: `${CLOUD_BASE}/W4_-_Diagram_42_hcgsra`,
+  },
+  {
+    id: "ps-w4-dia41",
+    title: "Diagram 41: Configuration of MPAD Plansifters",
+    url: `${CLOUD_BASE}/W4_-_DIAGRAM_41_-_CONFIGURATION_OF_MPAD_SIFTERS_xoulrb`,
+  },
+  {
+    id: "ps-diagram-40",
+    title: "Diagram 40: Cross-Section of MPAG Drive Frame & Motor",
+    url: "/assets/plansifter-diagrams/diagram-40-drive-cross-section.png",
+  },
+  {
+    id: "ps-diagram-51",
+    title: "Diagram 51: Plansifter Sieve Frames (Types B, N and S)",
+    url: "/assets/plansifter-diagrams/diagram-51-sieve-frames.png",
+  },
+  {
+    id: "ps-diagram-54",
+    title: "Diagram 54: Nova System Y-Shaped Sieve Cleaners",
+    url: "/assets/plansifter-diagrams/diagram-54-nova-sieve-cleaners.png",
+  },
+];
+
 export const SAGMA_AVATARS: SagmaAvatar[] = [
   {
     id: "nadia",

@@ -1,0 +1,1863 @@
+{
+  "generatedFrom": "C:\\Users\\PC 1\\Desktop\\Interactive Content",
+  "mismatchedPatentsSkipped": [
+    "US8408398B2",
+    "US9821310B2"
+  ],
+  "machines": {
+    "SAGMA-IP-100": {
+      "name": "Intake Pit Grid IP-100",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Intake Systems & Valves",
+      "pdfCounts": {
+        "Buhler": 1,
+        "Cimbria": 30
+      },
+      "pdfs": [
+        "Buhler/GF_MAYK_flyer_EN_web.pdf",
+        "Cimbria/Air_Lock_Valve_QDG52_Datasheet_EN.pdf",
+        "Cimbria/Air_Lock_Valve_QDG92_Datasheet_EN.pdf",
+        "Cimbria/Bends_Q16_Datasheet_EN.pdf",
+        "Cimbria/Bends_Q20_Datasheet_EN.pdf",
+        "Cimbria/Bends_Q24_Datasheet_EN.pdf",
+        "Cimbria/Connecting_Boxes_and_Adaptors_Q16_Datasheet_EN.pdf",
+        "Cimbria/Connecting_Boxes_and_Adaptors_Q20_Datasheet_EN.pdf",
+        "Cimbria/Connecting_Boxes_and_Adaptors_Q24_Datasheet_EN.pdf",
+        "Cimbria/Connecting_Boxes_and_Adaptors_Q30_Datasheet_EN.pdf",
+        "Cimbria/Container_Filling_Unit_type_186_Datasheet_EN.pdf",
+        "Cimbria/Conveying_Solutions.pdf",
+        "Cimbria/Exhaust_System_for_Intake_Pit_Datasheet_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Plug diverter:",
+            "Slide gates:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Intake Systems:",
+            "Intake & Outloading Systems | Cimbria Skip to content Home Products Conveying Intake Systems Intake and Outloading for Reduced Environmental Impact",
+            "Intake and Outloading for Reduced Environmental Impact",
+            "Used in a variety of processing facilities, including grain, cement, lime, fly ash, plastic granules and sugar.",
+            "Efficient exhaust system : Captures dust directly at the intake pit, keeping your working environment safer and reducing airborne particles before they spread. Reliable dust filtration : Separates dust from the extracted",
+            "Filters out oversized impurities : Small\u2011aperture grid openings stop large foreign objects from entering the pit, protecting downstream equipment from damage or blockages. Remarkably durable: Designed for industrial unlo"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-BE-150": {
+      "name": "Bucket Elevator BE-150",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Elavetor Bucket",
+      "pdfCounts": {
+        "Buhler": 4,
+        "Cimbria": 16
+      },
+      "pdfs": [
+        "Buhler/AHEL_Data_Sheet_EN_V01_2025_02.pdf",
+        "Buhler/Belt_and_bucket_elevator_LBEB_data_sheet_EN.pdf",
+        "Buhler/Belt_and_bucket_elevator_LBEB_flyer_EN.pdf",
+        "Buhler/GQ_Elevator_brochure_EN_web.pdf",
+        "Cimbria/Bucket_elevator_EC_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_EC_Drive_belt_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_ED_EE_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_EE_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_EE_Drive_belt_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_EF_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_EH_Datasheet_EN.pdf",
+        "Cimbria/Bucket_elevator_Support_system_Datasheet_EN.pdf",
+        "Cimbria/Conveying_Solutions.pdf",
+        "Cimbria/Electronic_Speed_Guard_Datasheet_EN.pdf",
+        "Cimbria/Elevator_belt_type_EP_Datasheet_EN.pdf",
+        "Cimbria/Elevator_buckets_EU_Datasheet_EN.pdf"
+      ],
+      "patents": [
+        "Bucket_Elevator_Head_Cutaway_US7665597B2.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Belt and bucket elevator:",
+            "Belt and bucket elevator:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Bucket Elevators:",
+            "Bucket Elevators | Cimbria Skip to content Home Products Conveying Bucket Elevators Vertical transport of dry bulk material",
+            "Vertical transport of dry bulk material",
+            "Capacities up to 1900 cubic meters per hour.",
+            "Vertical transport of materials such as grain, pellets and powder.",
+            "High degree of durability, safety features and low power consumption in relation to its capacity."
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 89 - BUCKET ELEVATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg94 - DIAGRAM 70\u00a9 TYPES OF ELEVATOR BUCKETS.png"
+      ]
+    },
+    "SAGMA-CC-200": {
+      "name": "Chain Conveyor CC-200",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Chain Conveyor",
+      "pdfCounts": {
+        "Buhler": 6,
+        "Cimbria": 11
+      },
+      "pdfs": [
+        "Buhler/GL_BD_LBCB_EN_14087_06.pdf",
+        "Buhler/GL_BD_MNKA_EN_14155_04.pdf",
+        "Buhler/GL_BF_LBCB_EN_14085_04.pdf",
+        "Buhler/GL_BF_MNKA_EN_14006_04.pdf",
+        "Buhler/GQ_BF_AHKA_EN_14294_01.pdf",
+        "Buhler/Trough_chain_conveyor_RFKG_flyer_EN.pdf",
+        "Cimbria/Chain_Conveyor_Support_system_Datasheet_EN.pdf",
+        "Cimbria/Chain_conveyor_RA_Datasheet_EN.pdf",
+        "Cimbria/Chain_conveyor_RL_Datasheet_EN.pdf",
+        "Cimbria/Chain_conveyor_RM_Datasheet_EN.pdf",
+        "Cimbria/Chain_conveyor_RS_Datasheet_EN.pdf",
+        "Cimbria/Chain_conveyor_RW_Datasheet_EN.pdf",
+        "Cimbria/Conveying_Solutions.pdf",
+        "Cimbria/Conveyor_chain_Datasheet_EN.pdf",
+        "Cimbria/Electronic_Speed_Guard_Datasheet_EN.pdf",
+        "Cimbria/Slide_gate_RL_RM_RS_Datasheet_EN.pdf",
+        "Cimbria/Waste_Conveyor_RW_30_Technical_info_Datasheet_EN.pdf"
+      ],
+      "patents": [
+        "Chain_Conveyor_Trough_Cutaway_US8056706B2.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Heavy-Duty Line:",
+            "Trough chain conveyor:",
+            "Trough chain conveyor:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Chain Conveyor:",
+            "Chain Conveyor Solutions | Cimbria Skip to content Home Products Conveying Chain Conveyors Simplicity and Safety",
+            "Capacities of up to 2000 cubic meters per hour.",
+            "Ideal for gentle horizontal and inclined conveying of all your grain, seed, food, feed, and recycling material.",
+            "Fully enclosed, dustproof design for safer, cleaner operations.",
+            "Multiple configuration options. The product line covers chain, angle, or trapezoid conveyors."
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 90 - Horizontal chain conveyors (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 90 - Horizontal chain conveyors.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg96 - DIAGRAM 72 OSCILLATING TUBE CONVEYOR.png"
+      ]
+    },
+    "SAGMA-WC-210": {
+      "name": "Worm / Screw Conveyor WC-210",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Screw Conveyor (Auger)",
+      "pdfCounts": {
+        "Buhler": 3,
+        "Cimbria": 6
+      },
+      "pdfs": [
+        "Buhler/GL_BF_MNSH_EN_14046_02.pdf",
+        "Buhler/GQ_MNSH_Tubular-Screw-Conveyor_Flyer_EN.pdf",
+        "Buhler/GQ_NFAT_Trough-Screw-Conveyor_Flyer.pdf",
+        "Cimbria/Conveying_Solutions.pdf",
+        "Cimbria/Screw_Conveyor_CAU_Datasheet_EN.pdf",
+        "Cimbria/Screw_Conveyor_COH_Datasheet_EN.pdf",
+        "Cimbria/Screw_Conveyor_CO_Datasheet_EN.pdf",
+        "Cimbria/Screw_Conveyor_CUH_Datasheet_EN.pdf",
+        "Cimbria/Screw_Conveyor_CU_Datasheet_EN.pdf"
+      ],
+      "patents": [
+        "Screw_Conveyor_Trough_US5154275A.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Trough screw conveyor:",
+            "Tubular screw conveyor:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Screw Conveyors:",
+            "Screw Conveyor Solutions | Cimbria Skip to content Home Products Conveying Screw Conveyors Efficient Conveying of Dry Bulk Materials",
+            "Efficient Conveying of Dry Bulk Materials",
+            "Moves up to 475 cubic meters an hour with steady, reliable material flow.",
+            "Works in both horizontal and inclined setups, so you can place it where your layout needs it.",
+            "Choose a trough or tube design in standard or heavy duty, depending on the material and workload."
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 91 THE WORM SCREW.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 90 - Horizontal chain conveyors (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 90 - Horizontal chain conveyors.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg96 - DIAGRAM 72 OSCILLATING TUBE CONVEYOR.png",
+        "CANVA  SAGMA/Phase 1/Additional images from Tim/Screw 1.png"
+      ]
+    },
+    "SAGMA-MS-120": {
+      "name": "Magnetic Separator MS-120",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Magnetic Separator",
+      "pdfCounts": {
+        "Buhler": 6
+      },
+      "pdfs": [
+        "Buhler/BUZ_202262_MMUN_Brochure_En.pdf",
+        "Buhler/Flyer_Magnetic_Separator_MMUA_EN.pdf",
+        "Buhler/GF_DFRT_Flyer_web.pdf",
+        "Buhler/GF_MMUD_and_MMUW_Flyer_Web.pdf",
+        "Buhler/GF_Tubular_magnet_URAC_flyer_web.pdf",
+        "Buhler/GH_URAE_flyer_V3_web.pdf"
+      ],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  DIAGRAM 99 - HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 99 - HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg103 - DIAGRAM 78 HIGH EFFICIENCY SEPARATOR.png"
+      ]
+    },
+    "SAGMA-AS-210": {
+      "name": "Aspirator AS-210",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Aspirator",
+      "pdfCounts": {
+        "Buhler": 5,
+        "Cimbria": 8
+      },
+      "pdfs": [
+        "Buhler/BUZ_MVSS_Air-recycling-aspiration-channel_Brochure_EN.pdf",
+        "Buhler/BUZ_MVST_Air-recycling_aspirator_Brochure_EN.pdf",
+        "Buhler/BUZ_VITARIS_GENERAL_BROCHURE_EN.pdf",
+        "Buhler/GQ_CB_Dust_Aspriation_Systems_EN_14004_02_HQ.pdf",
+        "Buhler/LED-Retrofit-EN-high.pdf",
+        "Cimbria/Aspirator_CR163_016_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_020_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_024_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_04_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_06_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_10_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_15_Datasheet_EN.pdf",
+        "Cimbria/Aspirator_CR163_18_Datasheet_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Air-recycling aspiration channel:",
+            "Air-recycling aspirator:",
+            "Air-recycling aspirator:",
+            "Aspiration channel:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Aspirator:",
+            "Aspirators for Grain Seed, Food & Feed | Cimbria Skip to content Home Products Processing Aspirator Advanced aspiration solutions for the removal of dust particles, glumes and light impurities from your seed, grain and f",
+            "Advanced aspiration solutions for the removal of dust particles, glumes and light impurities from your seed, grain and food processing facility.",
+            "Can be installed and used across the entire facility, giving you the flexibility to remove dust wherever it\u2019s needed.",
+            "Easy to install with minimal downtime, making it simple to upgrade or expand your processing line.",
+            "Supports wider processing capacities, allowing plants to expand their operations without major modifications to your existing infrastructure."
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg76 - STANDARD LEG ASPIRATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg77 - Cross-section of an aspirator recently designed.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg78 - OCRIM TTC CONICAL TURBO-ASPIRATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg79 - DIAGRAM 61 CLOSED CIRCUIT ASPIRATOR.png"
+      ]
+    },
+    "SAGMA-DS-300": {
+      "name": "Dry Destoner DS-300",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Destoner Gravity  Pressure Destoner",
+      "pdfCounts": {
+        "Buhler": 1,
+        "Cimbria": 6
+      },
+      "pdfs": [
+        "Buhler/Broschure_GM_IM_Destoner_MTSD_low_4.pdf",
+        "Cimbria/Destoner-EN.pdf",
+        "Cimbria/Destoner_TS180S_Datasheet_EN.pdf",
+        "Cimbria/Destoner_TS200_Datasheet_EN.pdf",
+        "Cimbria/Destoner_TS360S_Datasheet_EN.pdf",
+        "Cimbria/Destoner_TS400_Datasheet_EN.pdf",
+        "Cimbria/Destoner_TS90S_Datasheet_EN.pdf"
+      ],
+      "patents": [
+        "Buhler_Destoner_Deck_US7077272B2.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Destoner:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Destoner:",
+            "Destoner | Cimbria Skip to content Home Products Processing Destoner Extraction of Stones, Metal and Glass Splinters",
+            "Extraction of Stones, Metal and Glass Splinters",
+            "Destoners find their application in the food processing sector and in the milling industry, but they are also used in the seed sector, in particular on products harvested close to the ground.",
+            "Used for separating dry granular material according to specific weight into two fractions. The goal is the elimination of heavy impurities, such as stones, metallic particles and other objects from, for example, coffee, ",
+            "Destoners are used for separating granular material into two fractions according to specific weight. They are primarely used for the elimination of heavy impurities, such as stones, metallic particles etc., from coffee, "
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-SC-160": {
+      "name": "Drum Pre-cleaner SC-160",
+      "stage": "intake",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": "Drum Pre-cleaner (Scalperator)",
+      "pdfCounts": {
+        "Buhler": 4,
+        "Cimbria": 5
+      },
+      "pdfs": [
+        "Buhler/Flyer_Automatic_Inlet_Regulator_EN_web_BID21.pdf",
+        "Buhler/Flyer_LAKA_RCDA_4-Seiter_v2_EN_LQ.pdf",
+        "Buhler/GQ_AB_Air_cleaner_EN_14204_01_LQ.pdf",
+        "Buhler/GQ_Brochure_Processing_Systems_EN_2018.pdf",
+        "Cimbria/Drum_Scalper_DS1250_Datasheet_EN.pdf",
+        "Cimbria/Drum_Scalper_VA900_Datasheet_EN.pdf",
+        "Cimbria/Scalperator_Rotoclean_149_15_Datasheet_EN.pdf",
+        "Cimbria/Scalperator_Rotoclean_149_20_Datasheet_EN.pdf",
+        "Cimbria/Scalperator_Rotoclean_149_25_Datasheet_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Air pre-cleaner:",
+            "Drum sieve:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Drum Scalper:",
+            "Heavy-Duty Coarse Cleaning Skip to content Home Products Processing Drum Scalper Heavy-Duty Coarse Cleaning Technology",
+            "Heavy-Duty Coarse Cleaning Technology",
+            "Heavy-duty coarse cleaning of grain, maize and other products such as oilseed.",
+            "The screen area separates coarse impurities and foreign material such as stones, large pieces of straw, maize cobs, etc.",
+            "The efficiency of the screen is supported by the horizontal airflow below the drum, which collects dust and fine particles from the product."
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 86 DRUM TYPE DETACHER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 87 DRUM TYPE DETACHER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 48 SIEVE CLEANERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 61 BALL CLEANERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 54 - Nova System Sieve Cleaners (B\u00fchler).png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg58 - SIEVE CLEANERS.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg64 - DIAGRAM 48 NOVA SYSTEM SIEVE CLEANERS (B\u00dcHLER).png"
+      ]
+    },
+    "SAGMA-SP-400": {
+      "name": "Combi Separator SP-400",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Combi Separator (Screen Cleaner)",
+      "pdfCounts": {
+        "Buhler": 15,
+        "Cimbria": 42,
+        "Ocrim": 7
+      },
+      "pdfs": [
+        "Buhler/BUZ_202262_MMUN_Brochure_En.pdf",
+        "Buhler/BUZ_MS_brochure_Twitor_table_separator_BSOA_EN_low.pdf",
+        "Buhler/BUZ_MTKC_COMBICLEANER_FLYER_EN.pdf",
+        "Buhler/BUZ_MTRD_SEPARATOR_FLYER_EN.pdf",
+        "Buhler/BUZ_VITARIS_GENERAL_BROCHURE_EN.pdf",
+        "Buhler/Brochure_GM_IM_Circulating_Air_Separator_MANW_EN_low.pdf",
+        "Buhler/Brochure_GM_IM_High-Capacity_Grain_Cleaner_and_Grader_Vega_MTVA_SCREEN_EN.pdf",
+        "Buhler/Brochure_VN_OL_Cylindrical_Cascade_Aspirator_OLSA_SCREEN.pdf",
+        "Buhler/Flyer_Magnetic_Separator_MMUA_EN.pdf",
+        "Buhler/GF_DFRT_Flyer_web.pdf",
+        "Buhler/GF_MMUD_and_MMUW_Flyer_Web.pdf",
+        "Buhler/GF_Tubular_magnet_URAC_flyer_web.pdf",
+        "Cimbria/Combi_Cleaner_143_1_Datasheet_EN.pdf",
+        "Cimbria/Combi_Cleaner_144_1_Datasheet_EN.pdf",
+        "Cimbria/Combi_Cleaner_146_Datasheet_EN.pdf",
+        "Cimbria/Combi_Cleaner_157_1_Datasheet_EN.pdf",
+        "Cimbria/Combi_Cleaner_159_1_Datasheet_EN.pdf",
+        "Cimbria/Combi_Cleaner_159_Datasheet_EN.pdf",
+        "Cimbria/DELTA-EN.pdf",
+        "Cimbria/Fine_Cleaner_112_Datasheet_EN.pdf",
+        "Cimbria/Fine_Cleaner_114_Datasheet_EN.pdf",
+        "Cimbria/Fine_Cleaner_115_Datasheet_EN.pdf",
+        "Cimbria/Fine_Cleaner_116_1_Recirculating_Datasheet_EN.pdf",
+        "Cimbria/Fine_Cleaner_116_Datasheet_EN.pdf",
+        "Ocrim/01-OCRIM-CE_07_04_2025._EN-2.pdf",
+        "Ocrim/0476-CPR-7833-CERT-OC-CRIM-cpr-973-r.1-per-nota-1090-4-signed.pdf",
+        "Ocrim/CERT_15698_ENG_2026511105531-mod-17_03_2026-inglese.pdf",
+        "Ocrim/COMBI-ROBOT_DEPLIANT_ITA-ENG.pdf",
+        "Ocrim/Informative_Ocrim_en.pdf",
+        "Ocrim/Policy_WB_Ocrim_En.pdf",
+        "Ocrim/Qualita_en.pdf.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Air-recycling separator:",
+            "Cascade separator:",
+            "Cyclone separators:",
+            "Magnetic separators:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "DELTA Screen Cleaner:",
+            "Efficient DELTA Cleaners & Graders | Cimbria Skip to content Home Products Processing Delta Screen Cleaner Flexibility and Efficiency",
+            "Ensures excellent efficiency and purity in the cleaning of all kinds of crops such as grains, corn, beans, coffee and seeds.",
+            "For pre-cleaning, fine cleaning and grading.",
+            "Sophisticated feeding systems guarantee uniform feeding of the screens across the entire working width.",
+            "The Delta 146 now delivers its full 100 t/h potential with our all-new high-capacity shaker feeder, doubling the throughput of our previous shaker feeder. Easy to integrate into your existing setup. Now standard on every"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  DIAGRAM 99 - HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 99 - HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg103 - DIAGRAM 78 HIGH EFFICIENCY SEPARATOR.png"
+      ]
+    },
+    "SAGMA-IC-250": {
+      "name": "Indented Cylinder IC-250",
+      "stage": "intake",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": "Indented Cylinder",
+      "pdfCounts": {
+        "Buhler": 3,
+        "Cimbria": 6
+      },
+      "pdfs": [
+        "Buhler/Flyer_LADB_4-Seiter_EN_LQ.pdf",
+        "Buhler/GQ_Brochure_Processing_Systems_EN_2018.pdf",
+        "Buhler/GQ_Flyer_LADB_4-Seiter_EN_LQ.pdf",
+        "Cimbria/Indented-Cylinder-EN.pdf",
+        "Cimbria/Indented_Cylinder_HSR_1010_16010_L_Datasheet_EN.pdf",
+        "Cimbria/Indented_Cylinder_HSR_1010_16010_R_Datasheet_EN.pdf",
+        "Cimbria/Indented_Cylinder_HSR_1020_16020_RL_Datasheet_EN.pdf",
+        "Cimbria/Indented_Cylinder_HSR_1030_16030_S_R_L_Datasheet_EN.pdf",
+        "Cimbria/Indented_Cylinder_HSR_LAB_Datasheet_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Ultratrieur:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Indented Cylinder Separator:",
+            "Indented Cylinder Separator | Cimbria Skip to content Home Products Processing Indented Cylinder Separator Length Grading of all Granular Materials",
+            "Length Grading of all Granular Materials",
+            "Used for length grading of all granular materials, such as wheat, oat, maize, rice, fine seeds, lentils, sticks from sunflower or sugar beet, plastic particles, etc., as well as for the extraction of unwanted short or lo",
+            "Through the inlet housing, the granular material to be graded flows into the interior of the rotating cylinder, whose cover is equipped with special deep-drawn teardrop or spherical-shaped pockets for the most precise le",
+            "Product passes from the inlet housing into the interior of the rotating cylinder, the cover of which is provided with impressed pockets or so-called indents. Grains that embed themselves in the indents are carried, and a"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 8 (b) ROLLER PACKAGE WITH DOUBLE OPERATING PNEUMATIC CYLINDER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg18 - DIAGRAM 13 (a) ROLLER PACKAGE WITH DOUBLE OPERATING PNEUMATIC CYLINDER.png"
+      ]
+    },
+    "SAGMA-OS-500": {
+      "name": "Optical Sorter OS-500",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Optical Sorter",
+      "pdfCounts": {
+        "Buhler": 10,
+        "Cimbria": 18
+      },
+      "pdfs": [
+        "Buhler/BSOL_212138_SORTEX_S_CrystalVision_print_brochure_v3.pdf",
+        "Buhler/Brochure_MS_WR_Mycotoxin_EN_low.pdf",
+        "Buhler/DT_SORTEX-A_GlowVision_Brochure_EN.pdf",
+        "Buhler/DT_SORTEX_A_LumoVision_brochure_web.pdf",
+        "Buhler/DT_SO_SORTEX_J_SpectraVision_Product_Brochure_BSJA_EN.pdf",
+        "Buhler/GQ_SORTEX_AI700_Brochure_Web_quality.pdf",
+        "Buhler/OS_R500_Brochure_web.pdf",
+        "Buhler/OS_SORTEX_N_PolyVision_Brochure_EN_web.pdf",
+        "Buhler/OS_SPARK_Pro_brochure_update_Sep_2025_web.pdf",
+        "Buhler/Sortex_A_range_EN.pdf",
+        "Cimbria/105.01.02_Optical_Sorter-SEA.CX-UV_EN.pdf",
+        "Cimbria/105.09.03_Optical_Sorter-Ver-03-PLUS-UV_EN.pdf",
+        "Cimbria/105.12.01_Optical-Sorter-SEA.XE_EN.pdf",
+        "Cimbria/Brochure_SEA-XE_EN.pdf",
+        "Cimbria/Cimbria-Brochure-SEA-XL-Nuts-EN.pdf",
+        "Cimbria/Cimbria-Brochure-SEA-XL-Nuts-IT.pdf",
+        "Cimbria/Cimbria-Brochure-SEA-XL-Recycling-EN.pdf",
+        "Cimbria/Cimbria-Brochure-SEA-XL-Recycling-IT.pdf",
+        "Cimbria/Cimbria_Brochure_SEA_IQ_PLUS_EN_digital.pdf",
+        "Cimbria/SEA-CX-EN.pdf",
+        "Cimbria/SEA-CX_Color_Sorter_EN.pdf",
+        "Cimbria/SEA-TN-EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "SORTEX A GlowVision:",
+            "SORTEX AI700:",
+            "SORTEX A LumoVision:",
+            "SORTEX H SpectraVision:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "SEA.IQ PLUS:",
+            "SEA.IQ PLUS Optical Sorter | Cimbria Skip to content Home Products Optical Sorting SEA.IQ PLUS Extreme Sorting Performance",
+            "Thanks to the most sophisticated technology that combines real-color and multi-frequency SWIR in the same inspection system, SEA.IQ PLUS offers superior visual performance, recognizing up to 16 families of defects in a m",
+            "Defect size control and shape-sizing are integrated, ensuring the highest safety and purity of end-products.",
+            "SEA.IQ PLUS is available with 1 to 6 chutes to match any production capacity requirement and for multiple passes.",
+            "State-of-the-art Optical Sorting technology!"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-SR-180": {
+      "name": "Scourer SR-180",
+      "stage": "intake",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": "Scourer (Brush Machine)",
+      "pdfCounts": {
+        "Buhler": 1,
+        "Cimbria": 4
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Horizontal_Scourer_MHXS_EN_low.pdf",
+        "Cimbria/Brush_machine_CB_181_1_Datasheet_EN.pdf",
+        "Cimbria/Brush_machine_CB_181_2_Datasheet_EN.pdf",
+        "Cimbria/Brush_machine_CB_181_3_Datasheet_EN.pdf",
+        "Cimbria/Brush_machine_CB_181_4_Datasheet_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Scourer:"
+          ]
+        },
+        {
+          "Cimbria": [
+            "Brush Machine:",
+            "Brush Machine | Cimbria Skip to content Home Products Processing Brush Machine Optimum Performance in the Grain Treatment Process",
+            "Optimum Performance in the Grain Treatment Process",
+            "Suitable for handling grass seeds and clovers and separating double grasses.",
+            "Used for removing the tails from the germ end of oats.",
+            "Brush machines are designed in a modular system and are available with up to 4 cylinders. The last digit indicates the number of cylinders which may be arranged in series or in parallel. The cylinders are equipped with f"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-DC-320": {
+      "name": "Dust Cyclone DC-320",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Dust Cyclone & Bag Filter",
+      "pdfCounts": {
+        "Buhler": 1
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Large_high-pressure_filter_MVRU_EN_high.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Filters:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-BF-700": {
+      "name": "Bag Filter BF-700",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Dust Cyclone & Bag Filter",
+      "pdfCounts": {
+        "Buhler": 1
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Large_high-pressure_filter_MVRU_EN_high.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Filters:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 111 SMALL BIN TOP FILTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 100 (a) - AIR JET FILTER (B\u00dcHLER).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 100 (c) - B\u00dcHLER AIR JET FILTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 100 (b) JET FILTER WITH RINSING AIR BLOWER (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 100 (b) JET FILTER WITH RINSING AIR BLOWER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 100 (c) - B\u00dcHLER AIR JET FILTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 102 - DIAGRAMMATIC ARRANGEMENT OF AIR JET FILTER WITH MANOMETER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 85 SMALL BIN TOP FILTER.png"
+      ]
+    },
+    "SAGMA-RS-900": {
+      "name": "Raw Grain Silo RS-900",
+      "stage": "intake",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Raw Grain Silo",
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-DG-110": {
+      "name": "Degerminator DG-110",
+      "stage": "conditioning",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": "Degerminator",
+      "pdfCounts": {
+        "Buhler": 3
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Horizontal_Scourer_MHXS_EN_low.pdf",
+        "Buhler/Brochure_VN_OL_Impact_Dehuller_DOSB_SCREEN.pdf",
+        "Buhler/Brochure_VN_OL_Sunflower_Impact_Dehuller_DGBB_SCREEN.pdf"
+      ],
+      "patents": [
+        "Buhler_Maize_Degerminator_US6896209B2.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Degerminator:",
+            "Impact dehuller:",
+            "Sunflower impact dehuller:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 - DIAGRAM1(a) BEALL DEGERMINATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg1 - BEALL DEGERMINATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg2 - MAIZE DEGERMINATOR TYPE G.M.D.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg3 - B\u00fchler MHXK Type Maize Degerminator.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg4 - HORIZONTAL TYPE PARTIAL DAMP DEGERMINATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg8 - Schematic of a B\u00fchler MhXL Degerminator.png"
+      ]
+    },
+    "SAGMA-DM-140": {
+      "name": "Intensive Dampener DM-140",
+      "stage": "conditioning",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Intensive Dampener & Moisture",
+      "pdfCounts": {
+        "Buhler": 2
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Dampener_Turbolizer_MOZL_SCREEN_EN.pdf",
+        "Buhler/Brochure_GM_IM_Moisture_Control_Unit_MYFD_MOZG_EN_low.pdf"
+      ],
+      "patents": [
+        "Buhler_Intensive_Dampener_US5950526A.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Moisture control unit:",
+            "Turbolizer:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 85 The B\u00fchler MJZF Intensive Impact Detacher (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 85 The B\u00fchler MJZF Intensive Impact Detacher.png"
+      ]
+    },
+    "SAGMA-MC-220": {
+      "name": "Moisture Controller MC-220",
+      "stage": "conditioning",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Intensive Dampener & Moisture",
+      "pdfCounts": {
+        "Buhler": 2
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Dampener_Turbolizer_MOZL_SCREEN_EN.pdf",
+        "Buhler/Brochure_GM_IM_Moisture_Control_Unit_MYFD_MOZG_EN_low.pdf"
+      ],
+      "patents": [
+        "Buhler_Intensive_Dampener_US5950526A.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Moisture control unit:",
+            "Turbolizer:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-TB-600": {
+      "name": "Tempering Bin TB-600",
+      "stage": "conditioning",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-WS-130": {
+      "name": "Water Flow Meter WS-130",
+      "stage": "conditioning",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 101 A MAGNEHELIC TYPE MANOMETER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 113 A B\u00dcHLER GRANEX (TUBEX) MASS METER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 -DIAGRAM 112 ON-STREAM MASS METER_ ELECTRONIC TYPE (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 -DIAGRAM 112 ON-STREAM MASS METER_ ELECTRONIC TYPE.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 102 - DIAGRAMMATIC ARRANGEMENT OF AIR JET FILTER WITH MANOMETER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 86(a) A B\u00dcHLER GRANEX (TUBEX) MASS METER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg107 - DIAGRAM 79(d) MAGNEHELIC MANOMETER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg117 - ON-STREAM MASS METER_  ELECTRONIC TYPE.png"
+      ]
+    },
+    "SAGMA-SM-330": {
+      "name": "Steam Conditioner SM-330",
+      "stage": "conditioning",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-FS-240": {
+      "name": "Flow Balancer FS-240",
+      "stage": "conditioning",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Scales & Flow Balancers",
+      "pdfCounts": {
+        "Buhler": 11
+      },
+      "pdfs": [
+        "Buhler/BSOL_232048_W_D_Brochure_EN_Rois_Web.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_Akrivis_HQ.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_EN_Varion-A_Web.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_EN_Varion-G-Web.pdf",
+        "Buhler/Brochure_GM_IM_Granex_silo_scale_MSDT_low.pdf",
+        "Buhler/DT_DS_MZMC_Product_Brochure_EN.pdf",
+        "Buhler/DT_Loss_In_Weight_Scale_MSDI_Brochure_web.pdf",
+        "Buhler/MSDH_Brochure_GM_IM_Differential_proportionin_27735.pdf",
+        "Buhler/MSDM_EN.pdf",
+        "Buhler/MS_Flowbalancer_Rivus_Brochure_EN_web.pdf",
+        "Buhler/MZAL_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Automatic flow balancer:",
+            "Batch scale:",
+            "Akrivis:",
+            "Rivus:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-TS-260": {
+      "name": "Tempered Grain Scale TS-260",
+      "stage": "conditioning",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Scales & Flow Balancers",
+      "pdfCounts": {
+        "Buhler": 11
+      },
+      "pdfs": [
+        "Buhler/BSOL_232048_W_D_Brochure_EN_Rois_Web.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_Akrivis_HQ.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_EN_Varion-A_Web.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_EN_Varion-G-Web.pdf",
+        "Buhler/Brochure_GM_IM_Granex_silo_scale_MSDT_low.pdf",
+        "Buhler/DT_DS_MZMC_Product_Brochure_EN.pdf",
+        "Buhler/DT_Loss_In_Weight_Scale_MSDI_Brochure_web.pdf",
+        "Buhler/MSDH_Brochure_GM_IM_Differential_proportionin_27735.pdf",
+        "Buhler/MSDM_EN.pdf",
+        "Buhler/MS_Flowbalancer_Rivus_Brochure_EN_web.pdf",
+        "Buhler/MZAL_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Automatic flow balancer:",
+            "Batch scale:",
+            "Akrivis:",
+            "Rivus:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-RM-400": {
+      "name": "Roller Mill RM-400",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Roller Mill",
+      "pdfCounts": {
+        "Buhler": 10
+      },
+      "pdfs": [
+        "Buhler/Arrakis_MRRK_roller_mill_-_Brochure_EN_.pdf",
+        "Buhler/Brochure_MS_WR_PesaMill_MDGA_EN_low.pdf",
+        "Buhler/Brochure_Roller_Mill_Diorit_2019_EN.pdf",
+        "Buhler/Brochure_VN_OL_Cracking_Mill_OLCB_SCREEN.pdf",
+        "Buhler/Brochure_VN_OL_Cracking_Mill_OLCC_SCREEN_new.pdf",
+        "Buhler/GM_Roller_Mill_MDDP_MDDQ_2016_EN.pdf",
+        "Buhler/MS_Arrius_Brochure_MRRA_EN.pdf",
+        "Buhler/MS_MDGM_Gen2_Brochure_EN_WEB.pdf",
+        "Buhler/MS_MDGM_Gen_2_Whitepaper_WEB.pdf",
+        "Buhler/MS_Swissmill_Customer_Story_-_Diorit_roller_mill_EN_web.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Arrius\u00ae:",
+            "A new era of milling:",
+            "Join us for an Exclusive Launch webinar on November 18, 2020 to discover more. You can also book a One-to-One session with an expert to talk about potential projects.",
+            "Cracking mill:",
+            "OLCC:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 23 ROLLERMILL DRIVES ON A SIMON \u201cH\u201d TYPE.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 29 CONTROL SCHEME OF THE AIRTRONIC ROLLER MILL.png"
+      ]
+    },
+    "SAGMA-HM-500": {
+      "name": "Hammer Mill HM-500",
+      "stage": "roller",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": "Hammer Mill",
+      "pdfCounts": {
+        "Buhler": 3
+      },
+      "pdfs": [
+        "Buhler/Grinding_portfolio_EN_20220928.pdf",
+        "Buhler/Pulverex_5_AHBX_EN_20220801.pdf",
+        "Buhler/VN_HN_PI_Brochure_Hammermill_Web_final4.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Hammer Mill Grinding:",
+            "Granulex 3 Series:",
+            "Pulverex 3 Series:",
+            "Pulverex 5 Series:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-RM-410": {
+      "name": "Roller Mill 1st Break RM-410",
+      "stage": "roller",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (a) BREAK ROLL SPIRAL FLUTES CUT AT AN ANGLE OF 1 IN 7 (14%).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (b) - BREAK ROLL SPIRAL.png"
+      ]
+    },
+    "SAGMA-RM-420": {
+      "name": "Roller Mill 2nd Break RM-420",
+      "stage": "roller",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (a) BREAK ROLL SPIRAL FLUTES CUT AT AN ANGLE OF 1 IN 7 (14%).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (b) - BREAK ROLL SPIRAL.png"
+      ]
+    },
+    "SAGMA-RM-430": {
+      "name": "Roller Mill 3rd Break RM-430",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (a) BREAK ROLL SPIRAL FLUTES CUT AT AN ANGLE OF 1 IN 7 (14%).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (b) - BREAK ROLL SPIRAL.png"
+      ]
+    },
+    "SAGMA-RM-440": {
+      "name": "Roller Mill 4th Break RM-440",
+      "stage": "roller",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (a) BREAK ROLL SPIRAL FLUTES CUT AT AN ANGLE OF 1 IN 7 (14%).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (b) - BREAK ROLL SPIRAL.png"
+      ]
+    },
+    "SAGMA-RM-450": {
+      "name": "Reduction Mill C1 RM-450",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-RM-460": {
+      "name": "Reduction Mill C2 RM-460",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-RM-470": {
+      "name": "Reduction Mill C3 RM-470",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-RM-480": {
+      "name": "Sizing Roll RM-480",
+      "stage": "roller",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 22(a) SIMON ROLL TAPER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 -  Diagram 22 (b) SIMON ROLL TAPER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 104 - RHS Direct Roll Hopper Pick-up.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png"
+      ]
+    },
+    "SAGMA-MD-200": {
+      "name": "Maize Break Mill MD-200",
+      "stage": "roller",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (a) BREAK ROLL SPIRAL FLUTES CUT AT AN ANGLE OF 1 IN 7 (14%).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 20 (b) - BREAK ROLL SPIRAL.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg2 - MAIZE DEGERMINATOR TYPE G.M.D.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg3 - B\u00fchler MHXK Type Maize Degerminator.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg30 - BREAK ROLL SPIRAL  Flutes cut at an angle of 1 in 7.png"
+      ]
+    },
+    "SAGMA-MD-220": {
+      "name": "Maize Reduction Mill MD-220",
+      "stage": "roller",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg2 - MAIZE DEGERMINATOR TYPE G.M.D.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg3 - B\u00fchler MHXK Type Maize Degerminator.png"
+      ]
+    },
+    "SAGMA-DT-100": {
+      "name": "Impact Detacher DT-100",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Impact Detacher & Entoleter",
+      "pdfCounts": {
+        "Buhler": 1
+      },
+      "pdfs": [
+        "Buhler/Brochure_MS_Drum_Detacher_MDLB_low_en.pdf"
+      ],
+      "patents": [
+        "Buhler_Impact_Detacher_US5551639A.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Drum detacher:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 85 The B\u00fchler MJZF Intensive Impact Detacher (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 85 The B\u00fchler MJZF Intensive Impact Detacher.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 86 DRUM TYPE DETACHER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 87 DRUM TYPE DETACHER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 84 - IMPACT DETACHER B\u00dcHLER MJZE (Pin Rotor type).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 2 OLD TYPE OF DETACHER USED UP TO THE EARLY 50\u2019S (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 2 OLD TYPE OF DETACHER USED UP TO THE EARLY 50\u2019S.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 80 BRAN_IMPACT FINISHER.png"
+      ]
+    },
+    "SAGMA-ET-120": {
+      "name": "Entoleter ET-120",
+      "stage": "roller",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": "Impact Detacher & Entoleter",
+      "pdfCounts": {
+        "Buhler": 1
+      },
+      "pdfs": [
+        "Buhler/Brochure_MS_Drum_Detacher_MDLB_low_en.pdf"
+      ],
+      "patents": [
+        "Buhler_Impact_Detacher_US5551639A.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Drum detacher:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg90 - SIMON ENTOLETER.png"
+      ]
+    },
+    "SAGMA-BB-150": {
+      "name": "Bran Finisher BB-150",
+      "stage": "roller",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": "Bran Finisher",
+      "pdfCounts": {
+        "Buhler": 3
+      },
+      "pdfs": [
+        "Buhler/Brochure_GM_IM_Bran-Finisher_MKLA_EN_low.pdf",
+        "Buhler/Brochure_GM_IM_Bran_Finisher_MKLD_low_en.pdf",
+        "Buhler/Flyer_MKLA-45-110_Retrofit_polygonal_en_low.pdf"
+      ],
+      "patents": [
+        "Bran_Finisher_Rotor_Screen_US5269473A.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Bran finisher:",
+            "Bran finisher:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/Diagram 31 SATAKE WHEAT DEBRANNER VWC (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/Diagram 31 SATAKE WHEAT DEBRANNER VWC.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 32 - B\u00dcHLER DEBRANNER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 32 B\u00dcHLER DEBRANNER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 78 BRAN FINISHER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 80 BRAN_IMPACT FINISHER.png",
+        "CANVA  SAGMA/Phase 1/Additional images from Tim/Sitake Weed Debranner.png"
+      ]
+    },
+    "SAGMA-PN-300": {
+      "name": "Pneumatic Fan PN-300",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 8 (b) ROLLER PACKAGE WITH DOUBLE OPERATING PNEUMATIC CYLINDER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 96 A mill pneumatic system.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 55 - PNEUMATIC SST - FABRIC STRETCHING CLAMPS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 94 (c) - PNEUMATICALLY OR ELECTRICALLY OPERATED SLIDE TYPE QPM_SGm.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 76 PNEUMATIC CONVEYING OF MILL STOCKS (2).png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 76 PNEUMATIC CONVEYING OF MILL STOCKS.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 76(a) Cross-section of a five-floor mill with pneumatic conveying system.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg100 - DIAGRAM 75 WIND CREATORS FOR PNEUMATIC SYSTEMS CONVEYING MATERIALS.png"
+      ]
+    },
+    "SAGMA-AL-310": {
+      "name": "Airlock Valve AL-310",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Airlock Valve & Pneumatics",
+      "pdfCounts": {
+        "Buhler": 4
+      },
+      "pdfs": [
+        "Buhler/BUZ_MS_Flyer_Airlock_module_MPPA_16-9_en.pdf",
+        "Buhler/Brochure_Airlocks_MPSH_MPSJ_MPSK_EN.pdf",
+        "Buhler/Brochure_GM_Stainless_steel_airlocks_MPSS_MPST_EN_high.pdf",
+        "Buhler/Brochure_pneumatic_discharger_MFPF_en_high.pdf"
+      ],
+      "patents": [
+        "Buhler_Rotary_Airlock_Valve_US6206247B1.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Airlock module for mill pneumatics:",
+            "Airlocks:",
+            "Pneumatic discharger:",
+            "Pneumatics:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 94 (b) VALVES.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg99 - DIAGRAM 74(b) VALVES.png"
+      ]
+    },
+    "SAGMA-RG-100": {
+      "name": "Roll Gap Controller RG-100",
+      "stage": "roller",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 22(a) SIMON ROLL TAPER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - Diagram 14 THE B\u00dcHLER MDDM AND MDDO AIRTRONIC ROLLER MILLS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 6 SIMON TYPE H DIAGONAL ROLLERMILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 -  Diagram 22 (b) SIMON ROLL TAPER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 104 - RHS Direct Roll Hopper Pick-up.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 12 SATAKE SRM 1 4 ROLLER MILL.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 13 SIDE VIEW OF B\u00fcHLER ANTARES ROLLER MILL.png"
+      ]
+    },
+    "SAGMA-PS-820": {
+      "name": "Plansifter PS-820",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Plansifter",
+      "pdfCounts": {
+        "Buhler": 11
+      },
+      "pdfs": [
+        "Buhler/BUZ-MS_233343_Brochure_MPAU_Azurit-EN-HQ_.pdf",
+        "Buhler/BUZ-MS_262438_MPAU_Azurit_brochure_update_EN_HQ.pdf",
+        "Buhler/Brochure_GM_IM_Plansifter_Arenit_MPAV_EN.pdf",
+        "Buhler/Brochure_GM_IM_Plansifter_Arenit_MPAW_SCREEN_EN.pdf",
+        "Buhler/Brochure_GM_IM_Small_Plansifter_Azurit_Plus_MPAU_en.pdf",
+        "Buhler/Brochure_MS_WR_Small_Plansifter_Seginus_MPAS_en_low.pdf",
+        "Buhler/Brochure_MS_WR_Square_Plansifter_Novastar_MPAJ_en_high_1.pdf",
+        "Buhler/Flyer_MLUA_BR_2018_en_low.pdf",
+        "Buhler/MPAK_Sirius_GM_18014_low_EN.pdf",
+        "Buhler/MSWR_MPAV_Brochure_EN_landscape.pdf",
+        "Buhler/MS_Schafler_Customer_Story_Azurit_plansifter_EN_web.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Arenit\u2122:",
+            "Azurit:",
+            "Laboratory plansifter:",
+            "NovaStar:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 34 - OLD TYPE OF FREE SWINGING PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 35 DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 43 - SIFTER FLOW SCHEME OF A DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 46 - FEEDING ARRANGEMENTS OF MPAD PLANSIFTERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 53 - THE B\u00dcHLER MPAJ PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 33 DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 40 SANGATI-BERGA (BRAZIL) TYPE GQT-GS 10 SECTION PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 49  THE B\u00dcHLER MPAJ PLANSIFTER WHICH IS THE NEWEST MODEL HAS TEN SECTIONS.png"
+      ]
+    },
+    "SAGMA-PF-305": {
+      "name": "Purifier PF-305",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "completed",
+      "localReferenceFolder": "Grain Purifier",
+      "pdfCounts": {
+        "Buhler": 3
+      },
+      "pdfs": [
+        "Buhler/MQRF-MQRF-Purifier-Puromat-24711.pdf",
+        "Buhler/MS_MQRF_Sanitation_retrofit_flyer_EN.pdf",
+        "Buhler/MS_Swissmill_Customer_Story_-_Diorit_roller_mill_EN_web.pdf"
+      ],
+      "patents": [
+        "Buhler_Grain_Purifier_US6250473B1.pdf"
+      ],
+      "notes": [
+        {
+          "Buhler": [
+            "Norit\u2122:",
+            "Puromat:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 62 SEMOLINA PURIFIER LONGITUDINAL SECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 59 - TWO DECK PURIFIER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 62 SEMOLINA PURIFIER LONGITUDINAL SECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 64 (a) & (b) MQRF PURIFIER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 65 - ECCENTRIC DRIVE FOR OLDER PURIFIERS.png"
+      ]
+    },
+    "SAGMA-PS-620": {
+      "name": "Plansifter 6-Section PS-620",
+      "stage": "sifting",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 34 - OLD TYPE OF FREE SWINGING PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 35 DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 43 - SIFTER FLOW SCHEME OF A DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 46 - FEEDING ARRANGEMENTS OF MPAD PLANSIFTERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 53 - THE B\u00dcHLER MPAJ PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 33 DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 40 SANGATI-BERGA (BRAZIL) TYPE GQT-GS 10 SECTION PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 49  THE B\u00dcHLER MPAJ PLANSIFTER WHICH IS THE NEWEST MODEL HAS TEN SECTIONS.png"
+      ]
+    },
+    "SAGMA-PS-420": {
+      "name": "Plansifter 4-Section PS-420",
+      "stage": "sifting",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 34 - OLD TYPE OF FREE SWINGING PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 35 DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 43 - SIFTER FLOW SCHEME OF A DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 46 - FEEDING ARRANGEMENTS OF MPAD PLANSIFTERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 53 - THE B\u00dcHLER MPAJ PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 33 DRAWER TYPE PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 40 SANGATI-BERGA (BRAZIL) TYPE GQT-GS 10 SECTION PLANSIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/DIAGRAM 49  THE B\u00dcHLER MPAJ PLANSIFTER WHICH IS THE NEWEST MODEL HAS TEN SECTIONS.png"
+      ]
+    },
+    "SAGMA-PF-205": {
+      "name": "Purifier Twin Deck PF-205",
+      "stage": "sifting",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 62 SEMOLINA PURIFIER LONGITUDINAL SECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 57  - THREE-DECK ARRANGEMENT (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 57  - THREE-DECK ARRANGEMENT.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 57 - THREE-DECK ARRANGEMENT (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 57 - THREE-DECK ARRANGEMENT.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 59 - TWO DECK PURIFIER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 62 SEMOLINA PURIFIER LONGITUDINAL SECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 64 (a) & (b) MQRF PURIFIER.png"
+      ]
+    },
+    "SAGMA-CS-110": {
+      "name": "Check Sifter CS-110",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 50(a) SIFTER DISMANTLED INTO THREE SECTIONS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 70(a) CENTRIFUGAL SIFTER TURBOSTAR.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 71 B\u00dcHLER BLOW THROUGH MKZG 40_90 TURBO STAR SIFTER (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 71 B\u00dcHLER BLOW THROUGH MKZG 40_90 TURBO STAR SIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 74 SIFTER TYPE MKZA.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 69 CENTRIFUGAL SIFTER TYPE MKZ.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 -  DIAGRAM 50 THE QUADROSTAR SQUARE SIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 34 - OLD TYPE OF FREE SWINGING PLANSIFTER.png"
+      ]
+    },
+    "SAGMA-CS-210": {
+      "name": "Centrifugal Sifter CS-210",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 50(a) SIFTER DISMANTLED INTO THREE SECTIONS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 70(a) CENTRIFUGAL SIFTER TURBOSTAR.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 71 B\u00dcHLER BLOW THROUGH MKZG 40_90 TURBO STAR SIFTER (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 71 B\u00dcHLER BLOW THROUGH MKZG 40_90 TURBO STAR SIFTER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 74 SIFTER TYPE MKZA.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W3 - DIAGRAM 97 HIGH PRESSURE CENTRIFUGAL FAN (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W3 - DIAGRAM 97 HIGH PRESSURE CENTRIFUGAL FAN.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 69 CENTRIFUGAL SIFTER TYPE MKZ.png"
+      ]
+    },
+    "SAGMA-BD-130": {
+      "name": "Bran Duster BD-130",
+      "stage": "sifting",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/Diagram 31 SATAKE WHEAT DEBRANNER VWC (2).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/Diagram 31 SATAKE WHEAT DEBRANNER VWC.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - Diagram 32 - B\u00dcHLER DEBRANNER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 32 B\u00dcHLER DEBRANNER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 78 BRAN FINISHER.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 80 BRAN_IMPACT FINISHER.png",
+        "CANVA  SAGMA/Phase 1/Additional images from Tim/Sitake Weed Debranner.png"
+      ]
+    },
+    "SAGMA-VS-240": {
+      "name": "Vibro Separator VS-240",
+      "stage": "sifting",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  DIAGRAM 99 - HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 67 FITMENT OF VIBRO MOTORS SHOWING RUNNING DIRECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 67(a) - FITMENT OF VIBRO MOTORS SHOWING RUNNING DIRECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 99 - HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg103 - DIAGRAM 78 HIGH EFFICIENCY SEPARATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/m4 pG68 - DIAGRAM 51 B\u00dcHLER VIBROGRADER TYPE MTLC WITH VIBROMOTOR DRIVE.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg69DIAGRAM 51(a)  -B\u00dcHLER VIBROGRADER TYPE MTLC WITH WITHDRAWABLE 'SANDWICH.png"
+      ]
+    },
+    "SAGMA-AS-260": {
+      "name": "Air Classifier AS-260",
+      "stage": "sifting",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-SG-180": {
+      "name": "Semolina Grader SG-180",
+      "stage": "sifting",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/DIAGRAM 62 SEMOLINA PURIFIER LONGITUDINAL SECTION.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 62 SEMOLINA PURIFIER LONGITUDINAL SECTION.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/m4 pG68 - DIAGRAM 51 B\u00dcHLER VIBROGRADER TYPE MTLC WITH VIBROMOTOR DRIVE.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg69DIAGRAM 51(a)  -B\u00dcHLER VIBROGRADER TYPE MTLC WITH WITHDRAWABLE 'SANDWICH.png"
+      ]
+    },
+    "SAGMA-SV-300": {
+      "name": "Sieve Cleaner Set SV-300",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4  - DIAGRAM 51 - SIEVE FRAMES.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 47 - OPTIMAL SIEVE SIZES.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 48 SIEVE CLEANERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 61 BALL CLEANERS.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 66 POSITIONS OF WEIGHTS AND THEIR EFFECT ON MOVEMENT OF SIEVE DECK.png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM 54 - Nova System Sieve Cleaners (B\u00fchler).png",
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 DIAGRAM70 (b) - SIEVES AND BEATERS FOR B\u00fcHLER TURBO SIFTER.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg57 - OPTIMAL SIEVE SIZES.png"
+      ]
+    },
+    "SAGMA-GR-140": {
+      "name": "Grits Aspirator GR-140",
+      "stage": "sifting",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg76 - STANDARD LEG ASPIRATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg77 - Cross-section of an aspirator recently designed.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg78 - OCRIM TTC CONICAL TURBO-ASPIRATOR.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg79 - DIAGRAM 61 CLOSED CIRCUIT ASPIRATOR.png"
+      ]
+    },
+    "SAGMA-FC-200": {
+      "name": "Flour Collector FC-200",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/m4 PG122 - CAKE FLOUR EXAMPLE.png"
+      ]
+    },
+    "SAGMA-BS-500": {
+      "name": "Blending Bin BS-500",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-MX-250": {
+      "name": "Batch Blender MX-250",
+      "stage": "sifting",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-FD-100": {
+      "name": "Micro-ingredient Feeder FD-100",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Micro-Feeder & Dosing",
+      "pdfCounts": {
+        "Buhler": 1
+      },
+      "pdfs": [
+        "Buhler/MSDF_MZMO_EN_low.pdf"
+      ],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-FW-200": {
+      "name": "Flow Scale FW-200",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Scales & Flow Balancers",
+      "pdfCounts": {
+        "Buhler": 11
+      },
+      "pdfs": [
+        "Buhler/BSOL_232048_W_D_Brochure_EN_Rois_Web.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_Akrivis_HQ.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_EN_Varion-A_Web.pdf",
+        "Buhler/BSOL_232048_W_D_Brochures_EN_Varion-G-Web.pdf",
+        "Buhler/Brochure_GM_IM_Granex_silo_scale_MSDT_low.pdf",
+        "Buhler/DT_DS_MZMC_Product_Brochure_EN.pdf",
+        "Buhler/DT_Loss_In_Weight_Scale_MSDI_Brochure_web.pdf",
+        "Buhler/MSDH_Brochure_GM_IM_Differential_proportionin_27735.pdf",
+        "Buhler/MSDM_EN.pdf",
+        "Buhler/MS_Flowbalancer_Rivus_Brochure_EN_web.pdf",
+        "Buhler/MZAL_EN.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "Automatic flow balancer:",
+            "Batch scale:",
+            "Akrivis:",
+            "Rivus:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-MD-300": {
+      "name": "Metal Detector MD-300",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-BG-400": {
+      "name": "Open-mouth Bagger BG-400",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Bagging & Packing",
+      "pdfCounts": {
+        "Buhler": 2,
+        "Ocrim": 6
+      },
+      "pdfs": [
+        "Buhler/MS_DS_CHRONOSOMP2090B_EN_web.pdf",
+        "Buhler/MS_DS_CHRONOS_OML-B_brochure_EN.pdf",
+        "Ocrim/01-OCRIM-CE_07_04_2025._EN-2.pdf",
+        "Ocrim/0476-CPR-7833-CERT-OC-CRIM-cpr-973-r.1-per-nota-1090-4-signed.pdf",
+        "Ocrim/CERT_15698_ENG_2026511105531-mod-17_03_2026-inglese.pdf",
+        "Ocrim/Informative_Ocrim_en.pdf",
+        "Ocrim/Policy_WB_Ocrim_En.pdf",
+        "Ocrim/Qualita_en.pdf.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "CHRONOS OML-1060 B:",
+            "CHRONOS OML-1140 B:",
+            "CHRONOS OMP-2090 B:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-BG-250": {
+      "name": "Valve Bagger BG-250",
+      "stage": "qa",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": "Bagging & Packing",
+      "pdfCounts": {
+        "Buhler": 2,
+        "Ocrim": 6
+      },
+      "pdfs": [
+        "Buhler/MS_DS_CHRONOSOMP2090B_EN_web.pdf",
+        "Buhler/MS_DS_CHRONOS_OML-B_brochure_EN.pdf",
+        "Ocrim/01-OCRIM-CE_07_04_2025._EN-2.pdf",
+        "Ocrim/0476-CPR-7833-CERT-OC-CRIM-cpr-973-r.1-per-nota-1090-4-signed.pdf",
+        "Ocrim/CERT_15698_ENG_2026511105531-mod-17_03_2026-inglese.pdf",
+        "Ocrim/Informative_Ocrim_en.pdf",
+        "Ocrim/Policy_WB_Ocrim_En.pdf",
+        "Ocrim/Qualita_en.pdf.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "CHRONOS OML-1060 B:",
+            "CHRONOS OML-1140 B:",
+            "CHRONOS OMP-2090 B:"
+          ]
+        }
+      ],
+      "curriculumPngs": [
+        "CANVA  SAGMA/Phase 1/Wheat 4 Final/Individual Images/W4 - DIAGRAM 94 (b) VALVES.png",
+        "CANVA  SAGMA/Phase 1/Maize 4 - Canva & Word/Individual Images/M4 pg99 - DIAGRAM 74(b) VALVES.png"
+      ]
+    },
+    "SAGMA-PK-100": {
+      "name": "Retail Packer PK-100",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": "Bagging & Packing",
+      "pdfCounts": {
+        "Buhler": 2,
+        "Ocrim": 6
+      },
+      "pdfs": [
+        "Buhler/MS_DS_CHRONOSOMP2090B_EN_web.pdf",
+        "Buhler/MS_DS_CHRONOS_OML-B_brochure_EN.pdf",
+        "Ocrim/01-OCRIM-CE_07_04_2025._EN-2.pdf",
+        "Ocrim/0476-CPR-7833-CERT-OC-CRIM-cpr-973-r.1-per-nota-1090-4-signed.pdf",
+        "Ocrim/CERT_15698_ENG_2026511105531-mod-17_03_2026-inglese.pdf",
+        "Ocrim/Informative_Ocrim_en.pdf",
+        "Ocrim/Policy_WB_Ocrim_En.pdf",
+        "Ocrim/Qualita_en.pdf.pdf"
+      ],
+      "patents": [],
+      "notes": [
+        {
+          "Buhler": [
+            "CHRONOS OML-1060 B:",
+            "CHRONOS OML-1140 B:",
+            "CHRONOS OMP-2090 B:"
+          ]
+        }
+      ],
+      "curriculumPngs": []
+    },
+    "SAGMA-CW-150": {
+      "name": "Check-weigher CW-150",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-SW-220": {
+      "name": "Bag Sewing Unit SW-220",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-PL-500": {
+      "name": "Robotic Palletiser PL-500",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-NI-100": {
+      "name": "NIR Analyser NI-100",
+      "stage": "qa",
+      "grainType": "Both",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-FN-110": {
+      "name": "Falling Number Tester FN-110",
+      "stage": "qa",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-GL-120": {
+      "name": "Gluten Washer GL-120",
+      "stage": "qa",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-MY-130": {
+      "name": "Mycotoxin Reader MY-130",
+      "stage": "qa",
+      "grainType": "White Maize",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    },
+    "SAGMA-FS-140": {
+      "name": "Farinograph FS-140",
+      "stage": "qa",
+      "grainType": "Wheat",
+      "status": "pending",
+      "localReferenceFolder": null,
+      "pdfCounts": {},
+      "pdfs": [],
+      "patents": [],
+      "notes": [],
+      "curriculumPngs": []
+    }
+  }
+}

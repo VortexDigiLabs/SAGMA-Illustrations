@@ -2,7 +2,9 @@ import {
   BUCKET_ELEVATOR_DIAGRAMS,
   CHAIN_CONVEYOR_DIAGRAMS,
   DESTONER_CLOUDINARY_DIAGRAMS,
+  PLANSIFTER_DIAGRAMS,
   PURIFIER_DIAGRAMS,
+  ROLLER_MILL_DIAGRAMS,
   SCREW_CONVEYOR_DIAGRAMS,
   type MachineDiagram,
   type SagmaAvatar,
@@ -35,7 +37,9 @@ export interface PortalMachine {
   flagship?: boolean;
   /** Main unobstructed illustration or labelled diagram shown in Illustration View. */
   image?: string;
-  /** Optional directory card thumbnail override when image is a labelled diagram. */
+  /** True when image is a transparent RGBA cutout floated directly on the dark studio stage. */
+  heroCutout?: boolean;
+  /** Optional directory card thumbnail override when image is a labelled diagram or cutout. */
   cardImage?: string;
   /** Relative URL to the self-contained 3D technical poster HTML. */
   posterUrl?: string;
@@ -215,7 +219,9 @@ ds.technicalSpecs = {
   "Vibromotor Drive": "2 × 0.3 kW counter-rotating (600 kg net)",
   "Dimensions": "1600 × 1540 × 1805 mm (120 × 120 cm deck)",
 };
-ds.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_j49rfqj49rfqj49r_uomvap";
+ds.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_j49rfqj49rfqj49r_uomvap";
+ds.image = "/assets/hero-cutouts/dry-destoner.webp";
+ds.heroCutout = true;
 ds.posterUrl = "/interactive-poster/dry-destoner/index.html";
 ds.posterTitle = "Buhler Dry Destoner / Vibrostoner";
 ds.avatarId = "nadia";
@@ -239,7 +245,9 @@ be.technicalSpecs = {
   "Max Lift & Drive": "Up to 55 m height / 15 kW max geared motor",
   "Safety Suite": "Speed guard, XY 81 misalignment, explosion relief",
 };
-be.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_4omhm04omhm04omh_krgxmr";
+be.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Gemini_Generated_Image_4omhm04omhm04omh_krgxmr";
+be.image = "/assets/hero-cutouts/bucket-elevator.webp";
+be.heroCutout = true;
 be.posterUrl = "/interactive-poster/bucket-elevator/index.html";
 be.posterTitle = "Industrial Bucket Elevator";
 be.avatarId = "caleb";
@@ -291,7 +299,9 @@ pf.technicalSpecs = {
   "Dimensions & Weight": "2750 × 1290 × 1290 mm / 970 kg net",
   "Grain Type": "Wheat Semolina & White Maize Grits",
 };
-pf.image = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Hero_Img_gu3i67";
+pf.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Hero_Img_gu3i67";
+pf.image = "/assets/hero-cutouts/purifier.webp";
+pf.heroCutout = true;
 pf.posterUrl = "/interactive-poster/purifier/index.html";
 pf.posterTitle = "Semolina Purifier (Buhler Puromat MQRF)";
 pf.avatarId = "nadia";
@@ -330,6 +340,62 @@ wc.hotspots = [
   { n: "05", name: "Safety End Switches & Local Isolator", fn: "Overflow end switches on the trough cover/outlet plus a local isolator switch beside the drive.", x: 74, y: 26 },
 ];
 wc.instructorTip = "Always lock out the local isolator switch before opening the trough, never walk on covers, clear chokes only with a timber cane, and watch for razor-sharp worn blade edges.";
+
+// Four-Roller Mill (EP-06) interactive 3D technical poster + SAGMA Wheat 4 diagrams
+const rm = MACHINES.find((m) => m.code === "SAGMA-RM-400")!;
+rm.name = "Four-Roller Mill RM-400 (Dolomit MDDP)";
+rm.shortSpec = "MDDP 250 × 1000 | 4 Rolls | 2.5:1 Break | 2 930 kg";
+rm.description = "Grinds wheat and white maize between two symmetric pairs of counter-rotating chilled cast-iron rolls. A precision feed module distributes an even curtain across the roll length while micrometer nip adjustment and aspiration control ensure consistent extraction and sanitary operation.";
+rm.technicalSpecs = {
+  "Roll Pack (MDDP Reference)": "4 rolls, 250 × 1000 mm OEM class (two grinding pairs)",
+  "Differential Ratio": "2.5:1 break (fluted) / 1.25:1 reduction (smooth)",
+  "Nip Gap Control": "Clock-face micrometer handwheel + pneumatic disengagement",
+  "Feed & Sanitation": "Sight-glass inlet, swing-out feed module, Alphorn pick-up",
+  "Dimensions & Weight": "1810 × 1493 × 1716 mm / 2 930 kg net",
+};
+rm.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/RollerMill_oqbot3";
+rm.image = "/assets/hero-cutouts/roller-mill.webp";
+rm.heroCutout = true;
+rm.posterUrl = "/interactive-poster/roller-mill/index.html";
+rm.posterTitle = "Four-Roller Mill (Buhler Dolomit MDDP)";
+rm.avatarId = "caleb";
+rm.diagrams = ROLLER_MILL_DIAGRAMS;
+rm.hotspots = [
+  { n: "01", name: "Glass Inlet & Swing-Out Feed Module", fn: "Sight-glass hopper with Christmas-tree level sensor, segment gate and twin fluted feed rolls laying a uniform curtain.", x: 26, y: 18 },
+  { n: "02", name: "Four-Roll Grinding Pack (2.5:1)", fn: "Two symmetric pairs of chilled cast-iron rolls counter-rotating inward to shear endosperm from bran.", x: 52, y: 48 },
+  { n: "03", name: "Micrometer Nip Gap & Clamping Dial", fn: "Clock-face micrometer handwheels, locking handles, tension springs and pneumatic disengagement cylinders.", x: 18, y: 52 },
+  { n: "04", name: "Toothed Timing-Belt Differential Drive", fn: "Grooved pulleys and multi-ribbed timing belt maintaining exact fast-to-slow roll differential speed.", x: 84, y: 46 },
+  { n: "05", name: "Scrapers, Hopper & Aspiration Duct", fn: "Adjustable roll scrapers feeding ground stock into a V-sloped stainless hopper with central exhaust and Alphorn elbows.", x: 56, y: 78 },
+];
+rm.instructorTip = "Always isolate and lock out the drive before opening roll guards or clearing chokes. Check roll parallelism with feeler gauges and keep the micrometer dial calibrated for clean white maize starch release.";
+
+// 8-Section Square Plansifter (EP-07) interactive 3D technical poster + SAGMA Wheat 4 diagrams
+const ps = MACHINES.find((m) => m.code === "SAGMA-PS-820")!;
+ps.name = "8-Section Plansifter PS-820 (MPAJ / MPAV)";
+ps.shortSpec = "8 Sections | 26 to 30 Sieves | Up to 84 m² | 7.5 to 11 kW";
+ps.description = "Classifies ground wheat and white maize stock into flour, semolina, grits and bran fractions using horizontal circular gyratory motion. Eight insulated sieve compartments flank a rigid central cast drive bay suspended on four clusters of flexible fibreglass canes.";
+ps.technicalSpecs = {
+  "Sections & Sieves": "8 compartments (4 front + 4 rear), 26 to 30 sieves per stack",
+  "Net Sifting Area": "68.6 to 84.0 m² (MPAV-8 / MPAJ class)",
+  "Gyratory Drive": "7.5 to 11 kW vertical motor + adjustable swing counterweight",
+  "Suspension & Hygiene": "4 corner fibreglass cane clusters + Nova Y-shaped cleaners",
+  "Dimensions & Weight": "3451 × 2565 × 2300 mm cabinet / 5 570 kg net",
+};
+ps.cardImage = "https://res.cloudinary.com/ddfuc0ktg/image/upload/f_auto,q_auto/Plansifter_wbpfix";
+ps.image = "/assets/hero-cutouts/plansifter.webp";
+ps.heroCutout = true;
+ps.posterUrl = "/interactive-poster/plansifter/index.html";
+ps.posterTitle = "8-Section Square Plansifter (Buhler MPAJ / MPAV)";
+ps.avatarId = "nadia";
+ps.diagrams = PLANSIFTER_DIAGRAMS;
+ps.hotspots = [
+  { n: "01", name: "Overhead Hanger Beams & Fibreglass Canes", fn: "Four corner clusters of flexible fibreglass canes suspending the gyrating cabinet from overhead steel beams.", x: 22, y: 18 },
+  { n: "02", name: "Flexible Inlet Sleeves & Feed Deck", fn: "Stationary overhead spouts coupled via flexible ribbed inlet socks to the gyrating sifter roof.", x: 56, y: 20 },
+  { n: "03", name: "8-Section NovaTec Sieve Stacks", fn: "Insulated compartments holding stacked synthetic sieve frames with wire mesh inlays and side bypass channels.", x: 34, y: 50 },
+  { n: "04", name: "Central Vertical Motor & Eccentric Drive", fn: "Rigid central cast drive bay housing the vertical electric motor, shaft and eccentric swing counterweight.", x: 52, y: 48 },
+  { n: "05", name: "Nova Sieve Cleaners & Discharge Socks", fn: "Y-shaped three-legged Nova sieve cleaners keeping mesh apertures open above flexible floor discharge socks.", x: 64, y: 82 },
+];
+ps.instructorTip = "Listen carefully to your plansifter during start-up and production. Any knock or change in gyratory rhythm points to a broken suspension cane, blinded sieve, loose clamping door, or worn Nova cleaner.";
 
 // Flagships first within the catalogue order shown on the portal
 const FLAG_ORDER = ["RM-400", "PS-820", "DG-110", "PF-305", "AS-210", "HM-500"];

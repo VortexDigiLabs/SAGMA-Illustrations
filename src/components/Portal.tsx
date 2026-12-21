@@ -379,13 +379,24 @@ function MachineInspectorModal({
 
         {/* Split-screen viewer + unit focus */}
         <div className="grid md:grid-cols-[1.2fr_1fr]">
-          {/* Left: Unobstructed Illustration View */}
-          <div className={`relative flex flex-col justify-between ${machine.image ? "bg-white" : "bg-gradient-to-b from-[#f7faf9] to-[#dfe7e4]"}`}>
-            <div className="relative flex flex-1 w-full items-center justify-center p-4">
-              {machine.image ? (
-                <img src={machine.image} alt={machine.name} className="max-h-[580px] w-full rounded object-contain" />
+          {/* Left: Dark Industrial Studio Illustration Stage */}
+          <div className="machine-hero-stage relative flex flex-col justify-between">
+            {/* Decorative subtle coordinate crosshair marks */}
+            <div className="pointer-events-none absolute inset-4 z-[1]" aria-hidden="true">
+              <span className="absolute left-0 top-0 h-3 w-3 before:absolute before:left-1/2 before:top-0 before:h-full before:w-px before:-translate-x-1/2 before:bg-white/25 after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:-translate-y-1/2 after:bg-white/25" />
+              <span className="absolute right-0 top-0 h-3 w-3 before:absolute before:left-1/2 before:top-0 before:h-full before:w-px before:-translate-x-1/2 before:bg-white/25 after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:-translate-y-1/2 after:bg-white/25" />
+              <span className="absolute bottom-0 left-0 h-3 w-3 before:absolute before:left-1/2 before:top-0 before:h-full before:w-px before:-translate-x-1/2 before:bg-white/25 after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:-translate-y-1/2 after:bg-white/25" />
+              <span className="absolute bottom-0 right-0 h-3 w-3 before:absolute before:left-1/2 before:top-0 before:h-full before:w-px before:-translate-x-1/2 before:bg-white/25 after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:-translate-y-1/2 after:bg-white/25" />
+            </div>
+            <div className="machine-hero-frame-wrap">
+              {machine.image && machine.heroCutout ? (
+                <img src={machine.image} alt={machine.name} className="machine-hero-cutout" />
+              ) : machine.image ? (
+                <div className="machine-hero-showcase">
+                  <img src={machine.image} alt={machine.name} className="machine-hero-img" />
+                </div>
               ) : (
-                <div className="relative aspect-[200/140] w-full max-w-[520px]">
+                <div className="relative aspect-[200/140] w-full max-w-[520px] drop-shadow-[0_20px_36px_rgba(0,0,0,0.45)]">
                   <MachineArt kind={machine.art} mode="illustration" className="h-full w-full" />
                   {machine.hotspots.map((h) => (
                     <button key={h.n} onMouseEnter={() => setHot(h.n)} onFocus={() => setHot(h.n)} onClick={() => setHot(h.n)} data-testid={`pin-${h.n}`}
@@ -398,7 +409,7 @@ function MachineInspectorModal({
               )}
             </div>
             {!machine.image && activeHotspot && (
-              <div className="mx-3 mb-3 rounded border border-[#0EA5E9]/40 bg-[#00241b]/85 p-2.5 text-white" data-testid="hotspot-info">
+              <div className="relative z-10 mx-3 mb-3 rounded border border-[#0EA5E9]/40 bg-[#00241b]/85 p-2.5 text-white" data-testid="hotspot-info">
                 <p className="text-xs font-bold text-[#14B8A6]">{activeHotspot.n} · {activeHotspot.name}</p>
                 <p className="text-[13px] text-white/85">{activeHotspot.fn}</p>
               </div>
