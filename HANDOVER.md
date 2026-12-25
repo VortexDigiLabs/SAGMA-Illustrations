@@ -1,6 +1,11 @@
 # SAGMA Machine Illustrations: Master Handover (5-Machine Factory Edition)
 
-Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v16` | Completed: 27 / 71 (44 queued in `BATCH_QUEUE.json`)
+Updated: 2026-12-25 | Git branch: `main` (Batches 6 to 14 committed & pushed) | SW cache: `sagma-shell-v17` | Wired & QA-passed: **71 / 71 (100% COMPLETE, 0 remaining!)**
+
+> **ALL 71 MACHINES COMPLETE (`EP-01` to `EP-71`):**
+> - **Batch 14 (`EP-67` to `EP-71`, QA Lab Suite):** `$5.2804` Arena, all 5 passed `audit-poster.mjs` with `0` issues.
+> - **Runtime Status:** Local preview server on port `5173` is stopped; Colab VMs: none running (`$0`).
+> - **Deployment:** SW cache bumped to `sagma-shell-v17` and Batches 6 to 14 pushed to `origin/main` (Vercel auto-deploy).
 
 ## 1. Verified Paths on Disk
 - **Main PWA Repo:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-illustration-library-pwa`
@@ -13,7 +18,7 @@ Updated: 2026-12-21 | Service Worker cache: `sagma-shell-v16` | Completed: 27 / 
 - **Audit Script:** `C:\Users\PC 1\.gemini\config\skills\sagma-inside-things\scripts\audit-poster.mjs`
 - **Arena Generator Script:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-arena-sandbox\scripts\generate-machine.mjs` (reads `provider.arena.options.apiKey` at runtime from `C:\Users\PC 1\.config\opencode\opencode.json`; never hardcode or commit API keys)
 
-## 2. Completed & Verified Machines (27 Complete)
+## 2. Completed & Verified Machines (71 / 71 Complete, Batches 1 to 14)
 Full catalogue status lives in [machines-manifest.json](./machines-manifest.json).
 
 | Ep | Code | Machine (OEM Reference) | Arena Component | Poster Path | Local Reference Folder |
@@ -45,6 +50,50 @@ Full catalogue status lives in [machines-manifest.json](./machines-manifest.json
 | EP-25 | `SAGMA-PF-205` | Purifier Twin Deck (`W4 Diagram 59`) | `SemolinaPurifier.jsx` (variant) | `/interactive-poster/purifier-twin-deck/index.html` | `Grain Purifier\` |
 | EP-26 | `SAGMA-DM-140` | Intensive Dampener (`Buhler Turbolizer MOZL`) | `IntensiveDampener.jsx` | `/interactive-poster/intensive-dampener/index.html` | `Intensive Dampener & Moisture\` |
 | EP-27 | `SAGMA-OS-500` | Optical Sorter (`SORTEX A / SEA.IQ PLUS`) | `OpticalSorter.jsx` | `/interactive-poster/optical-sorter/index.html` | `Optical Sorter\` |
+| EP-28 | `SAGMA-SC-160` | Drum Pre-cleaner (`Buhler LAKA / Cimbria DS1250`) | `DrumPreCleaner.jsx` | `/interactive-poster/drum-pre-cleaner/index.html` | `Drum Pre-cleaner (Scalperator)\` |
+| EP-29 | `SAGMA-SR-180` | Horizontal Scourer (`Buhler MHXS / Cimbria CB-181`) | `Scourer.jsx` | `/interactive-poster/scourer/index.html` | `Scourer (Brush Machine)\` |
+| EP-30 | `SAGMA-MS-120` | Magnetic Separator (`Buhler MMUN / MMUA`) | `MagneticSeparator.jsx` | `/interactive-poster/magnetic-separator/index.html` | `Magnetic Separator\` |
+| EP-31 | `SAGMA-IP-100` | Intake Pit Grid (`Buhler MAYK / Exhaust Pit`) | `IntakePitGrid.jsx` | `/interactive-poster/intake-pit-grid/index.html` | `Intake Systems & Valves\` |
+| EP-32 | `SAGMA-DC-320` | Dust Cyclone (`Buhler MVRT / Dia 11`) | `DustCyclone.jsx` | `/interactive-poster/dust-cyclone/index.html` | `Dust Cyclone & Bag Filter\` |
+| EP-33 | `SAGMA-DT-100` | Impact Detacher (`Buhler MJZE / MJZF`) | `ImpactDetacher.jsx` | `/interactive-poster/impact-detacher/index.html` | `Impact Detacher & Entoleter\` |
+| EP-34 | `SAGMA-ET-120` | Entoleter (`Simon / Buhler Vertical`) | `Entoleter.jsx` (local `$0`) | `/interactive-poster/entoleter/index.html` | `Impact Detacher & Entoleter\` |
+| EP-35 | `SAGMA-BB-150` | Bran Finisher (`Buhler MKLA / MKLD`) | `BranFinisher.jsx` | `/interactive-poster/bran-finisher/index.html` | `Bran Finisher\` |
+| EP-36 | `SAGMA-AL-310` | Airlock Valve (`Buhler MPSH / MPSJ`) | `AirlockValve.jsx` | `/interactive-poster/airlock-valve/index.html` | `Airlock Valve & Pneumatics\` |
+| EP-37 | `SAGMA-BF-700` | Bag Filter (`Buhler MVRU / Air-Jet`) | `BagFilter.jsx` | `/interactive-poster/bag-filter/index.html` | `Dust Cyclone & Bag Filter\` |
+| EP-38 | `SAGMA-RS-900` | Raw Grain Silo (`2 500 t Corrugated`) | `GrainSilo.jsx` | `/interactive-poster/raw-grain-silo/index.html` | `Raw Grain Silo\` |
+| EP-39 | `SAGMA-TB-600` | Tempering Bin (`400 t FIFO`) | `GrainSilo.jsx` (variant) | `/interactive-poster/tempering-bin/index.html` | `Raw Grain Silo\` |
+| EP-40 | `SAGMA-BS-500` | Blending Bin (`Twin Inlet + Fluidised`) | `GrainSilo.jsx` (variant) | `/interactive-poster/blending-bin/index.html` | `Raw Grain Silo\` |
+| EP-41 | `SAGMA-FS-240` | Flow Balancer (`Buhler MZAL / Rivus`) | `FlowScale.jsx` | `/interactive-poster/flow-balancer/index.html` | `Scales & Flow Balancers\` |
+| EP-42 | `SAGMA-FW-200` | Flow Scale (`Buhler MSDT / Akrivis`) | `FlowScale.jsx` (variant) | `/interactive-poster/flow-scale/index.html` | `Scales & Flow Balancers\` |
+| EP-43 | `SAGMA-BG-400` | Open-Mouth Bagger (`CHRONOS OML / OMP`) | `OpenMouthBagger.jsx` | `/interactive-poster/open-mouth-bagger/index.html` | `Bagging & Packing\` |
+| EP-44 | `SAGMA-BG-250` | Valve Bagger (`Impeller / Air-Packer`) | `ValveBagger.jsx` | `/interactive-poster/valve-bagger/index.html` | `Bagging & Packing\` |
+| EP-45 | `SAGMA-PK-100` | Retail Packer (`VFFS 1 to 5 kg`) | `RetailPacker.jsx` | `/interactive-poster/retail-packer/index.html` | `Bagging & Packing\` |
+| EP-46 | `SAGMA-FD-100` | Micro-Ingredient Feeder (`MSDF / MZMO`) | `MicroFeeder.jsx` | `/interactive-poster/micro-ingredient-feeder/index.html` | `Micro-Feeder & Dosing\` |
+| EP-47 | `SAGMA-MD-300` | Metal Detector (`Transitect 2808`) | `MetalDetector.jsx` | `/interactive-poster/metal-detector/index.html` | `CANVA MW6\` |
+| EP-48 | `SAGMA-CS-110` | Check Sifter (`Buhler MKZA / MKZG`) | `CheckSifter.jsx` | `/interactive-poster/check-sifter/index.html` | `CANVA W4\` |
+| EP-49 | `SAGMA-CS-210` | Centrifugal Sifter (`MKZ / Turbostar`) | `CentrifugalSifter.jsx` | `/interactive-poster/centrifugal-sifter/index.html` | `CANVA W4\` |
+| EP-50 | `SAGMA-VS-240` | Vibro Separator (`Buhler MTLC`) | `VibroSeparator.jsx` | `/interactive-poster/vibro-separator/index.html` | `CANVA M4 / W4\` |
+| EP-51 | `SAGMA-AS-260` | Air Classifier (`Dynamic Protein Shift`) | `AirClassifier.jsx` | `/interactive-poster/air-classifier/index.html` | `CANVA W3 / W4\` |
+| EP-52 | `SAGMA-MX-250` | Batch Blender (`Double Helical Ribbon`) | `BatchBlender.jsx` | `/interactive-poster/batch-blender/index.html` | `CANVA MW6 / MW8\` |
+| EP-53 | `SAGMA-TS-260` | Tempered Grain Scale (`500 kg Batch`) | `FlowScale.jsx` (variant) | `/interactive-poster/tempered-grain-scale/index.html` | `Scales & Flow Balancers\` |
+| EP-54 | `SAGMA-CW-150` | Check-Weigher (`Inline 2 500 g +/-5 g`) | `CheckWeigher.jsx` | `/interactive-poster/check-weigher/index.html` | `CANVA Adv 8\` |
+| EP-55 | `SAGMA-MC-220` | Moisture Controller (`MYFC / MYFD`) | `MoistureController.jsx` | `/interactive-poster/moisture-controller/index.html` | `Intensive Dampener & Moisture\` |
+| EP-56 | `SAGMA-WS-130` | Water Flow Meter (`0-800 L/h Mag-Flow`) | `WaterFlowMeter.jsx` | `/interactive-poster/water-flow-meter/index.html` | `CANVA W3 / Adv 8\` |
+| EP-57 | `SAGMA-SM-330` | Steam Conditioner (`8 t/h Low-Pressure`) | `SteamConditioner.jsx` | `/interactive-poster/steam-conditioner/index.html` | `CANVA Adv 4\` |
+| EP-58 | `SAGMA-PN-300` | Pneumatic Fan (`W4 Diagrams 97 & 98`) | `PneumaticFan.jsx` | `/interactive-poster/pneumatic-fan/index.html` | `CANVA W4\` |
+| EP-59 | `SAGMA-RG-100` | Roll Gap Controller (`Airtronic / Simon Taper`) | `RollGapController.jsx` | `/interactive-poster/roll-gap-controller/index.html` | `CANVA W4\` |
+| EP-60 | `SAGMA-BD-130` | Bran Duster (`MKLA Family`) | `BranFinisher.jsx` (variant) | `/interactive-poster/bran-duster/index.html` | `Bran Finisher\` |
+| EP-61 | `SAGMA-SG-180` | Semolina Grader (`3-Deck W4 Dia 62`) | `SemolinaPurifier.jsx` (variant) | `/interactive-poster/semolina-grader/index.html` | `CANVA W4\` |
+| EP-62 | `SAGMA-GR-140` | Grits Aspirator (`Closed-Circuit M4 PG78`) | `Aspirator.jsx` (variant) | `/interactive-poster/grits-aspirator/index.html` | `CANVA M4\` |
+| EP-63 | `SAGMA-FC-200` | Flour Collector (`Adv 7 Dia 36 Cyclone`) | `DustCyclone.jsx` (variant) | `/interactive-poster/flour-collector/index.html` | `CANVA Adv 7\` |
+| EP-64 | `SAGMA-SV-300` | Sieve Cleaner Set (`Nova W4 Dia 48 & 54`) | `SieveCleanerSet.jsx` | `/interactive-poster/sieve-cleaner-set/index.html` | `CANVA W4\` |
+| EP-65 | `SAGMA-SW-220` | Bag Sewing Unit (`MW6 Dia 17 Auto Station`) | `BagSewingUnit.jsx` | `/interactive-poster/bag-sewing-unit/index.html` | `CANVA MW6\` |
+| EP-66 | `SAGMA-PL-500` | Robotic Palletiser (`OCME / 4-Axis MW6 Dia 22`) | `RoboticPalletiser.jsx` | `/interactive-poster/robotic-palletiser/index.html` | `CANVA MW6\` |
+| EP-67 | `SAGMA-NI-100` | NIR Analyser (`Model 860 / Infratec`) | `NirAnalyser.jsx` | `/interactive-poster/nir-analyser/index.html` | `CANVA Adv 3\` |
+| EP-68 | `SAGMA-FN-110` | Falling Number Tester (`Hagberg-Perten`) | `FallingNumberTester.jsx` | `/interactive-poster/falling-number-tester/index.html` | `CANVA Adv 3\` |
+| EP-69 | `SAGMA-GL-120` | Gluten Washer (`Model 6000 / 2000`) | `GlutenWasher.jsx` | `/interactive-poster/gluten-washer/index.html` | `CANVA Adv 3\` |
+| EP-70 | `SAGMA-MY-130` | Mycotoxin Reader (`Lateral-Flow UV/LED`) | `MycotoxinReader.jsx` | `/interactive-poster/mycotoxin-reader/index.html` | `CANVA Adv 3\` |
+| EP-71 | `SAGMA-FS-140` | Farinograph (`Brabender W5 Dia 30a`) | `Farinograph.jsx` | `/interactive-poster/farinograph/index.html` | `CANVA W5\` |
 
 ## 3. Dark Industrial Studio Stage & Colab T4 Hero Cutouts
 - All 71 unit modals in `src/components/Portal.tsx` render over `.machine-hero-stage` (`#163d31` to `#0b1f18` radial gradient, subtle 32px/128px blueprint grid, faint `+` corner crosshairs, and soft floor glow).
@@ -56,10 +105,11 @@ Full catalogue status lives in [machines-manifest.json](./machines-manifest.json
 - **Batch Queue:** [BATCH_QUEUE.json](./BATCH_QUEUE.json) maps all 64 remaining machines (43 Arena heroes + 21 `$0` parameterised family variants) into Batches 3 to 14.
 - **Zero-Token Spec Digest:** `scripts/specs-digest.json` (regenerated via `python scripts/extract-specs-digest.py`) holds concise OEM summaries, PDF lists, and curriculum PNG matches so future chats do not open multi-page PDFs into context. Known mismatched patents (`US9821310B2`, `US8408398B2`) are auto-skipped.
 - **Parallel Arena & Multi-Slug Builder:** `C:\Users\PC 1\.gemini\antigravity\scratch\sagma-arena-sandbox\scripts\batch-generate.mjs`
-  - `node scripts/batch-generate.mjs generate <jobs.json>` (runs all Arena `gpt-6.3-astra` jobs via `Promise.all` + auto-audits).
+  - `node scripts/batch-generate.mjs generate <jobs.json>` (capped at `ARENA_CONCURRENCY=2` to prevent parallel `HTTP 402` pre-auth holds + auto-audits).
   - `node scripts/batch-generate.mjs build <slug1> [slug2 ...]` (builds and mirrors into `public/interactive-poster/<slug>/`).
 - **Colab T4 Batch Cutouts:** `scripts/batch-cutouts-colab.py` (reads `/content/cutout_jobs.json`, outputs RGBA WebPs to `/content/cutouts/`).
-- **Automated Visual QA Contact Sheet:** `node scripts/qa-contact-sheet.mjs <out.png> <code:slug> ...` renders Modal, 3D Light Cutaway, 3D Dark Mode, and 3D Exploded views for all machines in a batch into ONE labeled PNG contact sheet.
+- **Automated Visual QA Contact Sheet:** `node scripts/qa-contact-sheet.mjs <out.png> <code:slug> ...` opens a fresh browser tab per machine (`30s` cold-start timeouts) to release WebGL contexts cleanly.
+- **Local Preview Binding:** Always launch `npx vite preview --host 0.0.0.0 --port 5173 --strictPort` so both `http://127.0.0.1:5173/` and `http://localhost:5173/` load cleanly (press `Ctrl+Shift+R` if stale `sagma-shell-v17` SW cache shows a blank page).
 
 ## 5. Hard Project & Visual Standards
 - **Language & Punctuation:** South African English (`colour`, `optimise`, `metres`, `catalogue`, `centre`, `fibreglass`). Zero em dashes (`U+2014`) or en dashes (`U+2013`) in any copy, comment, or commit message.

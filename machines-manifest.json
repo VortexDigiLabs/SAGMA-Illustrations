@@ -1,13 +1,13 @@
 {
   "project": "SAGMA Grain Milling Student Portal (Interactive 3D Machine Library)",
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-25",
   "liveUrl": "https://sagma-illustrations.vercel.app/",
   "githubRemote": "https://github.com/VortexDigiLabs/SAGMA-Illustrations.git",
-  "shellCache": "sagma-shell-v16",
+  "shellCache": "sagma-shell-v17",
   "headCommitBeforeHandover": "76d5c4f",
   "totalMachines": 71,
-  "completedCount": 27,
-  "remainingCount": 44,
+  "completedCount": 71,
+  "remainingCount": 0,
   "paths": {
     "pwaRepo": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-illustration-library-pwa",
     "arenaSandbox": "C:\\Users\\PC 1\\.gemini\\antigravity\\scratch\\sagma-arena-sandbox",
@@ -25,8 +25,13 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "hopper",
-      "status": "pending",
-      "localReferenceFolder": "Intake Systems & Valves"
+      "status": "completed",
+      "localReferenceFolder": "Intake Systems & Valves",
+      "episode": "EP-31",
+      "arenaSlug": "intake-pit-grid",
+      "posterUrl": "/interactive-poster/intake-pit-grid/index.html",
+      "arenaComponent": "src/components/machines/IntakePitGrid.jsx",
+      "referenceModel": "Drive-Over Intake Pit Grid & Exhaust System (Buhler MAYK / Cimbria)"
     },
     {
       "index": 2,
@@ -80,8 +85,13 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": "Magnetic Separator"
+      "status": "completed",
+      "localReferenceFolder": "Magnetic Separator",
+      "episode": "EP-30",
+      "arenaSlug": "magnetic-separator",
+      "posterUrl": "/interactive-poster/magnetic-separator/index.html",
+      "arenaComponent": "src/components/machines/MagneticSeparator.jsx",
+      "referenceModel": "Rare-Earth Drum Magnetic Separator (Buhler MMUN / MMUA)"
     },
     {
       "index": 6,
@@ -120,8 +130,13 @@
       "stage": "intake",
       "grainType": "White Maize",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": "Drum Pre-cleaner (Scalperator)"
+      "status": "completed",
+      "localReferenceFolder": "Drum Pre-cleaner (Scalperator)",
+      "episode": "EP-28",
+      "arenaSlug": "drum-pre-cleaner",
+      "posterUrl": "/interactive-poster/drum-pre-cleaner/index.html",
+      "arenaComponent": "src/components/machines/DrumPreCleaner.jsx",
+      "referenceModel": "Drum Pre-cleaner / Scalperator (Buhler LAKA / Cimbria DS1250)"
     },
     {
       "index": 9,
@@ -175,8 +190,13 @@
       "stage": "intake",
       "grainType": "Wheat",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": "Scourer (Brush Machine)"
+      "status": "completed",
+      "localReferenceFolder": "Scourer (Brush Machine)",
+      "episode": "EP-29",
+      "arenaSlug": "scourer",
+      "posterUrl": "/interactive-poster/scourer/index.html",
+      "arenaComponent": "src/components/machines/Scourer.jsx",
+      "referenceModel": "Horizontal Scourer / Brush Machine (Buhler MHXS / Cimbria CB-181)"
     },
     {
       "index": 13,
@@ -185,8 +205,13 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "cyclone",
-      "status": "pending",
-      "localReferenceFolder": "Dust Cyclone & Bag Filter"
+      "status": "completed",
+      "localReferenceFolder": "Dust Cyclone & Bag Filter",
+      "episode": "EP-32",
+      "arenaSlug": "dust-cyclone",
+      "posterUrl": "/interactive-poster/dust-cyclone/index.html",
+      "arenaComponent": "src/components/machines/DustCyclone.jsx",
+      "referenceModel": "High-Efficiency Dust Cyclone (Buhler MVRT / Adv 7 Diagram 11)"
     },
     {
       "index": 14,
@@ -195,8 +220,13 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": "Dust Cyclone & Bag Filter"
+      "status": "completed",
+      "localReferenceFolder": "Dust Cyclone & Bag Filter",
+      "episode": "EP-37",
+      "arenaSlug": "bag-filter",
+      "posterUrl": "/interactive-poster/bag-filter/index.html",
+      "arenaComponent": "src/components/machines/BagFilter.jsx",
+      "referenceModel": "Pulse-Jet Bag Filter (Buhler MVRU / Air-Jet)"
     },
     {
       "index": 15,
@@ -205,8 +235,13 @@
       "stage": "intake",
       "grainType": "Both",
       "art": "hopper",
-      "status": "pending",
-      "localReferenceFolder": "Raw Grain Silo"
+      "status": "completed",
+      "localReferenceFolder": "Raw Grain Silo",
+      "episode": "EP-38",
+      "arenaSlug": "raw-grain-silo",
+      "posterUrl": "/interactive-poster/raw-grain-silo/index.html",
+      "arenaComponent": "src/components/machines/GrainSilo.jsx",
+      "referenceModel": "2 500 t Corrugated Steel Raw Grain Silo"
     },
     {
       "index": 16,
@@ -245,8 +280,13 @@
       "stage": "conditioning",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": "Intensive Dampener & Moisture"
+      "status": "completed",
+      "localReferenceFolder": "Intensive Dampener & Moisture",
+      "episode": "EP-55",
+      "arenaSlug": "moisture-controller",
+      "posterUrl": "/interactive-poster/moisture-controller/index.html",
+      "arenaComponent": "src/components/machines/MoistureController.jsx",
+      "referenceModel": "Microwave Moisture Control Unit (Buhler MYFC / MYFD)"
     },
     {
       "index": 19,
@@ -255,8 +295,13 @@
       "stage": "conditioning",
       "grainType": "Both",
       "art": "hopper",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-39",
+      "arenaSlug": "tempering-bin",
+      "posterUrl": "/interactive-poster/tempering-bin/index.html",
+      "arenaComponent": "src/components/machines/GrainSilo.jsx",
+      "referenceModel": "400 t Smooth FIFO Conditioning Tempering Bin"
     },
     {
       "index": 20,
@@ -265,8 +310,13 @@
       "stage": "conditioning",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-56",
+      "arenaSlug": "water-flow-meter",
+      "posterUrl": "/interactive-poster/water-flow-meter/index.html",
+      "arenaComponent": "src/components/machines/WaterFlowMeter.jsx",
+      "referenceModel": "Electromagnetic Water Flow Meter Skid (0-800 L/h)"
     },
     {
       "index": 21,
@@ -275,8 +325,13 @@
       "stage": "conditioning",
       "grainType": "White Maize",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-57",
+      "arenaSlug": "steam-conditioner",
+      "posterUrl": "/interactive-poster/steam-conditioner/index.html",
+      "arenaComponent": "src/components/machines/SteamConditioner.jsx",
+      "referenceModel": "Horizontal Low-Pressure Steam Conditioner (8 t/h)"
     },
     {
       "index": 22,
@@ -285,8 +340,13 @@
       "stage": "conditioning",
       "grainType": "Both",
       "art": "scale",
-      "status": "pending",
-      "localReferenceFolder": "Scales & Flow Balancers"
+      "status": "completed",
+      "localReferenceFolder": "Scales & Flow Balancers",
+      "episode": "EP-41",
+      "arenaSlug": "flow-balancer",
+      "posterUrl": "/interactive-poster/flow-balancer/index.html",
+      "arenaComponent": "src/components/machines/FlowScale.jsx",
+      "referenceModel": "Gravimetric Flow Balancer (Buhler MZAL / Rivus)"
     },
     {
       "index": 23,
@@ -295,8 +355,13 @@
       "stage": "conditioning",
       "grainType": "Both",
       "art": "scale",
-      "status": "pending",
-      "localReferenceFolder": "Scales & Flow Balancers"
+      "status": "completed",
+      "localReferenceFolder": "Scales & Flow Balancers",
+      "episode": "EP-53",
+      "arenaSlug": "tempered-grain-scale",
+      "posterUrl": "/interactive-poster/tempered-grain-scale/index.html",
+      "arenaComponent": "src/components/machines/FlowScale.jsx",
+      "referenceModel": "500 kg Tempered Grain Batch Weigher (TS-260)"
     },
     {
       "index": 24,
@@ -485,8 +550,13 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": "Impact Detacher & Entoleter"
+      "status": "completed",
+      "localReferenceFolder": "Impact Detacher & Entoleter",
+      "episode": "EP-33",
+      "arenaSlug": "impact-detacher",
+      "posterUrl": "/interactive-poster/impact-detacher/index.html",
+      "arenaComponent": "src/components/machines/ImpactDetacher.jsx",
+      "referenceModel": "Pin-Rotor Impact Detacher (Buhler MJZE / MJZF)"
     },
     {
       "index": 37,
@@ -495,8 +565,13 @@
       "stage": "roller",
       "grainType": "Wheat",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": "Impact Detacher & Entoleter"
+      "status": "completed",
+      "localReferenceFolder": "Impact Detacher & Entoleter",
+      "episode": "EP-34",
+      "arenaSlug": "entoleter",
+      "posterUrl": "/interactive-poster/entoleter/index.html",
+      "arenaComponent": "src/components/machines/Entoleter.jsx",
+      "referenceModel": "Vertical Centrifugal Entoleter (Simon / Buhler)"
     },
     {
       "index": 38,
@@ -505,8 +580,13 @@
       "stage": "roller",
       "grainType": "Wheat",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": "Bran Finisher"
+      "status": "completed",
+      "localReferenceFolder": "Bran Finisher",
+      "episode": "EP-35",
+      "arenaSlug": "bran-finisher",
+      "posterUrl": "/interactive-poster/bran-finisher/index.html",
+      "arenaComponent": "src/components/machines/BranFinisher.jsx",
+      "referenceModel": "Horizontal Bran Finisher (Buhler MKLA / MKLD)"
     },
     {
       "index": 39,
@@ -515,8 +595,13 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "cyclone",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-58",
+      "arenaSlug": "pneumatic-fan",
+      "posterUrl": "/interactive-poster/pneumatic-fan/index.html",
+      "arenaComponent": "src/components/machines/PneumaticFan.jsx",
+      "referenceModel": "High-Pressure Mill Pneumatic Centrifugal Fan (SAGMA W4 Diagrams 97 & 98)"
     },
     {
       "index": 40,
@@ -525,8 +610,13 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": "Airlock Valve & Pneumatics"
+      "status": "completed",
+      "localReferenceFolder": "Airlock Valve & Pneumatics",
+      "episode": "EP-36",
+      "arenaSlug": "airlock-valve",
+      "posterUrl": "/interactive-poster/airlock-valve/index.html",
+      "arenaComponent": "src/components/machines/AirlockValve.jsx",
+      "referenceModel": "8-Vane Rotary Airlock Valve (Buhler MPSH / MPSJ)"
     },
     {
       "index": 41,
@@ -535,8 +625,13 @@
       "stage": "roller",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-59",
+      "arenaSlug": "roll-gap-controller",
+      "posterUrl": "/interactive-poster/roll-gap-controller/index.html",
+      "arenaComponent": "src/components/machines/RollGapController.jsx",
+      "referenceModel": "Electro-Pneumatic Roll Gap & Parallelism Controller (Buhler MDDM / MDDO Airtronic / Simon Taper)"
     },
     {
       "index": 42,
@@ -620,8 +715,13 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "sifter",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-48",
+      "arenaSlug": "check-sifter",
+      "posterUrl": "/interactive-poster/check-sifter/index.html",
+      "arenaComponent": "src/components/machines/CheckSifter.jsx",
+      "referenceModel": "Inline Check Sifter (Buhler MKZA / MKZG)"
     },
     {
       "index": 48,
@@ -630,8 +730,13 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-49",
+      "arenaSlug": "centrifugal-sifter",
+      "posterUrl": "/interactive-poster/centrifugal-sifter/index.html",
+      "arenaComponent": "src/components/machines/CentrifugalSifter.jsx",
+      "referenceModel": "Centrifugal Sifter (Buhler MKZ / Turbostar)"
     },
     {
       "index": 49,
@@ -640,8 +745,13 @@
       "stage": "sifting",
       "grainType": "Wheat",
       "art": "cylinder",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-60",
+      "arenaSlug": "bran-duster",
+      "posterUrl": "/interactive-poster/bran-duster/index.html",
+      "arenaComponent": "src/components/machines/BranFinisher.jsx",
+      "referenceModel": "Bran Duster Variant (BranFinisher.jsx / MKLA Family)"
     },
     {
       "index": 50,
@@ -650,8 +760,13 @@
       "stage": "sifting",
       "grainType": "White Maize",
       "art": "sifter",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-50",
+      "arenaSlug": "vibro-separator",
+      "posterUrl": "/interactive-poster/vibro-separator/index.html",
+      "arenaComponent": "src/components/machines/VibroSeparator.jsx",
+      "referenceModel": "Multi-Deck Vibro Separator (Buhler MTLC)"
     },
     {
       "index": 51,
@@ -660,8 +775,13 @@
       "stage": "sifting",
       "grainType": "Wheat",
       "art": "cyclone",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-51",
+      "arenaSlug": "air-classifier",
+      "posterUrl": "/interactive-poster/air-classifier/index.html",
+      "arenaComponent": "src/components/machines/AirClassifier.jsx",
+      "referenceModel": "Dynamic Centrifugal Air Classifier (AS-260)"
     },
     {
       "index": 52,
@@ -670,8 +790,13 @@
       "stage": "sifting",
       "grainType": "Wheat",
       "art": "sifter",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-61",
+      "arenaSlug": "semolina-grader",
+      "posterUrl": "/interactive-poster/semolina-grader/index.html",
+      "arenaComponent": "src/components/machines/SemolinaPurifier.jsx",
+      "referenceModel": "3-Deck Semolina Grader Variant (SemolinaPurifier.jsx / W4 Diagram 62)"
     },
     {
       "index": 53,
@@ -680,8 +805,13 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-64",
+      "arenaSlug": "sieve-cleaner-set",
+      "posterUrl": "/interactive-poster/sieve-cleaner-set/index.html",
+      "arenaComponent": "src/components/machines/SieveCleanerSet.jsx",
+      "referenceModel": "Plansifter Sieve Cleaner Set & Nova Frame Assembly (SAGMA W4 Diagrams 48 & 54)"
     },
     {
       "index": 54,
@@ -690,8 +820,13 @@
       "stage": "sifting",
       "grainType": "White Maize",
       "art": "cyclone",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-62",
+      "arenaSlug": "grits-aspirator",
+      "posterUrl": "/interactive-poster/grits-aspirator/index.html",
+      "arenaComponent": "src/components/machines/Aspirator.jsx",
+      "referenceModel": "Closed-Circuit Maize Grits Aspirator Variant (Aspirator.jsx / M4 PG78)"
     },
     {
       "index": 55,
@@ -700,8 +835,13 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "cyclone",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-63",
+      "arenaSlug": "flour-collector",
+      "posterUrl": "/interactive-poster/flour-collector/index.html",
+      "arenaComponent": "src/components/machines/DustCyclone.jsx",
+      "referenceModel": "Pneumatic Cyclone Flour Collector Variant (DustCyclone.jsx / Adv 7 Diagram 36)"
     },
     {
       "index": 56,
@@ -710,8 +850,13 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "hopper",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-40",
+      "arenaSlug": "blending-bin",
+      "posterUrl": "/interactive-poster/blending-bin/index.html",
+      "arenaComponent": "src/components/machines/GrainSilo.jsx",
+      "referenceModel": "Twin-Inlet Fluidised Blending Bin"
     },
     {
       "index": 57,
@@ -720,8 +865,13 @@
       "stage": "sifting",
       "grainType": "Both",
       "art": "conveyor",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-52",
+      "arenaSlug": "batch-blender",
+      "posterUrl": "/interactive-poster/batch-blender/index.html",
+      "arenaComponent": "src/components/machines/BatchBlender.jsx",
+      "referenceModel": "Horizontal Double-Ribbon Batch Blender (MX-250)"
     },
     {
       "index": 58,
@@ -730,8 +880,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": "Micro-Feeder & Dosing"
+      "status": "completed",
+      "localReferenceFolder": "Micro-Feeder & Dosing",
+      "episode": "EP-46",
+      "arenaSlug": "micro-ingredient-feeder",
+      "posterUrl": "/interactive-poster/micro-ingredient-feeder/index.html",
+      "arenaComponent": "src/components/machines/MicroFeeder.jsx",
+      "referenceModel": "Micro-Ingredient Feeder (Buhler MSDF / MZMO)"
     },
     {
       "index": 59,
@@ -740,8 +895,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "scale",
-      "status": "pending",
-      "localReferenceFolder": "Scales & Flow Balancers"
+      "status": "completed",
+      "localReferenceFolder": "Scales & Flow Balancers",
+      "episode": "EP-42",
+      "arenaSlug": "flow-scale",
+      "posterUrl": "/interactive-poster/flow-scale/index.html",
+      "arenaComponent": "src/components/machines/FlowScale.jsx",
+      "referenceModel": "Throughput Batch Flow Scale (Buhler MSDT / Akrivis)"
     },
     {
       "index": 60,
@@ -750,8 +910,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-47",
+      "arenaSlug": "metal-detector",
+      "posterUrl": "/interactive-poster/metal-detector/index.html",
+      "arenaComponent": "src/components/machines/MetalDetector.jsx",
+      "referenceModel": "Inline Balanced-Coil Metal Detector (Transitect 2808)"
     },
     {
       "index": 61,
@@ -760,8 +925,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "bagger",
-      "status": "pending",
-      "localReferenceFolder": "Bagging & Packing"
+      "status": "completed",
+      "localReferenceFolder": "Bagging & Packing",
+      "episode": "EP-43",
+      "arenaSlug": "open-mouth-bagger",
+      "posterUrl": "/interactive-poster/open-mouth-bagger/index.html",
+      "arenaComponent": "src/components/machines/OpenMouthBagger.jsx",
+      "referenceModel": "Open-Mouth Bagger (Buhler CHRONOS OML / OMP)"
     },
     {
       "index": 62,
@@ -770,8 +940,13 @@
       "stage": "qa",
       "grainType": "White Maize",
       "art": "bagger",
-      "status": "pending",
-      "localReferenceFolder": "Bagging & Packing"
+      "status": "completed",
+      "localReferenceFolder": "Bagging & Packing",
+      "episode": "EP-44",
+      "arenaSlug": "valve-bagger",
+      "posterUrl": "/interactive-poster/valve-bagger/index.html",
+      "arenaComponent": "src/components/machines/ValveBagger.jsx",
+      "referenceModel": "Impeller / Air-Packer Valve Bagger (25/50 kg)"
     },
     {
       "index": 63,
@@ -780,8 +955,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "bagger",
-      "status": "pending",
-      "localReferenceFolder": "Bagging & Packing"
+      "status": "completed",
+      "localReferenceFolder": "Bagging & Packing",
+      "episode": "EP-45",
+      "arenaSlug": "retail-packer",
+      "posterUrl": "/interactive-poster/retail-packer/index.html",
+      "arenaComponent": "src/components/machines/RetailPacker.jsx",
+      "referenceModel": "Vertical Form-Fill-Seal Retail Packer (1 to 5 kg)"
     },
     {
       "index": 64,
@@ -790,8 +970,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "scale",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-54",
+      "arenaSlug": "check-weigher",
+      "posterUrl": "/interactive-poster/check-weigher/index.html",
+      "arenaComponent": "src/components/machines/CheckWeigher.jsx",
+      "referenceModel": "Inline 3-Section Belt Check-Weigher (CW-150)"
     },
     {
       "index": 65,
@@ -800,8 +985,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-65",
+      "arenaSlug": "bag-sewing-unit",
+      "posterUrl": "/interactive-poster/bag-sewing-unit/index.html",
+      "arenaComponent": "src/components/machines/BagSewingUnit.jsx",
+      "referenceModel": "Automatic Bag Closing & Sewing Station (SAGMA MW6 Diagram 17)"
     },
     {
       "index": 66,
@@ -810,8 +1000,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "box",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-66",
+      "arenaSlug": "robotic-palletiser",
+      "posterUrl": "/interactive-poster/robotic-palletiser/index.html",
+      "arenaComponent": "src/components/machines/RoboticPalletiser.jsx",
+      "referenceModel": "4-Axis Articulated Robotic Bag Palletiser (SAGMA MW6 Diagram 22)"
     },
     {
       "index": 67,
@@ -820,8 +1015,13 @@
       "stage": "qa",
       "grainType": "Both",
       "art": "lab",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-67",
+      "arenaSlug": "nir-analyser",
+      "posterUrl": "/interactive-poster/nir-analyser/index.html",
+      "arenaComponent": "src/components/machines/NirAnalyser.jsx",
+      "referenceModel": "Benchtop Near-Infrared (NIR) Grain & Flour Analyser (Model 860 / Infratec Class)"
     },
     {
       "index": 68,
@@ -830,8 +1030,13 @@
       "stage": "qa",
       "grainType": "Wheat",
       "art": "lab",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-68",
+      "arenaSlug": "falling-number-tester",
+      "posterUrl": "/interactive-poster/falling-number-tester/index.html",
+      "arenaComponent": "src/components/machines/FallingNumberTester.jsx",
+      "referenceModel": "Hagberg-Perten Falling Number Tester (SAGMA Adv 3 PG13 & 15)"
     },
     {
       "index": 69,
@@ -840,8 +1045,13 @@
       "stage": "qa",
       "grainType": "Wheat",
       "art": "lab",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-69",
+      "arenaSlug": "gluten-washer",
+      "posterUrl": "/interactive-poster/gluten-washer/index.html",
+      "arenaComponent": "src/components/machines/GlutenWasher.jsx",
+      "referenceModel": "Glutomatic Wet Gluten Washer & Index Centrifuge (Model 6000 / 2000)"
     },
     {
       "index": 70,
@@ -850,8 +1060,13 @@
       "stage": "qa",
       "grainType": "White Maize",
       "art": "lab",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-70",
+      "arenaSlug": "mycotoxin-reader",
+      "posterUrl": "/interactive-poster/mycotoxin-reader/index.html",
+      "arenaComponent": "src/components/machines/MycotoxinReader.jsx",
+      "referenceModel": "Rapid Lateral-Flow Mycotoxin & Aflatoxin Optical Reader (SAGMA QA Lab Suite)"
     },
     {
       "index": 71,
@@ -860,8 +1075,13 @@
       "stage": "qa",
       "grainType": "Wheat",
       "art": "lab",
-      "status": "pending",
-      "localReferenceFolder": null
+      "status": "completed",
+      "localReferenceFolder": null,
+      "episode": "EP-71",
+      "arenaSlug": "farinograph",
+      "posterUrl": "/interactive-poster/farinograph/index.html",
+      "arenaComponent": "src/components/machines/Farinograph.jsx",
+      "referenceModel": "Brabender-Class Dough Rheology Farinograph (SAGMA W5 Diagram 30a)"
     }
   ]
 }

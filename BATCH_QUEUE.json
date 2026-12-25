@@ -59,7 +59,7 @@
     {
       "batch": 6,
       "title": "Intake and Cleaning Core Heroes",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 4.25,
       "machines": [
         { "episode": "EP-28", "code": "SAGMA-SC-160", "slug": "drum-pre-cleaner", "component": "DrumPreCleaner.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -72,7 +72,7 @@
     {
       "batch": 7,
       "title": "Roller Milling and Pneumatic Auxiliaries",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 4.25,
       "machines": [
         { "episode": "EP-33", "code": "SAGMA-DT-100", "slug": "impact-detacher", "component": "ImpactDetacher.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -85,7 +85,7 @@
     {
       "batch": 8,
       "title": "Storage Silos and Flow Scales",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 1.7,
       "machines": [
         { "episode": "EP-38", "code": "SAGMA-RS-900", "slug": "raw-grain-silo", "component": "GrainSilo.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -98,7 +98,7 @@
     {
       "batch": 9,
       "title": "QA, Dosing and Bagging Heroes",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 4.25,
       "machines": [
         { "episode": "EP-43", "code": "SAGMA-BG-400", "slug": "open-mouth-bagger", "component": "OpenMouthBagger.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -111,7 +111,7 @@
     {
       "batch": 10,
       "title": "Sifting, Classification and Blending Heroes",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 4.25,
       "machines": [
         { "episode": "EP-48", "code": "SAGMA-CS-110", "slug": "check-sifter", "component": "CheckSifter.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -124,7 +124,7 @@
     {
       "batch": 11,
       "title": "Conditioning Controls and Check-Weighing",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 3.4,
       "machines": [
         { "episode": "EP-53", "code": "SAGMA-TS-260", "slug": "tempered-grain-scale", "component": "FlowScale.jsx", "mode": "variant", "baseComponent": "FlowScale.jsx", "estimatedArenaCostUsd": 0.0 },
@@ -137,7 +137,7 @@
     {
       "batch": 12,
       "title": "Pneumatics, Roll Gap Control and Sifting Variants",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 1.7,
       "machines": [
         { "episode": "EP-58", "code": "SAGMA-PN-300", "slug": "pneumatic-fan", "component": "PneumaticFan.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },
@@ -150,7 +150,7 @@
     {
       "batch": 13,
       "title": "End-of-Line Packing, Cleaners and Flour Collector",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 2.55,
       "machines": [
         { "episode": "EP-63", "code": "SAGMA-FC-200", "slug": "flour-collector", "component": "DustCyclone.jsx", "mode": "variant", "baseComponent": "DustCyclone.jsx", "estimatedArenaCostUsd": 0.0 },
@@ -162,7 +162,7 @@
     {
       "batch": 14,
       "title": "Quality Assurance Laboratory Suite",
-      "status": "pending",
+      "status": "completed",
       "estimatedTotalArenaCostUsd": 4.25,
       "machines": [
         { "episode": "EP-67", "code": "SAGMA-NI-100", "slug": "nir-analyser", "component": "NirAnalyser.jsx", "mode": "arena", "estimatedArenaCostUsd": 0.85 },

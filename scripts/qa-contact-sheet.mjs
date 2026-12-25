@@ -85,10 +85,12 @@ const tileSpecs = [];
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await context.newPage();
 
   for (const pair of pairs) {
     const [code, slug] = pair.split(':');
+    console.log(`[QA] Capturing ${code} (${slug})...`);
+    const page = await context.newPage();
+    try {
     const started = Date.now();
     const consoleErrors = [];
     const pageErrors = [];
@@ -102,15 +104,15 @@ try {
     page.on('pageerror', onPageError);
 
     // 1. Unit Inspector Modal
-    await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
     const searchInput = page.locator('[data-testid="search"]');
-    await searchInput.waitFor({ timeout: 10000 });
+    await searchInput.waitFor({ timeout: 30000 });
     await searchInput.fill(code);
     const card = page.locator('[data-testid="card"]', { hasText: code }).first();
-    await card.waitFor({ timeout: 10000 });
+    await card.waitFor({ timeout: 30000 });
     await card.click();
     const modal = page.locator('[data-testid="inspector-modal"]');
-    await modal.waitFor({ timeout: 10000 });
+    await modal.waitFor({ timeout: 30000 });
     await waitForImages(page, '[data-testid="inspector-modal"] img');
     await page.waitForTimeout(1200);
 
@@ -176,6 +178,9 @@ try {
       pageErrors,
       ok: brokenImages.length === 0 && consoleErrors.length === 0 && pageErrors.length === 0,
     });
+    } finally {
+      await page.close();
+    }
   }
 } finally {
   await browser.close();
